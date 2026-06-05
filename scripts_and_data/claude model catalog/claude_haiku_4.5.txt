@@ -1,0 +1,96 @@
+==========================================================================================
+ NIHA — MODEL DATA: Claude Haiku 4.5  (sources at bottom)
+==========================================================================================
+
+
+TABLE 1 — MODEL CATALOG : Claude Haiku 4.5
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+--------------------------------------------------
+ 1  | Identity   | display_name       | Claude Haiku 4.5
+ 2  | Identity   | api_model_name     | claude-haiku-4-5 (also: claude-haiku-4-5-20251001)
+ 3  | Identity   | description        | Fastest model with near-frontier intelligence
+ 4  | Identity   | provider           | Anthropic
+ 5  | Identity   | release_date       | 2025-10-15
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -  (N/A)
+ 11 | Size       | parameter_count_b  | -  (not disclosed)
+ 12 | Size       | base_model         | -  (N/A)
+ 13 | Size       | quantization       | -  (N/A)
+ 14 | Capability | context_window     | 200,000
+ 15 | Capability | max_output_tokens  | 64,000
+ 16 | Capability | input_modalities   | Text, Image
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | Medium (extended thinking, NO adaptive thinking)
+ 19 | Capability | supports_tools     | Yes (same tool set as Opus/Sonnet)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-02 (reliable), 2025-07 (training data)
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 1.00 / 1M tokens
+ 24 | Pricing    | output_price       | 5.00 / 1M tokens
+ 25 | Classify   | tier               | Fast (niha-haiku)
+ 26 | Classify   | status             | Active
+ 27 | Classify   | latency_class      | Fastest (~97 tokens/sec)
+------------------------------------------------------------------------------------------
+ Notes:
+ - Cheapest Claude model — 5x cheaper than Sonnet, 25x cheaper than Opus 4.6
+ - Designed for high-volume classification, routing, and code review
+ - 97 tokens/sec throughput — ideal for multi-agent architectures
+ - Does NOT have adaptive thinking (only extended thinking)
+ - Smaller context window (200K vs 1M for Sonnet/Opus)
+
+
+TABLE 2 — BENCHMARKS : Claude Haiku 4.5
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS
+----+------------------------------+----------+-----------------------------------+------
+ #  | Benchmark                    | Score    | Source                            | Date
+----+------------------------------+----------+-----------------------------------+------
+ 1  | SWE-bench Verified           | -        | not published separately          | -
+ 2  | GPQA Diamond                 | -        | not published separately          | -
+ 3  | Speed (tokens/sec)           | ~97 t/s  | RemoteOpenClaw                    | 2025-10
+------------------------------------------------------------------------------------------
+ (!) Haiku 4.5 benchmarks are limited — Anthropic positions it on speed and cost,
+ not benchmark scores. For niha, this is the model for easy-tier tasks where
+ latency matters more than reasoning depth.
+
+ CAPABILITY SCORES (!) ESTIMATED — based on tier positioning, not benchmarks
+----+-------------------+--------------+---------------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+---------------------------------------------------
+ 1  | Code generation   | 75           | Good  (handles formatting, simple generation)
+ 2  | Code review       | 70           | Good  (surface-level review)
+ 3  | Reasoning         | 65           | Fair  (not designed for deep reasoning)
+ 4  | Security analysis | 55           | Fair  (basic pattern matching only)
+ 5  | Documentation     | 80           | Very good (strong for text generation tasks)
+ 6  | Image creation    | 0            | Not supported
+ 7  | Data analysis     | 70           | Good
+ 8  | Architecture      | 55           | Fair  (not designed for architecture tasks)
+ 9  | Translation       | 78           | Very good
+ 10 | Tool use          | 80           | Very good (same API, just faster/shallower)
+ 11 | Math              | 60           | Fair
+ 12 | Computer use      | 65           | Fair
+------------------------------------------------------------------------------------------
+
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - Introducing Claude Haiku 4.5 | Anthropic (2025-10-15)
+ - Models overview | Anthropic Docs
+   https://docs.anthropic.com/en/docs/about-claude/models
+ - Best Claude Models in 2026 | RemoteOpenClaw
+   https://www.remoteopenclaw.com/blog/best-claude-models-2026
+------------------------------------------------------------------------------------------
+
+
+DATA QUALITY NOTES
+------------------------------------------------------------------------------------------
+ - Specs (context, pricing, throughput): Anthropic official                  -> SOLID
+ - Benchmark scores: very few published for Haiku specifically              -> SPARSE
+ - Capability scores: heavily estimated from tier positioning               -> REPLACE
+ - For niha routing, Haiku benchmarks matter less — it's the speed tier.
+   The classifier exists to keep complex tasks AWAY from Haiku.
+------------------------------------------------------------------------------------------

@@ -1,0 +1,90 @@
+==========================================================================================
+ OPENAI MODEL — GPT-4.1 mini  (gpt-4.1-mini)
+ Extracted using NIHA model_template.txt
+==========================================================================================
+
+TABLE 1 — MODEL CATALOG
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+-------------------------------------------------
+ 1  | Identity   | display_name       | GPT-4.1 mini
+ 2  | Identity   | api_model_name     | gpt-4.1-mini
+ 3  | Identity   | description        | Smaller, faster version of GPT-4.1; excels at
+    |            |                    | instruction following and tool calling; low
+    |            |                    | latency, no reasoning step
+ 4  | Identity   | provider           | OpenAI
+ 5  | Identity   | release_date       | 2025-04-14
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | -
+ 13 | Size       | quantization       | -
+ 14 | Capability | context_window     | 1,047,576
+ 15 | Capability | max_output_tokens  | 32,768
+ 16 | Capability | input_modalities   | Text, Image
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | None (non-reasoning model)
+ 19 | Capability | supports_tools     | Yes
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2024-06-01
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 0.40 / 1M  (cached input 0.10 / 1M)
+ 24 | Pricing    | output_price       | 1.60 / 1M
+ 25 | Classify   | tier               | Fast
+ 26 | Classify   | status             | Active
+ 27 | Classify   | latency_class      | Faster (non-reasoning; ~40% faster than GPT-4o)
+------------------------------------------------------------------------------------------
+
+TABLE 2 — BENCHMARKS
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (published)
+----+--------------------+---------+---------------------------+-------------
+ #  | benchmark          | value   | source                    | measured_at
+----+--------------------+---------+---------------------------+-------------
+ 1  | mmlu               | 87.5%   | OpenAI / aggregator       | 2025-04
+ 2  | gpqa               | 65.0%   | aggregator (Diamond)      | 2025-04
+ 3  | humaneval          | -       | not published             | -
+ 4  | math               | -       | not published             | -
+ 5  | mmmu               | 72.7%   | aggregator                | 2025-04
+ 6  | swe_bench_verified | 23.6%   | OpenAI / aggregator       | 2025-04
+ 7  | aime_2024          | 49.6%(!)| aggregator (verify)       | 2025-04
+ 8  | ifeval             | 84.1%(!)| aggregator (verify)       | 2025-04
+ 9  | global_mmlu        | 78.5%(!)| aggregator (multilingual) | 2025-04
+ 10 | mathvista          | 73.1%(!)| aggregator (img reasoning)| 2025-04
+------------------------------------------------------------------------------------------
+ CAPABILITY SCORES (estimated - derived from benchmarks, not official)
+----+-------------------+--------------+-----------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+-----------------------------------------------
+ 1  | Code generation   | 70           | Good
+ 2  | Code review       | 68           | Good
+ 3  | Reasoning         | 72           | Good
+ 4  | Security analysis | 60           | Moderate
+ 5  | Documentation     | 80           | Very good
+ 6  | Image creation    | 0            | N/A (no image output)
+ 7  | Data analysis     | 74           | Good
+ 8  | Architecture      | 68           | Good
+ 9  | Translation       | 78           | Very good
+ 10 | Tool use          | 85           | Very good
+ 11 | Math              | 60           | Moderate
+------------------------------------------------------------------------------------------
+
+NOTES
+------------------------------------------------------------------------------------------
+ - Non-reasoning model: reasoning_level = None. Supports temperature / top_p sampling.
+ - Benchmarks marked (!) are sourced from third-party aggregators and not
+   independently confirmed against OpenAI's official model card.
+------------------------------------------------------------------------------------------
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - https://developers.openai.com/api/docs/models/gpt-4.1-mini
+ - https://platform.openai.com/docs/models/gpt-4.1-mini
+ - https://openai.com/index/gpt-4-1/
+ - https://openrouter.ai/openai/gpt-4.1-mini
+ - https://docsbot.ai/models/gpt-4-1-mini
+ - https://www.prompthub.us/models/gpt-4-1-mini
+------------------------------------------------------------------------------------------

@@ -1,0 +1,90 @@
+==========================================================================================
+ NIHA — GEMINI (Google) : EVERYTHING WE CONTROL WHEN SENDING A REQUEST (one table)
+ API: generateContent / streamGenerateContent
+ "Thinking models" = gemini-2.5-pro, gemini-2.5-flash (support thinkingConfig)
+ NOTE: unlike OpenAI reasoning models, Gemini thinking models STILL accept
+       temperature / topP / topK -- sampling is NOT locked.
+ Most knobs live INSIDE the generationConfig object (marked generationConfig.* below).
+==========================================================================================
+
+ Parameter                         | Type        | Req | Default      | Range / Allowed values                 | Used for / what it changes when changed
+-----------------------------------+-------------+-----+--------------+----------------------------------------+-------------------------------------------------------------------------------
+ model                             | string      | yes | -            | gemini-2.5-pro, -flash, -flash-lite    | Picks which model answers. Changes capability, speed and cost.
+ contents                          | array       | yes | -            | text, images, audio, video, files      | The actual prompt/turns sent. Changes what the model responds to.
+ systemInstruction                 | object      | no  | null         | text content                           | System-level guidance. Changes tone/role/rules the model follows.
+ tools                             | array       | no  | []           | functionDeclarations, googleSearch,    | Which tools the model may use. Changes what actions/grounding it can do.
+                                   |             |     |              | codeExecution, urlContext              |
+ toolConfig.functionCallingConfig  | object      | no  | mode=AUTO    | AUTO | ANY | NONE                     | Whether/how the model calls functions. ANY forces a call, NONE disables.
+   .mode                           | enum        |     |              |                                        |
+ safetySettings                    | array       | no  | model dflt   | category + threshold (BLOCK_NONE ..    | Content filtering per harm category. Looser = fewer blocks.
+                                   |             |     |              | BLOCK_LOW_AND_ABOVE)                   |
+ cachedContent                     | string      | no  | null         | cachedContents/{id}                    | Reuse cached context to cut cost/latency on repeated prompts.
+ serviceTier                       | enum        | no  | model dflt   | (tier value)                           | Speed/cost service tier for the request.
+----------------------------------- generationConfig (container object) -----------------------------------------------------------------------------------------------
+ generationConfig.temperature      | float       | no  | 1.0          | 0.0 - 2.0                              | Randomness/creativity. Higher = more varied. Works on thinking models too.
+ generationConfig.topP             | float       | no  | 0.95         | 0.0 - 1.0                              | Nucleus sampling. Lower = more focused token set.
+ generationConfig.topK             | integer     | no  | 40           | 1 - 40 (some models up to 100)         | Top-K sampling. Considers only the K most likely tokens.
+ generationConfig.candidateCount   | integer     | no  | 1            | 1 - 8                                   | How many response candidates to return. >1 multiplies cost.
+ generationConfig.maxOutputTokens  | integer     | no  | 8192 (model) | >= 1                                    | Caps tokens generated. Lower = shorter/cheaper, may cut off.
+ generationConfig.stopSequences    | string[]    | no  | []           | up to 5 sequences                      | Stops generation when a sequence appears.
+ generationConfig.presencePenalty  | float       | no  | 0.0          | -2.0 - 2.0                              | Encourages new topics. Higher = more topic variety.
+ generationConfig.frequencyPenalty | float       | no  | 0.0          | -2.0 - 2.0                              | Discourages repeating tokens. Higher = less repetition.
+ generationConfig.responseMimeType | string      | no  | text/plain   | text/plain | application/json |        | Output format. application/json + schema = structured output.
+                                   |             |     |              | text/x.enum                            |
+ generationConfig.responseSchema   | object      | no  | null         | JSON Schema (OpenAPI subset)           | Forces output to match a strict schema (needs JSON mimeType).
+ generationConfig.responseModalities| string[]   | no  | [TEXT]       | TEXT | IMAGE | AUDIO                   | Which output types to return (e.g. image gen, audio).
+ generationConfig.seed             | integer     | no  | null         | non-negative int                       | Best-effort reproducibility. Same seed+input -> more repeatable output.
+ generationConfig.responseLogprobs | boolean     | no  | false        | true | false                          | Return token log-probabilities.
+ generationConfig.logprobs         | integer     | no  | null         | >= 0 (top-N)                            | How many top log-probs to return. Needs responseLogprobs=true.
+ generationConfig.mediaResolution  | enum        | no  | model dflt   | LOW | MEDIUM | HIGH                    | Resolution for image/video input tokens. Higher = more detail, more tokens.
+----------------------------------- thinkingConfig (inside generationConfig; THINKING MODELS ONLY) --------------------------------------------------------------------
+ ...thinkingConfig.thinkingBudget  | integer     | no  | -1 (dynamic) | -1=dynamic, 0=off*, or model range     | How many thinking tokens before answering. Higher = smarter/slower/costlier.
+                                   |             |     |              | (e.g. Flash 0-24576, Pro 128-32768)    | *0 disables thinking (Flash/Flash-Lite; Pro cannot fully disable).
+ ...thinkingConfig.includeThoughts | boolean     | no  | false        | true | false                          | Return the model's thought summary alongside the answer.
+------------------------------------------------------------------------------------------
+
+
+ QUICK GUIDE — WHAT TO ACTUALLY TURN
+ ------------------------------------------------------------------------------------------
+ Thinking models (gemini-2.5-pro/flash):
+     thinkingConfig.thinkingBudget + temperature + maxOutputTokens + responseMimeType + tools
+ Non-thinking / lite (gemini-2.5-flash-lite, older):
+     temperature + topP + topK + maxOutputTokens + responseMimeType + tools
+ ------------------------------------------------------------------------------------------
+
+
+ KEY DIFFERENCES vs OPENAI
+ ------------------------------------------------------------------------------------------
+ - Sampling (temperature/topP/topK) is NOT locked on thinking models (OpenAI locks it).
+ - Gemini adds topK; OpenAI has no topK.
+ - "Thinking" is a token BUDGET (thinkingBudget) vs OpenAI's effort ENUM (low/med/high).
+ - Most params are nested under generationConfig (OpenAI sends them flat).
+ - Safety is request-controllable via safetySettings (OpenAI has no equivalent knob).
+ - Grounding tools: googleSearch / urlContext (OpenAI uses web_search tool).
+ ------------------------------------------------------------------------------------------
+
+
+ VALIDATION RULES
+ ------------------------------------------------------------------------------------------
+ 1. temperature 0-2, topP 0-1, topK 1-40 (up to 100 some models).
+ 2. candidateCount 1-8; >1 multiplies output cost.
+ 3. stopSequences: max 5.
+ 4. responseSchema requires responseMimeType = application/json (or text/x.enum for enums).
+ 5. thinkingConfig only valid on thinking models (gemini-2.5-*). thinkingBudget=0 turns
+    thinking OFF for Flash/Flash-Lite; Gemini 2.5 Pro cannot disable thinking.
+ 6. logprobs requires responseLogprobs = true.
+ 7. responseModalities IMAGE/AUDIO only on models that support that output.
+ ------------------------------------------------------------------------------------------
+
+
+ SOURCES
+ ------------------------------------------------------------------------------------------
+ - Generating content | Gemini API
+   https://ai.google.dev/api/generate-content
+ - Model parameters | Firebase AI Logic
+   https://firebase.google.com/docs/ai-logic/model-parameters
+ - Content generation parameters | Google Cloud (Gemini Enterprise)
+   https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+ - Thinking | Gemini API
+   https://ai.google.dev/gemini-api/docs/thinking
+ ------------------------------------------------------------------------------------------

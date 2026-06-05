@@ -1,0 +1,86 @@
+==========================================================================================
+ GOOGLE MODEL — Gemini 2.5 Flash-Lite  (gemini-2.5-flash-lite)
+ Extracted using NIHA model_template.txt
+==========================================================================================
+
+TABLE 1 — MODEL CATALOG
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+-------------------------------------------------
+ 1  | Identity   | display_name       | Gemini 2.5 Flash-Lite
+ 2  | Identity   | api_model_name     | gemini-2.5-flash-lite
+ 3  | Identity   | description        | Most cost-efficient, fastest multimodal model
+    |            |                    | in 2.5 family; high-volume classification,
+    |            |                    | data extraction, low-latency tasks
+ 4  | Identity   | provider           | Google
+ 5  | Identity   | release_date       | 2025-07-22 (GA; preview 2025-06-17)
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | -
+ 13 | Size       | quantization       | -
+ 14 | Capability | context_window     | 1,048,576
+ 15 | Capability | max_output_tokens  | 65,536
+ 16 | Capability | input_modalities   | Text, Image, Audio, Video, PDF
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | Low (thinking off by default; toggleable)
+ 19 | Capability | supports_tools     | Yes (function calling, code exec, grounding)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-01-01
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 0.10 / 1M (text/image/video); 0.30 / 1M (audio)
+ 24 | Pricing    | output_price       | 0.40 / 1M (incl. thinking tokens)
+ 25 | Classify   | tier               | Fast
+ 26 | Classify   | status             | Stable / Active
+ 27 | Classify   | latency_class      | Fastest (TTFT ~440ms; lowest latency in 2.5)
+------------------------------------------------------------------------------------------
+
+TABLE 2 — BENCHMARKS
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (published)
+----+--------------------+---------+---------------------------+-------------
+ #  | benchmark          | value   | source                    | measured_at
+----+--------------------+---------+---------------------------+-------------
+ 1  | mmlu               | 63.0%(!)| aggregator (MMLU-Pro)     | 2025-07
+ 2  | gpqa               | 32.0%(!)| aggregator (GPQA Diamond) | 2025-07
+ 3  | humaneval          | 70.0%(!)| aggregator (HumanEval+)   | 2025-07
+ 4  | math               | 62.0%(!)| aggregator               | 2025-07
+ 5  | mmmu               | 72.9%(!)| aggregator (verify)       | 2025-07
+ 6  | gsm8k              | 83.0%(!)| aggregator               | 2025-07
+ 7  | livecodebench      | 28.0%(!)| aggregator               | 2025-07
+------------------------------------------------------------------------------------------
+ NOTE: Values reflect non-thinking (default) mode. Google headline numbers
+ published in Gemini 2.5 technical report (not machine-extractable here);
+ aggregator figures cross-checked across two sources, marked (!) as uncertain.
+------------------------------------------------------------------------------------------
+ CAPABILITY SCORES (estimated - derived from benchmarks, not official)
+----+-------------------+--------------+-----------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+-----------------------------------------------
+ 1  | Code generation   | 65           | Good
+ 2  | Code review       | 62           | Good
+ 3  | Reasoning         | 60           | Good
+ 4  | Security analysis | 55           | Moderate
+ 5  | Documentation     | 70           | Good
+ 6  | Image creation    | -            | Not supported (text output only)
+ 7  | Data analysis     | 68           | Good
+ 8  | Architecture      | 58           | Moderate
+ 9  | Translation       | 78           | Very good
+ 10 | Tool use          | 72           | Good
+ 11 | Math              | 62           | Good
+------------------------------------------------------------------------------------------
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - https://ai.google.dev/gemini-api/docs/models
+ - https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash-lite
+ - https://ai.google.dev/gemini-api/docs/pricing
+ - https://blog.google/products/gemini/gemini-2-5-model-family-expands/
+ - https://cloud.google.com/blog/products/ai-machine-learning/gemini-2-5-flash-lite-flash-pro-ga-vertex-ai
+ - https://storage.googleapis.com/deepmind-media/gemini/gemini_v2_5_report.pdf
+ - https://llm-stats.com/models/gemini-2.5-flash-lite
+ - https://serenitiesai.com/benchmark/models/gemini-2-5-flash-lite
+------------------------------------------------------------------------------------------

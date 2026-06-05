@@ -1,0 +1,77 @@
+==========================================================================================
+ OPENAI MODEL — GPT-5.5  (gpt-5.5)
+ Extracted using NIHA model_template.txt
+==========================================================================================
+
+TABLE 1 — MODEL CATALOG
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+-------------------------------------------------
+ 1  | Identity   | display_name       | GPT-5.5
+ 2  | Identity   | api_model_name     | gpt-5.5
+ 3  | Identity   | description        | Smartest frontier model - agentic coding,
+    |            |                    | computer use, knowledge work, research
+ 4  | Identity   | provider           | OpenAI
+ 5  | Identity   | release_date       | 2026-04-23
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | -
+ 13 | Size       | quantization       | -
+ 14 | Capability | context_window     | 1,050,000
+ 15 | Capability | max_output_tokens  | 128,000
+ 16 | Capability | input_modalities   | Text, Image
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | High (none/low/medium/high/xhigh)
+ 19 | Capability | supports_tools     | Yes
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-12-01
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 5.00 / 1M  (2x above 272K tokens)
+ 24 | Pricing    | output_price       | 30.00 / 1M (1.5x above 272K tokens)
+ 25 | Classify   | tier               | Powerful
+ 26 | Classify   | status             | New / Active
+ 27 | Classify   | latency_class      | Slower (reasoning; TTFT ~17.8s)
+------------------------------------------------------------------------------------------
+
+TABLE 2 — BENCHMARKS
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (published)
+----+--------------------+---------+---------------------------+-------------
+ #  | benchmark          | value   | source                    | measured_at
+----+--------------------+---------+---------------------------+-------------
+ 1  | mmlu               | 92.4%   | TokenMix review           | 2026-04
+ 2  | gpqa               | 88.4%(!)| aggregator (verify)       | 2026-04
+ 3  | humaneval          | -       | not published             | -
+ 4  | math               | -       | not published             | -
+ 5  | mmmu               | -       | not published             | -
+ 6  | swe_bench_verified | 88.7%   | OpenAI / TokenMix         | 2026-04
+ 7  | terminal_bench_2.0 | 82.7%   | OpenAI                    | 2026-04
+------------------------------------------------------------------------------------------
+ CAPABILITY SCORES (estimated - derived from benchmarks, not official)
+----+-------------------+--------------+-----------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+-----------------------------------------------
+ 1  | Code generation   | 95           | Excellent
+ 2  | Code review       | 93           | Excellent
+ 3  | Reasoning         | 94           | Excellent
+ 4  | Security analysis | 85           | Very good
+ 5  | Documentation     | 90           | Excellent
+ 6  | Image creation    | 70           | Good (via tool; native output text)
+ 7  | Data analysis     | 91           | Excellent
+ 8  | Architecture      | 90           | Excellent
+ 9  | Translation       | 88           | Excellent
+ 10 | Tool use          | 95           | Excellent
+ 11 | Math              | 82           | Very good
+------------------------------------------------------------------------------------------
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - https://developers.openai.com/api/docs/models/gpt-5.5
+ - https://openai.com/index/introducing-gpt-5-5/
+ - https://llm-stats.com/models/gpt-5.5
+ - https://tokenmix.ai/blog/gpt-5-5-spud-review-88-swe-bench-2026
+------------------------------------------------------------------------------------------

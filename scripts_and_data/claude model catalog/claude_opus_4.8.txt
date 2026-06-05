@@ -1,0 +1,127 @@
+==========================================================================================
+ NIHA — MODEL DATA: Claude Opus 4.8  (sources at bottom)
+==========================================================================================
+
+
+TABLE 1 — MODEL CATALOG : Claude Opus 4.8
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+--------------------------------------------------
+ 1  | Identity   | display_name       | Claude Opus 4.8
+ 2  | Identity   | api_model_name     | claude-opus-4-8
+ 3  | Identity   | description        | Anthropic's most capable model for complex
+    |            |                    | reasoning, agentic coding, and high-autonomy work
+ 4  | Identity   | provider           | Anthropic
+ 5  | Identity   | release_date       | 2026-05-28
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -  (N/A)
+ 11 | Size       | parameter_count_b  | -  (not disclosed)
+ 12 | Size       | base_model         | -  (N/A)
+ 13 | Size       | quantization       | -  (N/A)
+ 14 | Capability | context_window     | 1,000,000  (1M tokens)
+ 15 | Capability | max_output_tokens  | 128,000
+ 16 | Capability | input_modalities   | Text, Image, PDF
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | Highest (adaptive thinking; no extended thinking)
+ 19 | Capability | supports_tools     | Yes (bash, text_editor, code_execution,
+    |            |                    | web_search, web_fetch, memory, custom, MCP)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2026-01 (reliable), 2026-01 (training data)
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 5.00 / 1M tokens
+ 24 | Pricing    | output_price       | 25.00 / 1M tokens
+ 25 | Classify   | tier               | Powerful (niha-opus)
+ 26 | Classify   | status             | Active (latest flagship)
+ 27 | Classify   | latency_class      | Moderate (adaptive thinking; 2.5x fast mode avail)
+------------------------------------------------------------------------------------------
+ Notes:
+ - Effort parameter defaults to HIGH on all surfaces (API, Claude Code)
+ - Batch API supports up to 300K output tokens with beta header
+ - Microsoft Foundry: capped at 200K context window
+ - Fast mode: 2.5x faster at $10/$50 per 1M tokens
+ - Dynamic workflows: hundreds of parallel subagents in Claude Code
+
+
+TABLE 2 — BENCHMARKS : Claude Opus 4.8
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (from Anthropic system card + independent reviewers)
+----+------------------------------+----------+-----------------------------------+------
+ #  | Benchmark                    | Score    | Source                            | Date
+----+------------------------------+----------+-----------------------------------+------
+ 1  | SWE-bench Verified           | 88.6%    | Anthropic system card             | 2026-05
+ 2  | SWE-bench Pro                | 69.2%    | Anthropic system card             | 2026-05
+ 3  | SWE-bench Multilingual       | 84.4%    | Anthropic system card             | 2026-05
+ 4  | Terminal-Bench 2.1           | 74.6%    | Anthropic (Terminus-2 harness)    | 2026-05
+ 5  | GPQA Diamond                 | 93.6%    | Anthropic system card             | 2026-05
+ 6  | GDPval-AA                    | 1890 Elo | Anthropic system card             | 2026-05
+ 7  | OSWorld computer use         | 83.4%    | Anthropic system card             | 2026-05
+ 8  | USAMO 2026                   | 96.7%    | Anthropic system card             | 2026-05
+ 9  | GraphWalks BFS 1M (long-ctx) | 40.3     | Anthropic system card             | 2026-05
+ 10 | AutomationBench              | 9.9      | Anthropic system card             | 2026-05
+ 11 | Finance Agent v2             | 51.5     | Anthropic system card             | 2026-05
+------------------------------------------------------------------------------------------
+
+ vs COMPETITORS (Opus 4.8 / Opus 4.7 / GPT-5.5 / Gemini 3.1 Pro)
+----+------------------------------+---------+---------+---------+---------
+ #  | Benchmark                    | O-4.8   | O-4.7   | GPT-5.5 | Gem3.1P
+----+------------------------------+---------+---------+---------+---------
+ 1  | SWE-bench Verified           | 88.6%   | 87.6%   | (NR)    | 80.6%
+ 2  | SWE-bench Pro                | 69.2%   | 64.3%   | 58.6%   | 54.2%
+ 3  | Terminal-Bench 2.1           | 74.6%   | 66.1%   | 78.2%   | 70.3%
+ 4  | GPQA Diamond                 | 93.6%   | 94.2%   | ~94%    | -
+ 5  | GDPval-AA (Elo)              | 1890    | 1753    | 1769    | -
+ 6  | OSWorld computer use         | 83.4%   | ~77%    | 78.7%   | 76.2%
+ 7  | USAMO 2026                   | 96.7%   | 69.3%   | -       | -
+------------------------------------------------------------------------------------------
+ GPT-5.5 wins Terminal-Bench 2.1 (78.2% vs 74.6%). Opus 4.8 wins everything else.
+ GPQA Diamond regressed 0.6pts from 4.7 (94.2% → 93.6%) — near saturation, trade-off.
+
+ CAPABILITY SCORES (!) ESTIMATED — derived from benchmarks, not official Anthropic
+----+-------------------+--------------+---------------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+---------------------------------------------------
+ 1  | Code generation   | 97           | Excellent  (SWE-bench 88.6%, SWE-Pro 69.2%)
+ 2  | Code review       | 95           | Excellent
+ 3  | Reasoning         | 96           | Excellent  (GPQA 93.6%, USAMO 96.7%)
+ 4  | Security analysis | 90           | Excellent
+ 5  | Documentation     | 88           | Excellent
+ 6  | Image creation    | 0            | Not supported (text output only)
+ 7  | Data analysis     | 92           | Excellent
+ 8  | Architecture      | 95           | Excellent
+ 9  | Translation       | 89           | Excellent
+ 10 | Tool use          | 96           | Excellent  (OSWorld 83.4%, dynamic workflows)
+ 11 | Math              | 97           | Excellent  (USAMO 96.7%)
+ 12 | Computer use      | 95           | Excellent  (OSWorld 83.4%)
+------------------------------------------------------------------------------------------
+
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - Introducing Claude Opus 4.8 | Anthropic
+   https://www.anthropic.com/news/introducing-claude-opus-4-8
+ - Models overview | Anthropic Docs
+   https://docs.anthropic.com/en/docs/about-claude/models
+ - Claude Opus 4.8 Benchmarks Explained | Vellum
+   https://www.vellum.ai/blog/claude-opus-4-8-benchmarks-explained
+ - Claude Opus 4.8 Review | TokenMix
+   https://tokenmix.ai/blog/claude-opus-4-8-review-pricing-benchmark
+ - Claude Opus 4.8 Benchmarks & Cost Guide | O-Mega
+   https://o-mega.ai/articles/claude-opus-4-8-full-benchmark-and-cost-guide-2026
+ - Claude Opus 4.8 Launch Guide | CodersEra
+   https://codersera.com/blog/claude-opus-4-8-launch-guide-2026/
+------------------------------------------------------------------------------------------
+
+
+DATA QUALITY NOTES
+------------------------------------------------------------------------------------------
+ - Specs (context, pricing, modalities, output tokens): Anthropic official  -> SOLID
+ - SWE-bench, Terminal-Bench, GPQA, GDPval: system card + reviews           -> SOLID
+ - OSWorld, USAMO: system card + Medium analysis                            -> GOOD
+ - GPQA regression (94.2→93.6): confirmed by multiple sources              -> SOLID
+ - Terminal-Bench loss to GPT-5.5: confirmed                                -> SOLID
+ - Capability scores: own estimates based on benchmarks                     -> REPLACE
+ - MMLU / HumanEval not separately published for 4.8                        -> left blank
+------------------------------------------------------------------------------------------

@@ -1,0 +1,60 @@
+==========================================================================================
+ NIHA — MODEL DATA TEMPLATE (parameters only, no values)
+ One catalog row -> many benchmark rows, joined by: api_model_name
+==========================================================================================
+
+
+TABLE 1 — MODEL CATALOG
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter            | Type                                  | Applies to
+----+------------+----------------------+---------------------------------------+-----------
+ 1  | Identity   | display_name         | Text                                  | Both
+ 2  | Identity   | api_model_name       | Text                                  | Both
+ 3  | Identity   | description          | Text                                  | Both
+ 4  | Identity   | provider             | Text                                  | Both
+ 5  | Identity   | release_date         | Date                                  | Both
+ 6  | Access     | hosting_type         | Enum (API / Self-hosted)              | Both
+ 7  | Access     | open_weights         | Boolean                               | Both
+ 8  | Access     | license              | Text                                  | Both
+ 9  | Access     | commercial_use       | Boolean                               | Both
+ 10 | Access     | weights_url          | URL                                   | Open only
+ 11 | Size       | parameter_count_b    | Number (billions)                     | Open only
+ 12 | Size       | base_model           | Text                                  | Open only
+ 13 | Size       | quantization         | Enum (F32 / FP16 / INT8 / GGUF)       | Open only
+ 14 | Capability | context_window       | Number                                | Both
+ 15 | Capability | max_output_tokens    | Number                                | Both
+ 16 | Capability | input_modalities     | Multi-enum (Text / Image)             | Both
+ 17 | Capability | output_modalities    | Multi-enum (Text / Image)             | Both
+ 18 | Capability | reasoning_level      | Enum (None / Low / Medium / High)     | Both
+ 19 | Capability | supports_tools       | Boolean                               | Both
+ 20 | Capability | supports_streaming   | Boolean                               | Both
+ 21 | Capability | knowledge_cutoff     | Date                                  | Both
+ 22 | Pricing    | cost                 | Enum ("Per-token" / "Free/Self-hosted") | Both
+ 23 | Pricing    | input_price          | Decimal (per 1M; null if self-hosted) | API only
+ 24 | Pricing    | output_price         | Decimal (per 1M; null if self-hosted) | API only
+ 25 | Classify   | tier                 | Enum (Fast / Standard / Powerful)     | Both
+ 26 | Classify   | status               | Enum (New / Active / Deprecated)      | Both
+ 27 | Classify   | latency_class        | Enum (Fast / Faster / Slower)         | Both
+------------------------------------------------------------------------------------------
+
+
+TABLE 2 — BENCHMARKS
+------------------------------------------------------------------------------------------
+ #  | Group              | Parameter   | Type              | Note
+----+--------------------+-------------+-------------------+--------------------------------
+ 1  | Capability score   | capability  | Text              | Code gen, Code review, Reasoning,
+    |                    |             |                   | Security analysis, Documentation,
+    |                    |             |                   | Image creation, Data analysis,
+    |                    |             |                   | Architecture, Translation,
+    |                    |             |                   | Tool use, Math
+ 2  | Capability score   | score       | Number (0-100)    | drives the bar
+ 3  | Capability score   | label       | Enum              | Excellent / Very good / Good /
+    |                    |             |                   | Fair / Not supported
+ 4  | Standard benchmark | mmlu        | Number            | general knowledge
+ 5  | Standard benchmark | gpqa        | Number            | hard reasoning
+ 6  | Standard benchmark | humaneval   | Number            | coding
+ 7  | Standard benchmark | math        | Number            | math
+ 8  | Standard benchmark | mmmu        | Number            | multimodal / vision
+ 9  | Meta               | source      | Text              | where the score came from
+ 10 | Meta               | measured_at | Date              | freshness
+------------------------------------------------------------------------------------------

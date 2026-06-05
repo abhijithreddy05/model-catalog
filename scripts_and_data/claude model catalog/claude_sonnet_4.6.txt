@@ -1,0 +1,101 @@
+==========================================================================================
+ NIHA — MODEL DATA: Claude Sonnet 4.6  (sources at bottom)
+==========================================================================================
+
+
+TABLE 1 — MODEL CATALOG : Claude Sonnet 4.6
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+--------------------------------------------------
+ 1  | Identity   | display_name       | Claude Sonnet 4.6
+ 2  | Identity   | api_model_name     | claude-sonnet-4-6
+ 3  | Identity   | description        | Best combination of speed and intelligence
+ 4  | Identity   | provider           | Anthropic
+ 5  | Identity   | release_date       | 2026-02-17
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -  (N/A)
+ 11 | Size       | parameter_count_b  | -  (not disclosed)
+ 12 | Size       | base_model         | -  (N/A)
+ 13 | Size       | quantization       | -  (N/A)
+ 14 | Capability | context_window     | 1,000,000  (1M tokens)
+ 15 | Capability | max_output_tokens  | 64,000 (128K with Batch API beta header)
+ 16 | Capability | input_modalities   | Text, Image, PDF
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | Medium-High (extended thinking + adaptive)
+ 19 | Capability | supports_tools     | Yes (bash, text_editor, code_execution,
+    |            |                    | web_search, web_fetch, memory, custom, MCP)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-08 (reliable), 2026-01 (training data)
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 3.00 / 1M tokens
+ 24 | Pricing    | output_price       | 15.00 / 1M tokens
+ 25 | Classify   | tier               | Standard (niha-sonnet)
+ 26 | Classify   | status             | Active
+ 27 | Classify   | latency_class      | Fast
+------------------------------------------------------------------------------------------
+
+
+TABLE 2 — BENCHMARKS : Claude Sonnet 4.6
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS
+----+------------------------------+----------+-----------------------------------+------
+ #  | Benchmark                    | Score    | Source                            | Date
+----+------------------------------+----------+-----------------------------------+------
+ 1  | SWE-bench Verified           | 79.6%    | DigitalApplied / NxCode / Morph   | 2026-02
+ 2  | OSWorld-Verified             | 72.5%    | DigitalApplied / NxCode           | 2026-02
+ 3  | GPQA Diamond                 | 74.1%    | NxCode (91.3% gap vs Opus 4.6)   | 2026-02
+ 4  | ARC-AGI-2                    | 58.3-60.4%| DigitalApplied (58.3), NxCode(60.4)| 2026-02
+ 5  | Math (AIME-style)            | 89%      | NxCode (27pt jump from Sonnet 4.5)| 2026-02
+ 6  | GDPval-AA                    | 1633 Elo | DigitalApplied                    | 2026-02
+ 7  | Finance Agent v2             | 63.3%    | DigitalApplied                    | 2026-02
+ 8  | MCP-Atlas (tool use)         | 61.3%    | DigitalApplied / Morph            | 2026-02
+------------------------------------------------------------------------------------------
+
+ vs OPUS 4.6 COMPARISON (justifies niha tier assignment)
+----+------------------------------+-----------+-----------+---------------------------
+ #  | Benchmark                    | Sonnet4.6 | Opus4.6   | Gap + cost note
+----+------------------------------+-----------+-----------+---------------------------
+ 1  | SWE-bench Verified           | 79.6%     | 80.8%     | -1.2pts, 5x cheaper
+ 2  | OSWorld-Verified             | 72.5%     | 72.7%     | -0.2pts, near identical
+ 3  | GPQA Diamond                 | 74.1%     | 91.3%     | -17.2pts, SIGNIFICANT gap
+ 4  | GDPval-AA (Elo)              | 1633      | ~1600     | Sonnet LEADS on office tasks
+ 5  | MCP-Atlas                    | 61.3%     | ~59%      | Sonnet LEADS on tool use
+ 6  | Finance Agent                | 63.3%     | -         | Sonnet best-in-class
+------------------------------------------------------------------------------------------
+ Takeaway: Sonnet 4.6 = 98% of Opus on coding/computer-use at 20% cost.
+ Gap only significant on deep scientific reasoning (GPQA: 74% vs 91%).
+
+ CAPABILITY SCORES (!) ESTIMATED
+----+-------------------+--------------+---------------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+---------------------------------------------------
+ 1  | Code generation   | 92           | Excellent  (SWE-bench 79.6%)
+ 2  | Code review       | 90           | Excellent
+ 3  | Reasoning         | 85           | Very good  (GPQA 74.1% — gap vs Opus)
+ 4  | Security analysis | 84           | Very good
+ 5  | Documentation     | 88           | Excellent
+ 6  | Image creation    | 0            | Not supported
+ 7  | Data analysis     | 88           | Excellent
+ 8  | Architecture      | 86           | Excellent
+ 9  | Translation       | 86           | Excellent
+ 10 | Tool use          | 92           | Excellent  (MCP-Atlas 61.3%, OSWorld 72.5%)
+ 11 | Math              | 89           | Excellent  (89% on math benchmarks)
+ 12 | Computer use      | 91           | Excellent  (OSWorld 72.5%)
+------------------------------------------------------------------------------------------
+
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - Introducing Claude Sonnet 4.6 | Anthropic News (2026-02-17)
+ - Claude Sonnet 4.6: Benchmarks, Pricing & Complete Guide | DigitalApplied
+   https://www.digitalapplied.com/blog/claude-sonnet-4-6-benchmarks-pricing-guide
+ - Claude Sonnet 4.6: 79.6% SWE-bench — Complete Guide | NxCode
+   https://www.nxcode.io/resources/news/claude-sonnet-4-6-complete-guide-benchmarks-pricing-2026
+ - Claude Benchmarks 2026 | Morph
+   https://www.morphllm.com/claude-benchmarks
+ - Claude Sonnet 4.6 Review | Medium
+   https://medium.com/@leucopsis/claude-sonnet-4-6-review-e01cc9d31273
+------------------------------------------------------------------------------------------

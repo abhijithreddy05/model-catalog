@@ -1,0 +1,82 @@
+==========================================================================================
+ NIHA — MODEL DATA: Claude Opus 4.7  (sources at bottom)
+==========================================================================================
+
+
+TABLE 1 — MODEL CATALOG : Claude Opus 4.7
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+--------------------------------------------------
+ 1  | Identity   | display_name       | Claude Opus 4.7
+ 2  | Identity   | api_model_name     | claude-opus-4-7
+ 3  | Identity   | description        | Frontier intelligence for long-running agents
+    |            |                    | and coding (previous flagship, superseded by 4.8)
+ 4  | Identity   | provider           | Anthropic
+ 5  | Identity   | release_date       | 2026-04-16
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -  (N/A)
+ 11 | Size       | parameter_count_b  | -  (not disclosed)
+ 12 | Size       | base_model         | -  (N/A)
+ 13 | Size       | quantization       | -  (N/A)
+ 14 | Capability | context_window     | 1,000,000  (1M tokens)
+ 15 | Capability | max_output_tokens  | 128,000
+ 16 | Capability | input_modalities   | Text, Image, PDF
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | Highest (extended + adaptive thinking)
+ 19 | Capability | supports_tools     | Yes (all tool types)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-05 (estimated)
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 5.00 / 1M tokens
+ 24 | Pricing    | output_price       | 25.00 / 1M tokens
+ 25 | Classify   | tier               | Powerful (niha-opus)
+ 26 | Classify   | status             | Active (superseded by 4.8)
+ 27 | Classify   | latency_class      | Moderate
+------------------------------------------------------------------------------------------
+
+
+TABLE 2 — BENCHMARKS : Claude Opus 4.7
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (from Opus 4.8 system card comparisons)
+----+------------------------------+----------+-----------------------------------+------
+ #  | Benchmark                    | Score    | Source                            | Date
+----+------------------------------+----------+-----------------------------------+------
+ 1  | SWE-bench Verified           | 87.6%    | Opus 4.8 system card comparison   | 2026-04
+ 2  | SWE-bench Pro                | 64.3%    | Opus 4.8 system card comparison   | 2026-04
+ 3  | SWE-bench Multilingual       | 80.5%    | Opus 4.8 system card comparison   | 2026-04
+ 4  | Terminal-Bench 2.1           | 66.1%    | Opus 4.8 system card comparison   | 2026-04
+ 5  | GPQA Diamond                 | 94.2%    | Opus 4.8 system card comparison   | 2026-04
+ 6  | GDPval-AA                    | 1753 Elo | Opus 4.8 system card comparison   | 2026-04
+ 7  | OSWorld computer use         | ~77%     | Opus 4.8 system card (approx)     | 2026-04
+ 8  | USAMO 2026                   | 69.3%    | Opus 4.8 system card comparison   | 2026-04
+------------------------------------------------------------------------------------------
+
+ CAPABILITY SCORES (!) ESTIMATED
+----+-------------------+--------------+---------------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+---------------------------------------------------
+ 1  | Code generation   | 96           | Excellent  (SWE-bench 87.6%)
+ 2  | Code review       | 94           | Excellent
+ 3  | Reasoning         | 95           | Excellent  (GPQA 94.2% — highest in family)
+ 4  | Security analysis | 89           | Excellent
+ 5  | Documentation     | 88           | Excellent
+ 6  | Image creation    | 0            | Not supported
+ 7  | Data analysis     | 91           | Excellent
+ 8  | Architecture      | 94           | Excellent
+ 9  | Translation       | 88           | Excellent
+ 10 | Tool use          | 93           | Excellent
+ 11 | Math              | 85           | Very good (USAMO 69.3% — pre-4.8 math jump)
+ 12 | Computer use      | 92           | Excellent  (OSWorld ~77%)
+------------------------------------------------------------------------------------------
+
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - Introducing Claude Opus 4.7 | Anthropic News (2026-04-16)
+ - Claude Opus 4.8 system card (contains 4.7 baseline comparisons)
+ - Claude Opus 4.8 Benchmarks Explained | Vellum
+ - Claude Opus 4.8 Review | TokenMix
+------------------------------------------------------------------------------------------

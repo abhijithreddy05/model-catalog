@@ -1,0 +1,84 @@
+==========================================================================================
+ OPENAI MODEL — GPT-5 PRO  (gpt-5-pro)
+ Extracted using NIHA model_template.txt
+==========================================================================================
+
+TABLE 1 — MODEL CATALOG
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+-------------------------------------------------
+ 1  | Identity   | display_name       | GPT-5 Pro
+ 2  | Identity   | api_model_name     | gpt-5-pro
+ 3  | Identity   | description        | Version of GPT-5 that uses more compute to
+    |            |                    | think harder for smarter, more precise,
+    |            |                    | consistently better answers
+ 4  | Identity   | provider           | OpenAI
+ 5  | Identity   | release_date       | 2025-10-06
+ 6  | Access     | hosting_type       | API (Responses API only)
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | GPT-5
+ 13 | Size       | quantization       | -
+ 14 | Capability | context_window     | 400,000
+ 15 | Capability | max_output_tokens  | 272,000
+ 16 | Capability | input_modalities   | Text, Image
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | High (only supports high)
+ 19 | Capability | supports_tools     | Yes (function calling, structured outputs;
+    |            |                    | no code interpreter)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2024-09-30
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 15.00 / 1M
+ 24 | Pricing    | output_price       | 120.00 / 1M
+ 25 | Classify   | tier               | Powerful
+ 26 | Classify   | status             | Active
+ 27 | Classify   | latency_class      | Slower (extended parallel test-time compute)
+------------------------------------------------------------------------------------------
+
+TABLE 2 — BENCHMARKS
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (published)
+----+--------------------+---------+---------------------------+-------------
+ #  | benchmark          | value   | source                    | measured_at
+----+--------------------+---------+---------------------------+-------------
+ 1  | mmlu               | -       | not published             | -
+ 2  | gpqa               | 88.4%   | OpenAI (GPT-5 Pro, SOTA)  | 2025-08
+ 3  | humaneval          | -       | not published             | -
+ 4  | math               | -       | not published             | -
+ 5  | mmmu               | 84.2%(!)| OpenAI (GPT-5 family)     | 2025-08
+ 6  | aime_2025          | 94.6%(!)| OpenAI (GPT-5 family)     | 2025-08
+ 7  | swe_bench_verified | 74.9%(!)| OpenAI (GPT-5 family)     | 2025-08
+ 8  | aider_polyglot     | 88.0%(!)| OpenAI (GPT-5 family)     | 2025-08
+------------------------------------------------------------------------------------------
+ NOTE: Only GPQA (88.4%) is published specifically for the GPT-5 Pro variant.
+ Other (!) scores are GPT-5 family figures; GPT-5 Pro is expected to meet or
+ exceed them but per-variant numbers were not separately published.
+------------------------------------------------------------------------------------------
+ CAPABILITY SCORES (estimated - derived from benchmarks, not official)
+----+-------------------+--------------+-----------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+-----------------------------------------------
+ 1  | Code generation   | 92           | Excellent
+ 2  | Code review       | 91           | Excellent
+ 3  | Reasoning         | 96           | Excellent
+ 4  | Security analysis | 86           | Very good
+ 5  | Documentation     | 89           | Excellent
+ 6  | Image creation    | 60           | Moderate (text output only; no image gen)
+ 7  | Data analysis     | 92           | Excellent
+ 8  | Architecture      | 92           | Excellent
+ 9  | Translation       | 87           | Excellent
+ 10 | Tool use          | 88           | Very good (no code interpreter)
+ 11 | Math              | 93           | Excellent
+------------------------------------------------------------------------------------------
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - https://developers.openai.com/api/docs/models/gpt-5-pro
+ - https://openai.com/index/introducing-gpt-5/
+ - https://openrouter.ai/openai/gpt-5-pro
+ - https://developers.openai.com/api/docs/pricing
+------------------------------------------------------------------------------------------

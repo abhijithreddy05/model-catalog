@@ -1,0 +1,80 @@
+==========================================================================================
+ NIHA — MODEL DATA: Claude Opus 4.6  (sources at bottom)
+==========================================================================================
+
+
+TABLE 1 — MODEL CATALOG : Claude Opus 4.6
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+--------------------------------------------------
+ 1  | Identity   | display_name       | Claude Opus 4.6
+ 2  | Identity   | api_model_name     | claude-opus-4-6
+ 3  | Identity   | description        | Frontier intelligence for long-running agents
+    |            |                    | and coding
+ 4  | Identity   | provider           | Anthropic
+ 5  | Identity   | release_date       | 2026-02-05
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -  (N/A)
+ 11 | Size       | parameter_count_b  | -  (not disclosed)
+ 12 | Size       | base_model         | -  (N/A)
+ 13 | Size       | quantization       | -  (N/A)
+ 14 | Capability | context_window     | 200,000 (original); 1M available on some platforms
+ 15 | Capability | max_output_tokens  | 64,000 (128K with Batch API beta header)
+ 16 | Capability | input_modalities   | Text, Image, PDF
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | High (extended thinking + adaptive thinking)
+ 19 | Capability | supports_tools     | Yes (bash, text_editor, code_execution,
+    |            |                    | web_search, web_fetch, memory, custom)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-05 (end of May 2025)
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 15.00 / 1M tokens
+ 24 | Pricing    | output_price       | 75.00 / 1M tokens
+ 25 | Classify   | tier               | Powerful (niha-opus)
+ 26 | Classify   | status             | Active (previous gen — superseded by 4.7, 4.8)
+ 27 | Classify   | latency_class      | Slower (deep reasoning tasks)
+------------------------------------------------------------------------------------------
+
+
+TABLE 2 — BENCHMARKS : Claude Opus 4.6
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS
+----+------------------------------+----------+-----------------------------------+------
+ #  | Benchmark                    | Score    | Source                            | Date
+----+------------------------------+----------+-----------------------------------+------
+ 1  | SWE-bench Verified           | 80.8%    | Morph / Anthropic                 | 2026-02
+ 2  | SWE-bench Pro                | 65.4%    | Morph comparison                  | 2026-02
+ 3  | GPQA Diamond                 | 91.3%    | Morph / NxCode                    | 2026-02
+ 4  | OSWorld-Verified             | 72.7%    | NxCode / RemoteOpenClaw           | 2026-02
+ 5  | MCP-Atlas (tool use)         | ~59%     | Morph (Sonnet 4.6 at 61.3%)      | 2026-02
+------------------------------------------------------------------------------------------
+
+ CAPABILITY SCORES (!) ESTIMATED
+----+-------------------+--------------+---------------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+---------------------------------------------------
+ 1  | Code generation   | 93           | Excellent  (SWE-bench 80.8%)
+ 2  | Code review       | 91           | Excellent
+ 3  | Reasoning         | 93           | Excellent  (GPQA 91.3%)
+ 4  | Security analysis | 88           | Excellent
+ 5  | Documentation     | 87           | Excellent
+ 6  | Image creation    | 0            | Not supported
+ 7  | Data analysis     | 89           | Excellent
+ 8  | Architecture      | 92           | Excellent
+ 9  | Translation       | 87           | Excellent
+ 10 | Tool use          | 90           | Excellent  (OSWorld 72.7%)
+ 11 | Math              | 85           | Very good
+ 12 | Computer use      | 90           | Excellent  (OSWorld 72.7%)
+------------------------------------------------------------------------------------------
+
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - Introducing Claude Opus 4.6 | Anthropic News (2026-02-05)
+ - Claude Benchmarks 2026 | Morph — https://www.morphllm.com/claude-benchmarks
+ - Best Claude Models 2026 | RemoteOpenClaw
+ - Claude Sonnet 4.6 Complete Guide | NxCode (contains Opus 4.6 comparisons)
+------------------------------------------------------------------------------------------

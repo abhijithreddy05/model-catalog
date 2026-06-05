@@ -1,0 +1,61 @@
+==========================================================================================
+ NIHA — OPENAI : EVERYTHING WE CONTROL WHEN SENDING A REQUEST (all models, one table)
+ "Reasoning models" = gpt-5.x, gpt-5.5, gpt-5.5-pro, o-series
+ "Non-reasoning"    = gpt-4o, gpt-4.1, gpt-4o-mini, etc. (Chat Completions classic)
+==========================================================================================
+
+ Parameter            | Type        | Req | Default     | Range / Allowed values                  | Used for / what it changes when changed
+----------------------+-------------+-----+-------------+-----------------------------------------+-------------------------------------------------------------------------------
+ model                | string      | yes | -           | gpt-5.5, gpt-5.5-pro, gpt-4o, o-series  | Picks which model answers. Changes capability, speed and cost.
+ input / messages     | str / array | yes | -           | text, images, files, mixed              | The actual prompt/content sent. Changes what the model responds to.
+ instructions         | string      | no  | null        | free text                               | System-level guidance. Changes tone/role/rules the model follows.
+ reasoning.effort     | enum        | no  | medium      | none|low|medium|high|xhigh              | How hard the model thinks. Higher = smarter, slower, more cost. Not supported for non-reasoning models.
+ text.verbosity       | enum        | no  | medium      | low|medium|high                         | How long/detailed the answer is. Higher = more words. Not supported for non-reasoning models.
+ text.format /        | enum / obj  | no  | text        | text|json_object|json_schema            | Output shape. json_schema forces strict structured output.
+   response_format    |             |     |             |                                         |
+ max_output_tokens /  | integer     | no  | null (auto) | >= 1  (>= 20000 if compaction)          | Caps how many tokens are generated. Lower = shorter/cheaper, may cut off.
+   max_completion_tok |             |     |             |                                         |
+ max_tokens           | integer     | no  | null        | >= 1                                    | DEPRECATED -> use max_completion_tokens / max_output_tokens.
+ temperature          | number      | no  | 1           | 0.0 - 2.0                               | Randomness/creativity. Higher = more varied. LOCKED at 1, not supported for reasoning models.
+ top_p                | number      | no  | 1           | 0.0 - 1.0                               | Nucleus sampling (alt to temperature). Lower = more focused. LOCKED, not supported for reasoning models.
+ frequency_penalty    | number      | no  | 0           | -2.0 - 2.0                              | Discourages repeating same tokens. Higher = less repetition. Not supported for reasoning models.
+ presence_penalty     | number      | no  | 0           | -2.0 - 2.0                              | Encourages new topics. Higher = more topic variety. Not supported for reasoning models.
+ n                    | integer     | no  | 1           | 1 - 128                                 | How many completions to return. >1 multiplies cost. Not supported on Responses API.
+ stop                 | str / array | no  | null        | up to 4 sequences                       | Stops generation when a sequence appears. Chat Completions only.
+ seed                 | integer     | no  | null        | int64                                   | Best-effort reproducibility. Same seed+input -> more repeatable output.
+ logit_bias           | map         | no  | null        | tokenId -> -100 .. 100                   | Nudges specific tokens up/down. Not supported for reasoning models.
+ logprobs             | boolean     | no  | false       | true|false                              | Returns token probabilities. Chat Completions only.
+ top_logprobs         | integer     | no  | null        | 0 - 20                                  | Returns top-N alternative tokens. Requires logprobs=true.
+ tools                | array       | no  | []          | function/web/file/code/computer...      | Which tools the model may call. Changes what actions it can take.
+ tool_choice          | enum / obj  | no  | auto        | auto|none|required|{named}              | Whether/which tool is forced. Changes if/which tool runs.
+ parallel_tool_calls  | boolean     | no  | true        | true|false                              | Allow multiple tool calls at once. false = one at a time.
+ stream               | boolean     | no  | false       | true|false                              | Stream tokens live vs wait for full response. Changes delivery, not content.
+ store                | boolean     | no  | true        | true|false                              | Whether OpenAI retains the response. true = saved for later retrieval.
+ background           | boolean     | no  | false       | true|false                              | Run the request async for long jobs. Responses API only.
+ truncation           | enum        | no  | disabled    | disabled|auto                           | What to do when input exceeds context. auto = trim to fit. Responses API only.
+ prompt_cache_key     | string      | no  | null        | free text                               | Routes prompts to a cache bucket. Improves cache hit rate / cost.
+ service_tier         | enum        | no  | auto        | auto|default|flex|priority              | Speed vs cost tier. priority = faster/pricier, flex = cheaper/slower.
+ metadata             | map         | no  | {}          | up to 16 key/value pairs                | Tags for your own tracking. No effect on model output.
+ conversation         | str / obj   | no  | null        | conversation id or {id}                 | Links request to a stored conversation. Responses API only.
+ context_management   | array       | no  | null        | [{type:"compaction",threshold>=1000}]   | Auto-compacts long context. Responses API only.
+ include              | array       | no  | null        | logprobs, search results, etc.          | Asks for extra fields in the response. Responses API only.
+ user / safety_id     | string      | no  | null        | free text id                            | End-user identifier for abuse monitoring. No effect on output.
+------------------------------------------------------------------------------------------
+
+
+ QUICK GUIDE — WHAT TO ACTUALLY TURN
+ ------------------------------------------------------------------------------------------
+ Reasoning models (gpt-5.5): reasoning.effort + text.verbosity + max_output_tokens + format + tools
+ Non-reasoning (gpt-4o):     temperature OR top_p + max_tokens + format + tools
+ ------------------------------------------------------------------------------------------
+
+
+ SOURCES
+ ------------------------------------------------------------------------------------------
+ - Create a model response | OpenAI API Reference
+   https://developers.openai.com/api/reference/resources/responses/methods/create
+ - Reasoning models | OpenAI API
+   https://developers.openai.com/api/docs/guides/reasoning
+ - Create completion | OpenAI API Reference
+   https://developers.openai.com/api/reference/python/resources/completions/methods/create
+ ------------------------------------------------------------------------------------------

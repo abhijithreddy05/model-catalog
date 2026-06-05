@@ -1,0 +1,80 @@
+==========================================================================================
+ OPENAI MODEL — GPT-4.1  (gpt-4.1)
+ Extracted using NIHA model_template.txt
+==========================================================================================
+
+TABLE 1 — MODEL CATALOG
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+-------------------------------------------------
+ 1  | Identity   | display_name       | GPT-4.1
+ 2  | Identity   | api_model_name     | gpt-4.1
+ 3  | Identity   | description        | Flagship GPT model for complex tasks - excels
+    |            |                    | at coding, instruction following, long context
+ 4  | Identity   | provider           | OpenAI
+ 5  | Identity   | release_date       | 2025-04-14
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | -
+ 13 | Size       | quantization       | -
+ 14 | Capability | context_window     | 1,047,576
+ 15 | Capability | max_output_tokens  | 32,768
+ 16 | Capability | input_modalities   | Text, Image
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | None (non-reasoning model)
+ 19 | Capability | supports_tools     | Yes (function calling, structured outputs)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2024-06-01
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 2.00 / 1M  (cached 0.50 / 1M)
+ 24 | Pricing    | output_price       | 8.00 / 1M
+ 25 | Classify   | tier               | Powerful
+ 26 | Classify   | status             | Active
+ 27 | Classify   | latency_class      | Fast (non-reasoning; supports temperature/top_p)
+------------------------------------------------------------------------------------------
+
+TABLE 2 — BENCHMARKS
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (published)
+----+--------------------+---------+---------------------------+-------------
+ #  | benchmark          | value   | source                    | measured_at
+----+--------------------+---------+---------------------------+-------------
+ 1  | mmlu               | 90.2%   | OpenAI / aggregators      | 2025-04
+ 2  | gpqa               | 66.3%   | aggregator (Diamond)      | 2025-04
+ 3  | humaneval          | -       | not published             | -
+ 4  | math               | -       | not published             | -
+ 5  | mmmu               | 74.8%   | aggregator (verify)   (!) | 2025-04
+ 6  | swe_bench_verified | 54.6%   | OpenAI                    | 2025-04
+ 7  | aime_2024          | 48.1%(!)| aggregator (verify)       | 2025-04
+ 8  | ifeval             | 87.4%   | OpenAI                    | 2025-04
+ 9  | multichallenge     | 38.3%   | OpenAI (instr. following) | 2025-04
+------------------------------------------------------------------------------------------
+ CAPABILITY SCORES (estimated - derived from benchmarks, not official)
+----+-------------------+--------------+-----------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+-----------------------------------------------
+ 1  | Code generation   | 80           | Very good
+ 2  | Code review       | 78           | Very good
+ 3  | Reasoning         | 72           | Good (non-reasoning model)
+ 4  | Security analysis | 70           | Good
+ 5  | Documentation     | 82           | Very good
+ 6  | Image creation    | 0            | N/A (text output only)
+ 7  | Data analysis     | 78           | Very good
+ 8  | Architecture      | 75           | Good
+ 9  | Translation       | 80           | Very good
+ 10 | Tool use          | 85           | Excellent (strong instr. following)
+ 11 | Math              | 55           | Moderate
+------------------------------------------------------------------------------------------
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - https://developers.openai.com/api/docs/models/gpt-4.1
+ - https://openai.com/index/gpt-4-1/
+ - https://llm-stats.com/models/gpt-4.1
+ - https://docsbot.ai/models/gpt-4-1
+ - https://www.helicone.ai/blog/gpt-4.1-full-developer-guide
+------------------------------------------------------------------------------------------

@@ -1,0 +1,81 @@
+==========================================================================================
+ OPENAI MODEL — GPT-4o mini  (gpt-4o-mini)
+ Extracted using NIHA model_template.txt
+==========================================================================================
+
+TABLE 1 — MODEL CATALOG
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+-------------------------------------------------
+ 1  | Identity   | display_name       | GPT-4o mini
+ 2  | Identity   | api_model_name     | gpt-4o-mini
+ 3  | Identity   | description        | Fast, affordable small model for focused
+    |            |                    | tasks (text + vision in, text out)
+ 4  | Identity   | provider           | OpenAI
+ 5  | Identity   | release_date       | 2024-07-18
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | -
+ 13 | Size       | quantization       | -
+ 14 | Capability | context_window     | 128,000
+ 15 | Capability | max_output_tokens  | 16,384
+ 16 | Capability | input_modalities   | Text, Image
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | None (non-reasoning model)
+ 19 | Capability | supports_tools     | Yes
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2023-10-01
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 0.15 / 1M  (cached input 0.075 / 1M)
+ 24 | Pricing    | output_price       | 0.60 / 1M
+ 25 | Classify   | tier               | Fast
+ 26 | Classify   | status             | Active
+ 27 | Classify   | latency_class      | Fast (non-reasoning; TTFT ~1.43s)
+------------------------------------------------------------------------------------------
+
+ NOTE: gpt-4o-mini is a NON-reasoning model. It supports temperature and top_p
+ sampling parameters.
+
+TABLE 2 — BENCHMARKS
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (published)
+----+--------------------+---------+---------------------------+-------------
+ #  | benchmark          | value   | source                    | measured_at
+----+--------------------+---------+---------------------------+-------------
+ 1  | mmlu               | 82.0%   | OpenAI (official)         | 2024-07
+ 2  | gpqa               | -       | not published             | -
+ 3  | humaneval          | 87.2%   | OpenAI (official)         | 2024-07
+ 4  | math               | 70.2%(!)| OpenAI (verify)           | 2024-07
+ 5  | mmmu               | 59.4%   | OpenAI (official)         | 2024-07
+ 6  | mgsm               | 87.0%   | OpenAI (official)         | 2024-07
+ 7  | swe_bench_verified | -       | not published             | -
+------------------------------------------------------------------------------------------
+ CAPABILITY SCORES (estimated - derived from benchmarks, not official)
+----+-------------------+--------------+-----------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+-----------------------------------------------
+ 1  | Code generation   | 78           | Very good
+ 2  | Code review       | 72           | Good
+ 3  | Reasoning         | 70           | Good
+ 4  | Security analysis | 60           | Moderate
+ 5  | Documentation     | 78           | Very good
+ 6  | Image creation    | 0            | N/A (no image output; vision input only)
+ 7  | Data analysis     | 70           | Good
+ 8  | Architecture      | 62           | Moderate
+ 9  | Translation       | 80           | Very good
+ 10 | Tool use          | 78           | Very good
+ 11 | Math              | 70           | Good
+------------------------------------------------------------------------------------------
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - https://developers.openai.com/api/docs/models/gpt-4o-mini
+ - https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/
+ - https://openai.com/api/pricing/
+ - https://llm-stats.com/models/gpt-4o-mini
+ - https://artificialanalysis.ai/models/gpt-4o-mini
+------------------------------------------------------------------------------------------

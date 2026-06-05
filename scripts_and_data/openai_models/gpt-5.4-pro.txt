@@ -1,0 +1,86 @@
+==========================================================================================
+ OPENAI MODEL — GPT-5.4 Pro  (gpt-5.4-pro)
+ Extracted using NIHA model_template.txt
+==========================================================================================
+
+TABLE 1 — MODEL CATALOG
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+-------------------------------------------------
+ 1  | Identity   | display_name       | GPT-5.4 Pro
+ 2  | Identity   | api_model_name     | gpt-5.4-pro
+ 3  | Identity   | description        | Pro-tier variant of GPT-5.4 - uses more
+    |            |                    | compute to think harder for complex,
+    |            |                    | high-stakes reasoning and professional tasks
+ 4  | Identity   | provider           | OpenAI
+ 5  | Identity   | release_date       | 2026-03-05
+ 6  | Access     | hosting_type       | API (Responses API only)
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | gpt-5.4
+ 13 | Size       | quantization       | -
+ 14 | Capability | context_window     | 1,050,000
+ 15 | Capability | max_output_tokens  | 128,000
+ 16 | Capability | input_modalities   | Text, Image
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | High (effort: medium/high/xhigh only)
+ 19 | Capability | supports_tools     | Yes (web/file search, image gen, apply
+    |            |                    | patch, computer use, MCP; no code interp/shell)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-08-31
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 30.00 / 1M
+ 24 | Pricing    | output_price       | 180.00 / 1M
+ 25 | Classify   | tier               | Powerful (Pro)
+ 26 | Classify   | status             | Active
+ 27 | Classify   | latency_class      | Slowest (heavy reasoning; minutes/request,
+    |            |                    | background mode recommended)
+------------------------------------------------------------------------------------------
+
+TABLE 2 — BENCHMARKS
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (published)
+----+--------------------+---------+---------------------------+-------------
+ #  | benchmark          | value   | source                    | measured_at
+----+--------------------+---------+---------------------------+-------------
+ 1  | mmlu               | -       | not published (saturated) | -
+ 2  | gpqa               | 94.6%(!)| LM Council (Diamond, #1)  | 2026-05
+ 3  | humaneval          | -       | not published             | -
+ 4  | math               | -       | not published             | -
+ 5  | mmmu               | -       | not published             | -
+ 6  | swe_bench_verified | 78.2%(!)| base gpt-5.4 xhigh (verify)| 2026-05
+ 7  | terminal_bench_2.0 | 75.1%(!)| base gpt-5.4 (verify)     | 2026-05
+ 8  | humanitys_last_exam| 44.32%  | CodeSOTA (#4)             | 2026-05
+------------------------------------------------------------------------------------------
+ NOTE: Pro-variant-specific SWE-bench / Terminal-bench figures are not separately
+ published; values shown are for the base gpt-5.4 model and are marked uncertain (!).
+------------------------------------------------------------------------------------------
+ CAPABILITY SCORES (estimated - derived from benchmarks, not official)
+----+-------------------+--------------+-----------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+-----------------------------------------------
+ 1  | Code generation   | 94           | Excellent
+ 2  | Code review       | 93           | Excellent
+ 3  | Reasoning         | 96           | Excellent (GPQA #1; deep reasoning focus)
+ 4  | Security analysis | 86           | Very good
+ 5  | Documentation     | 90           | Excellent
+ 6  | Image creation    | 70           | Good (via tool; native output text)
+ 7  | Data analysis     | 92           | Excellent
+ 8  | Architecture      | 91           | Excellent
+ 9  | Translation       | 88           | Excellent
+ 10 | Tool use          | 93           | Excellent (no code interp/hosted shell)
+ 11 | Math              | 90           | Excellent
+------------------------------------------------------------------------------------------
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - https://developers.openai.com/api/docs/models/gpt-5.4-pro
+ - https://developers.openai.com/api/docs/pricing
+ - https://openrouter.ai/openai/gpt-5.4-pro
+ - https://cloudprice.net/models/openai-gpt-5-4-pro
+ - https://lmcouncil.ai/benchmarks
+ - https://www.codesota.com/llm
+------------------------------------------------------------------------------------------

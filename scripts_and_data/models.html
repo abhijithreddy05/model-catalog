@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Niha — Model Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--pine-700:#0E3F3A;--pine-600:#1A5A53;--pine-500:#2B7A72;--pine-400:#4A9D96;--pine-300:#6BB8B1;--pine-200:#A3D5D0;--pine-100:#D1EAE7;--pine-50:#E8F5F3;--pine-800:#0C3632;--pine-900:#0A2D29;--gold-400:#F4D68D;--gold-300:#F7E2AC;--gold-100:#FDF5E2;--gold-50:#FEF9EE;--carbon-900:#1E1C1A;--carbon-500:#6B6560;--carbon-400:#8A8580;--carbon-300:#A8A49F;--carbon-200:#C5C2BE;--parchment-200:#E5E1DD;--parchment-100:#ECE9E5;--parchment-50:#F4F1EE;--parchment-25:#F9F7F5;--green-700:#2E8F58;--green-400:#BFE6C7;--green-100:#EEF8F0;--bark-700:#604827;--bark-100:#EDE8D9;--red-700:#C53030;--red-50:#FFF5F5;--purple-700:#6D28D9;--purple-50:#F5F3FF;--white:#FFFFFF;--r-sm:4px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-full:9999px;--shadow-sm:0 1px 3px rgba(30,28,26,.08);--shadow-md:0 4px 12px rgba(30,28,26,.1);--shadow-lg:0 10px 25px rgba(30,28,26,.14);--shadow-focus:0 0 0 3px rgba(14,63,58,.3)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-font-smoothing:antialiased}
+    body{font-family:'Manrope',system-ui,sans-serif;background:var(--parchment-50);color:var(--carbon-900);min-height:100vh;display:flex}
+
+    /* Sidebar */
+    .sidebar{width:220px;background:var(--pine-700);color:white;padding:20px 0;flex-shrink:0;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:10}
+    .sb-logo{display:flex;align-items:center;gap:10px;padding:0 20px;margin-bottom:24px}.sb-lm{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-weight:700;position:relative}.sb-lm .gd{position:absolute;top:6px;right:7px;width:5px;height:5px;background:var(--gold-400);border-radius:50%}.sb-lt{font-size:1rem;font-weight:600}
+    .sb-item{display:flex;align-items:center;gap:10px;padding:8px 20px;font-size:.8125rem;font-weight:500;color:rgba(255,255,255,.65);cursor:pointer;border-left:3px solid transparent;transition:all .12s}.sb-item:hover{background:rgba(255,255,255,.06);color:white}.sb-item.on{background:rgba(255,255,255,.1);color:white;font-weight:600;border-left-color:var(--gold-400)}.sb-item .ic{width:16px;text-align:center;font-size:.8rem;opacity:.7}.sb-sep{font-size:.55rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.35);padding:12px 20px 4px}
+
+    .main{margin-left:220px;flex:1;min-height:100vh}.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid var(--parchment-200);background:var(--white);position:sticky;top:0;z-index:5}.bc{font-size:.8125rem;color:var(--carbon-400)}.bc b{color:var(--carbon-900)}.av{width:30px;height:30px;border-radius:50%;background:var(--pine-100);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--pine-700)}
+    .content{padding:28px;max-width:980px}.al{width:48px;height:3px;background:var(--gold-400);border-radius:2px;margin-bottom:8px}.pt{font-size:1.5rem;font-weight:700;margin-bottom:4px}.ps{font-size:.875rem;color:var(--carbon-500);margin-bottom:24px}
+
+    /* Overview */
+    .ov{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}.ov-c{flex:1;min-width:100px;padding:14px;background:var(--white);border:1px solid var(--parchment-200);border-radius:var(--r-lg);text-align:center}.ov-n{font-size:1.5rem;font-weight:700;line-height:1;color:var(--pine-700)}.ov-l{font-size:.65rem;color:var(--carbon-400);margin-top:3px}
+    .ov-sum{padding:10px 16px;background:var(--pine-50);border-radius:var(--r-lg);margin-bottom:24px;font-size:.8125rem;color:var(--carbon-500)}
+
+    /* Tabs */
+    .tabs{display:flex;gap:0;border-bottom:2px solid var(--parchment-200);margin-bottom:24px;overflow-x:auto}.tab{padding:10px 14px;font-size:.8125rem;font-weight:600;color:var(--carbon-400);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .15s;white-space:nowrap}.tab:hover{color:var(--carbon-900);background:var(--parchment-25)}.tab.on{color:var(--pine-700);border-bottom-color:var(--pine-700)}
+    .sp{display:none}.sp.on{display:block;animation:fi .2s ease}@keyframes fi{from{opacity:0}to{opacity:1}}
+
+    /* Card */
+    .card{padding:20px;background:var(--white);border:1px solid var(--parchment-200);border-radius:var(--r-lg);margin-bottom:14px}.card h3{font-size:1rem;font-weight:700;margin-bottom:4px}.card .desc{font-size:.8125rem;color:var(--carbon-500);margin-bottom:14px;line-height:1.5}.card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.card-h h3{margin-bottom:0}
+
+    /* Model card */
+    .mc{padding:18px;background:var(--white);border:1px solid var(--parchment-200);border-radius:var(--r-lg);margin-bottom:12px;transition:border .15s}.mc:hover{border-color:var(--pine-300)}
+    .mc-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px}.mc-name{font-size:1rem;font-weight:700}
+    .mc-tier{font-size:.6875rem;font-weight:600;padding:3px 10px;border-radius:var(--r-full)}.mc-tier.fast{color:var(--pine-400);background:var(--pine-50)}.mc-tier.standard{color:var(--pine-700);background:var(--pine-100)}.mc-tier.powerful{color:var(--pine-900);background:var(--pine-200)}.mc-tier.fallback{color:var(--carbon-400);background:var(--parchment-100)}
+    .mc-meta{font-size:.75rem;color:var(--carbon-400);margin-bottom:8px}
+    .mc-best{margin-bottom:6px}.mc-best-label{font-size:.6875rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--carbon-400);margin-bottom:4px}
+    .mc-tags{display:flex;flex-wrap:wrap;gap:4px}.mc-tag{font-size:.6875rem;padding:3px 8px;border-radius:var(--r-full);font-weight:500}.mc-tag.good{color:var(--green-700);background:var(--green-100)}.mc-tag.no{color:var(--carbon-300);background:var(--parchment-25);text-decoration:line-through}
+    .mc-specs{display:flex;gap:14px;flex-wrap:wrap;font-size:.75rem;color:var(--carbon-500);margin-bottom:6px}.mc-specs b{color:var(--carbon-900)}
+    .mc-stats{font-size:.75rem;color:var(--carbon-400);padding-top:8px;border-top:1px solid var(--parchment-100)}
+    .mc-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+    /* Capability bar */
+    .cap-row{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.75rem}.cap-label{width:130px;color:var(--carbon-500);flex-shrink:0}.cap-bar{flex:1;height:6px;background:var(--parchment-200);border-radius:var(--r-full);overflow:hidden;max-width:180px}.cap-fill{height:100%;border-radius:var(--r-full);background:var(--pine-500)}.cap-val{width:70px;font-size:.68rem;color:var(--carbon-400)}
+
+    /* Intent map */
+    .intent-cat{margin-bottom:10px}.intent-cat-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--pine-50);border-radius:var(--r-lg);cursor:pointer;border:1px solid var(--pine-200)}.intent-cat-head:hover{background:var(--pine-100)}.intent-cat-name{font-size:.875rem;font-weight:700;flex:1}.intent-cat-count{font-size:.6875rem;color:var(--carbon-400)}.intent-cat-chev{color:var(--carbon-400);transition:transform .2s;font-size:.7rem}.intent-cat.open .intent-cat-chev{transform:rotate(90deg)}
+    .intent-subs{display:none;border:1px solid var(--parchment-200);border-top:none;border-radius:0 0 var(--r-lg) var(--r-lg);overflow:hidden}.intent-cat.open .intent-subs{display:block}
+    .intent-sub{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 36px;border-bottom:1px solid var(--parchment-100);font-size:.8125rem}.intent-sub:last-child{border-bottom:none}.intent-sub:hover{background:var(--parchment-25)}.intent-sub-name{flex:1;font-weight:500}
+
+    /* Rule card */
+    .rule-card{display:flex;align-items:flex-start;gap:12px;padding:14px;background:var(--white);border:1px solid var(--parchment-200);border-radius:var(--r-lg);margin-bottom:10px;transition:border .15s}.rule-card:hover{border-color:var(--pine-300)}
+    .rule-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}.rule-dot.active{background:var(--green-400)}.rule-dot.timed{background:var(--gold-400)}
+    .rule-body{flex:1;min-width:0}.rule-name{font-size:.875rem;font-weight:600;margin-bottom:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .rule-type{font-size:.6875rem;font-weight:600;padding:2px 8px;border-radius:var(--r-full)}.rule-type.route{color:var(--pine-700);background:var(--pine-50)}.rule-type.boost{color:var(--green-700);background:var(--green-100)}.rule-type.limit{color:var(--bark-700);background:var(--bark-100)}.rule-type.redirect{color:var(--purple-700);background:var(--purple-50)}.rule-type.timed{color:var(--bark-700);background:var(--gold-50)}.rule-type.keyword{color:var(--carbon-500);background:var(--parchment-100)}
+    .rule-desc{font-size:.8125rem;color:var(--carbon-500);line-height:1.4;margin-bottom:4px}.rule-meta{font-size:.6875rem;color:var(--carbon-400)}.rule-meta b{color:var(--carbon-900)}
+    .rule-actions{display:flex;gap:6px;flex-shrink:0;align-self:center;flex-wrap:wrap}
+    .rule-timer{font-size:.6875rem;font-weight:600;color:var(--bark-700);background:var(--gold-50);padding:3px 10px;border-radius:var(--r-full)}
+
+    /* Provider */
+    .prov{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--parchment-200);border-radius:var(--r-lg);margin-bottom:10px;background:var(--white)}.prov.connected{border-color:var(--green-400)}.prov-icon{font-size:1.25rem;flex-shrink:0}.prov-info{flex:1}.prov-name{font-size:.875rem;font-weight:600}.prov-meta{font-size:.75rem;color:var(--carbon-400)}.prov-status{font-size:.6875rem;font-weight:600;color:var(--green-700)}.prov-status.off{color:var(--carbon-300)}
+
+    /* Test */
+    .test-result{margin-top:12px;padding:14px;background:var(--white);border:1px solid var(--parchment-200);border-radius:var(--r-lg)}
+    .test-model-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.test-model-name{font-size:.875rem;font-weight:600}.test-model-stats{font-size:.75rem;color:var(--carbon-400);display:flex;gap:12px}.test-model-stats b{color:var(--carbon-900)}
+    .test-output{font-size:.8125rem;color:var(--carbon-500);line-height:1.5;padding:10px;background:var(--parchment-25);border-radius:var(--r-md);margin-top:6px}
+    .test-rec{margin-top:12px;padding:10px 14px;background:var(--pine-50);border-radius:var(--r-md);font-size:.8125rem;color:var(--pine-700)}
+
+    /* Forms */
+    .inp{width:100%;height:40px;padding:0 12px;border:1px solid var(--carbon-200);border-radius:var(--r-md);font-family:inherit;font-size:.8125rem;background:var(--white);transition:border .15s}.inp:focus{outline:none;border-color:var(--pine-500);box-shadow:var(--shadow-focus)}select.inp{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B6560' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}textarea.inp{height:auto;min-height:70px;padding:10px 12px;resize:vertical;line-height:1.5}
+    .field{margin-bottom:14px}.field>label{display:block;font-size:.8125rem;font-weight:600;margin-bottom:5px}.field .help{font-size:.75rem;color:var(--carbon-400);margin-top:3px}
+    .cb-row{display:flex;gap:12px;margin:10px 0;flex-wrap:wrap}.cb-item{display:flex;align-items:center;gap:6px;font-size:.8125rem;cursor:pointer}.cb-item input{appearance:none;width:18px;height:18px;border:1.5px solid var(--carbon-200);border-radius:var(--r-sm);cursor:pointer;position:relative;transition:all .15s}.cb-item input:checked{background:var(--pine-700);border-color:var(--pine-700)}.cb-item input:checked::after{content:'';position:absolute;left:4px;top:1px;width:6px;height:9px;border:2px solid white;border-top:none;border-left:none;transform:rotate(45deg)}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:var(--r-md);font-family:inherit;font-size:.8125rem;font-weight:600;cursor:pointer;transition:all .15s;border:none}.btn-p{background:var(--pine-700);color:white}.btn-p:hover{background:var(--pine-800)}.btn-s{background:var(--white);color:var(--pine-700);border:1.5px solid var(--pine-700)}.btn-s:hover{background:var(--pine-50)}.btn-g{background:none;color:var(--carbon-500);border:1px solid var(--parchment-200)}.btn-g:hover{background:var(--parchment-25)}.btn-sm{height:30px;padding:0 10px;font-size:.7rem}.btn-a{background:var(--gold-400);color:var(--carbon-900)}.btn-a:hover{background:var(--gold-300)}
+    .info{padding:10px 14px;border-radius:var(--r-md);font-size:.8125rem;line-height:1.5;margin-bottom:14px}.info-t{background:var(--pine-50);border-left:3px solid var(--pine-700);color:var(--carbon-500)}.info-green{background:var(--green-100);border-left:3px solid var(--green-400);color:var(--carbon-500)}
+
+    /* Modal */
+    .modal-bg{display:none;position:fixed;inset:0;background:rgba(30,28,26,.45);z-index:100;align-items:center;justify-content:center;padding:16px}.modal-bg.open{display:flex}
+    .modal{background:var(--white);border-radius:var(--r-xl);max-width:680px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:mIn .2s ease}@keyframes mIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+    .mhdr{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--parchment-200)}.mhdr h2{font-size:1.125rem;font-weight:700}.mx{width:32px;height:32px;border-radius:var(--r-md);border:none;background:none;font-size:1.25rem;color:var(--carbon-400);cursor:pointer;display:flex;align-items:center;justify-content:center}.mx:hover{background:var(--parchment-100);color:var(--carbon-900)}
+    .mbody{padding:24px}.mfoot{padding:16px 24px;border-top:1px solid var(--parchment-200);display:flex;justify-content:flex-end;gap:10px}
+    .tbl{width:100%;border-collapse:collapse;font-size:.8125rem}.tbl th{text-align:left;font-size:.6875rem;font-weight:600;color:var(--carbon-400);padding:8px;border-bottom:1px solid var(--parchment-200);text-transform:uppercase;letter-spacing:.04em}.tbl td{padding:8px;border-bottom:1px solid var(--parchment-100)}.tbl tr:hover td{background:var(--parchment-25)}
+    .tog{width:40px;height:22px;border-radius:var(--r-full);background:var(--carbon-200);cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;border:none}.tog.on{background:var(--pine-700)}.tog::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:white;transition:transform .2s;box-shadow:var(--shadow-sm)}.tog.on::after{transform:translateX(18px)}
+
+    /* Step wizard in modal */
+    .wiz-steps{display:flex;gap:0;margin-bottom:20px;border-bottom:2px solid var(--parchment-200)}.wiz-step{flex:1;text-align:center;padding:10px 8px;font-size:.7rem;font-weight:600;color:var(--carbon-400);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}.wiz-step.active{color:var(--pine-700);border-bottom-color:var(--pine-700)}.wiz-step.done{color:var(--green-700);border-bottom-color:var(--green-400)}
+    .wiz-panel{display:none}.wiz-panel.active{display:block}
+
+    /* Routing table */
+    .route-row{display:flex;align-items:center;gap:0;padding:12px;border:1px solid var(--parchment-200);border-radius:var(--r-lg);margin-bottom:8px;background:var(--white)}.route-tier{width:90px;font-weight:700;font-size:.875rem}.route-model{width:110px;font-size:.8125rem;color:var(--carbon-500)}.route-when{flex:1;font-size:.8125rem;color:var(--carbon-500)}.route-cost{width:70px;text-align:right;font-size:.8125rem;font-weight:600}.route-pct{width:50px;text-align:right;font-size:.875rem;font-weight:700;color:var(--pine-700)}
+
+    .toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;background:var(--pine-700);color:white;border-radius:var(--r-lg);font-size:.875rem;font-weight:600;box-shadow:var(--shadow-md);transform:translateY(80px);opacity:0;transition:all .3s ease;z-index:200}.toast.show{transform:translateY(0);opacity:1}
+
+    @media(max-width:1024px){.sidebar{width:56px}.sb-logo .sb-lt,.sb-sep,.sb-item span:not(.ic){display:none}.sb-logo{padding:0 12px}.sb-item{padding:10px 0;justify-content:center}.main{margin-left:56px}.content{padding:20px 16px}}
+    @media(max-width:640px){.sidebar{display:none}.main{margin-left:0}.ov{flex-direction:column}.modal{max-width:100%;max-height:100vh;border-radius:var(--r-lg)}}
+  </style>
+  <script>(function(){try{var t=localStorage.getItem('niha-mockup-theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../_theme.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="sb-logo"><div class="sb-lm">t<span class="gd"></span></div><span class="sb-lt">niha</span></div>
+  <div class="sb-item"><span class="ic">📊</span><span>Dashboard</span></div>
+  <div class="sb-item"><span class="ic">📁</span><span>Workspaces</span></div>
+  <div class="sb-item"><span class="ic">🤖</span><span>Agents</span></div>
+  <div class="sb-item"><span class="ic">📜</span><span>Rules</span></div>
+  <div class="sb-item on"><span class="ic">🧠</span><span>Models</span></div>
+  <div class="sb-item"><span class="ic">⚡</span><span>Tokens</span></div>
+  <div class="sb-item"><span class="ic">💚</span><span>Health</span></div>
+  <div class="sb-sep">Settings</div>
+  <div class="sb-item"><span class="ic">⚙</span><span>Settings</span></div>
+</div>
+
+<div class="main">
+  <div class="topbar"><div class="bc"><b>Model Intelligence</b></div><div class="av">JS</div></div>
+  <div class="content">
+    <div class="al"></div>
+    <div class="pt">Model Intelligence</div>
+    <div class="ps">Catalog, routing rules, and intent-based model selection.</div>
+
+    <div class="ov">
+      <div class="ov-c"><div class="ov-n">5</div><div class="ov-l">Active models</div></div>
+      <div class="ov-c"><div class="ov-n">73%</div><div class="ov-l">Fast tier</div></div>
+      <div class="ov-c"><div class="ov-n">22%</div><div class="ov-l">Standard</div></div>
+      <div class="ov-c"><div class="ov-n">5%</div><div class="ov-l">Powerful</div></div>
+      <div class="ov-c"><div class="ov-n">12</div><div class="ov-l">Active rules</div></div>
+      <div class="ov-c"><div class="ov-n">94%</div><div class="ov-l">Optimal match</div></div>
+    </div>
+    <div class="ov-sum">4,847 routing decisions · 94% optimal match · 6% escalated mid-task</div>
+
+    <div class="tabs">
+      <div class="tab on" onclick="showTab('catalog')">Model Catalog</div>
+      <div class="tab" onclick="showTab('intents')">Intent Map</div>
+      <div class="tab" onclick="showTab('rules')">Routing Rules</div>
+      <div class="tab" onclick="showTab('providers')">Providers</div>
+      <div class="tab" onclick="showTab('test')">Test Workbench</div>
+    </div>
+
+    <!-- ===== MODEL CATALOG ===== -->
+    <div class="sp on" id="sp-catalog">
+      <div style="display:flex;gap:8px;margin-bottom:16px"><input class="inp" style="flex:1;height:36px;font-size:.8125rem" placeholder="Search models..."><select class="inp" style="width:130px;height:36px;font-size:.75rem"><option>All providers</option><option>Anthropic</option><option>OpenAI</option><option>Google</option></select></div>
+
+      <!-- Haiku -->
+      <div class="mc">
+        <div class="mc-head"><div class="mc-name">Claude 3.5 Haiku</div><span class="mc-tier fast">Fast Tier</span></div>
+        <div class="mc-meta">Anthropic · ✓ Active · $0.25/1K in · $1.25/1K out</div>
+        <div class="mc-best"><div class="mc-best-label">Best for</div><div class="mc-tags"><span class="mc-tag good">Formatting</span><span class="mc-tag good">Quick lookup</span><span class="mc-tag good">Snippets</span><span class="mc-tag good">Summarisation</span><span class="mc-tag no">Architecture</span><span class="mc-tag no">Deep security</span></div></div>
+        <div class="mc-specs"><span>Context: <b>200K</b></span><span>Output: <b>8K</b></span><span>Latency: <b>~200ms</b></span></div>
+        <div class="mc-stats">This month: 3,538 requests (73%) · $198 · Avg 180ms</div>
+        <div class="mc-actions"><button class="btn btn-g btn-sm" onclick="openM('m-bench')">View benchmarks</button><button class="btn btn-g btn-sm" onclick="openM('m-config')">Configure</button><button class="btn btn-s btn-sm" onclick="openM('m-test-single')">Test with prompt</button></div>
+      </div>
+
+      <!-- Sonnet -->
+      <div class="mc">
+        <div class="mc-head"><div class="mc-name">Claude 3.5 Sonnet</div><span class="mc-tier standard">Standard Tier</span></div>
+        <div class="mc-meta">Anthropic · ✓ Active · $3.00/1K in · $15.00/1K out</div>
+        <div class="mc-best"><div class="mc-best-label">Best for</div><div class="mc-tags"><span class="mc-tag good">Code review</span><span class="mc-tag good">Code generation</span><span class="mc-tag good">Bug detection</span><span class="mc-tag good">Test gen</span><span class="mc-tag no">Novel design</span></div></div>
+        <div class="mc-specs"><span>Context: <b>200K</b></span><span>Output: <b>16K</b></span><span>Latency: <b>~500ms</b></span></div>
+        <div class="mc-stats">This month: 1,067 requests (22%) · $487 · Avg 480ms</div>
+        <div class="mc-actions"><button class="btn btn-g btn-sm" onclick="openM('m-bench')">View benchmarks</button><button class="btn btn-g btn-sm" onclick="openM('m-config')">Configure</button><button class="btn btn-s btn-sm" onclick="openM('m-test-single')">Test with prompt</button></div>
+      </div>
+
+      <!-- Opus -->
+      <div class="mc">
+        <div class="mc-head"><div class="mc-name">Claude Opus 4</div><span class="mc-tier powerful">Powerful Tier</span></div>
+        <div class="mc-meta">Anthropic · ✓ Active · $15.00/1K in · $75.00/1K out</div>
+        <div class="mc-best"><div class="mc-best-label">Best for</div><div class="mc-tags"><span class="mc-tag good">Architecture</span><span class="mc-tag good">Multi-step reasoning</span><span class="mc-tag good">Deep security</span><span class="mc-tag good">Impact analysis</span></div></div>
+        <div class="mc-specs"><span>Context: <b>200K</b></span><span>Output: <b>32K</b></span><span>Latency: <b>~1.5s</b></span></div>
+        <div class="mc-stats">This month: 242 requests (5%) · $162 · Avg 1.8s</div>
+        <div class="mc-actions"><button class="btn btn-g btn-sm" onclick="openM('m-bench')">View benchmarks</button><button class="btn btn-g btn-sm" onclick="openM('m-config')">Configure</button><button class="btn btn-s btn-sm" onclick="openM('m-test-single')">Test with prompt</button></div>
+      </div>
+
+      <!-- GPT-4o -->
+      <div class="mc" style="opacity:.7"><div class="mc-head"><div class="mc-name">GPT-4o</div><span class="mc-tier fallback">Fallback</span></div><div class="mc-meta">OpenAI · ✓ Standby · This month: 0 requests</div><div class="mc-actions"><button class="btn btn-g btn-sm" onclick="openM('m-bench')">Benchmarks</button><button class="btn btn-g btn-sm" onclick="openM('m-config')">Configure</button></div></div>
+
+      <!-- Gemini -->
+      <div class="mc" style="opacity:.5;border-style:dashed"><div class="mc-head"><div class="mc-name">Gemini 2.0 Flash</div><span class="mc-tier fast">Fast Tier</span></div><div class="mc-meta">Google · ○ Available (not configured)</div><div class="mc-actions"><button class="btn btn-p btn-sm" onclick="openM('m-add-model')">Enable this model</button></div></div>
+
+      <button class="btn btn-s" style="margin-top:8px" onclick="openM('m-add-model')">+ Add model from provider</button>
+    </div>
+
+    <!-- ===== INTENT MAP (same as before) ===== -->
+    <div class="sp" id="sp-intents">
+      <div class="info info-t">Define what your agents do, and which model handles each type. Click a category to expand.</div>
+      <div class="intent-cat open" onclick="this.classList.toggle('open')"><div class="intent-cat-head"><span class="intent-cat-name">CODE</span><span class="intent-cat-count">6 intents</span><span class="intent-cat-chev">▶</span></div><div class="intent-subs"><div class="intent-sub"><span class="intent-sub-name">Code generation</span><span style="font-size:.7rem;color:var(--carbon-400)">New code from spec</span><select class="inp" style="width:120px;height:28px;font-size:.7rem"><option>Fast</option><option selected>Standard</option><option>Powerful</option></select></div><div class="intent-sub"><span class="intent-sub-name">Code review</span><span style="font-size:.7rem;color:var(--carbon-400)">PR review</span><select class="inp" style="width:120px;height:28px;font-size:.7rem"><option>Fast</option><option selected>Standard</option><option>Powerful</option></select></div><div class="intent-sub"><span class="intent-sub-name">Code formatting</span><span style="font-size:.7rem;color:var(--carbon-400)">Style, lint</span><select class="inp" style="width:120px;height:28px;font-size:.7rem"><option selected>Fast</option><option>Standard</option><option>Powerful</option></select></div><div class="intent-sub"><span class="intent-sub-name">Code completion</span><span style="font-size:.7rem;color:var(--carbon-400)">Autocomplete</span><select class="inp" style="width:120px;height:28px;font-size:.7rem"><option selected>Fast</option><option>Standard</option><option>Powerful</option></select></div></div></div>
+      <div class="intent-cat" onclick="this.classList.toggle('open')"><div class="intent-cat-head"><span class="intent-cat-name">REASONING</span><span class="intent-cat-count">5 intents</span><span class="intent-cat-chev">▶</span></div><div class="intent-subs"><div class="intent-sub"><span class="intent-sub-name">Architecture design</span><span style="font-size:.7rem;color:var(--carbon-400)">System design</span><select class="inp" style="width:120px;height:28px;font-size:.7rem"><option>Fast</option><option>Standard</option><option selected>Powerful</option></select></div><div class="intent-sub"><span class="intent-sub-name">Multi-step planning</span><span style="font-size:.7rem;color:var(--carbon-400)">Complex</span><select class="inp" style="width:120px;height:28px;font-size:.7rem"><option>Fast</option><option>Standard</option><option selected>Powerful</option></select></div><div class="intent-sub"><span class="intent-sub-name">Impact analysis</span><span style="font-size:.7rem;color:var(--carbon-400)">Change assessment</span><select class="inp" style="width:120px;height:28px;font-size:.7rem"><option>Fast</option><option selected>Standard</option><option>Powerful</option></select></div></div></div>
+      <div class="intent-cat" onclick="this.classList.toggle('open')"><div class="intent-cat-head"><span class="intent-cat-name">CONTENT</span><span class="intent-cat-count">4 intents</span><span class="intent-cat-chev">▶</span></div><div class="intent-subs"><div class="intent-sub"><span class="intent-sub-name">Documentation</span><span style="font-size:.7rem;color:var(--carbon-400)">API docs</span><select class="inp" style="width:120px;height:28px;font-size:.7rem"><option selected>Fast</option><option>Standard</option><option>Powerful</option></select></div><div class="intent-sub"><span class="intent-sub-name">Summarisation</span><span style="font-size:.7rem;color:var(--carbon-400)">Condensing</span><select class="inp" style="width:120px;height:28px;font-size:.7rem"><option selected>Fast</option><option>Standard</option><option>Powerful</option></select></div></div></div>
+      <div class="intent-cat" onclick="this.classList.toggle('open')"><div class="intent-cat-head"><span class="intent-cat-name">ANALYSIS</span><span class="intent-cat-count">3 intents</span><span class="intent-cat-chev">▶</span></div><div class="intent-subs"><div class="intent-sub"><span class="intent-sub-name">Security scanning</span><span style="font-size:.7rem;color:var(--carbon-400)">Vulnerability</span><select class="inp" style="width:120px;height:28px;font-size:.7rem"><option>Fast</option><option selected>Standard</option><option>Powerful</option></select></div></div></div>
+      <div class="intent-cat" onclick="this.classList.toggle('open')"><div class="intent-cat-head"><span class="intent-cat-name">OPERATIONAL</span><span class="intent-cat-count">3 intents</span><span class="intent-cat-chev">▶</span></div><div class="intent-subs"><div class="intent-sub"><span class="intent-sub-name">Incident response</span><span style="font-size:.7rem;color:var(--carbon-400)">Emergency</span><select class="inp" style="width:120px;height:28px;font-size:.7rem"><option>Fast</option><option>Standard</option><option selected>Powerful</option></select></div></div></div>
+    </div>
+
+    <!-- ===== ROUTING RULES ===== -->
+    <div class="sp" id="sp-rules">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="display:flex;gap:6px"><span class="btn btn-g btn-sm" style="background:var(--pine-50);color:var(--pine-700);border-color:var(--pine-200)">Active (12)</span><span class="btn btn-g btn-sm">Drafts (2)</span><span class="btn btn-g btn-sm">Expired (5)</span></div><button class="btn btn-p btn-sm" onclick="openM('m-new-rule')">+ New Rule</button></div>
+
+      <div class="rule-card"><div class="rule-dot active"></div><div class="rule-body"><div class="rule-name">"Architecture → Powerful" <span class="rule-type route">Route to</span></div><div class="rule-desc">All architecture design intents → Powerful tier</div><div class="rule-meta">All agents · Permanent · <b>HIGH</b> · 47 matches · +$340/mo</div></div><div class="rule-actions"><button class="btn btn-g btn-sm" onclick="openM('m-edit-rule')">Edit</button><button class="btn btn-g btn-sm">Pause</button></div></div>
+
+      <div class="rule-card"><div class="rule-dot active"></div><div class="rule-body"><div class="rule-name">"Security keywords → Standard" <span class="rule-type boost">Boost</span> <span class="rule-type keyword">Keyword</span></div><div class="rule-desc">When 'security','vulnerability','CVE' in prompt → min Standard</div><div class="rule-meta">All agents · Permanent · <b>HIGH</b> · 89 matches</div></div><div class="rule-actions"><button class="btn btn-g btn-sm" onclick="openM('m-edit-rule')">Edit</button><button class="btn btn-g btn-sm">Pause</button></div></div>
+
+      <div class="rule-card"><div class="rule-dot active"></div><div class="rule-body"><div class="rule-name">"doc-writer → Fast only" <span class="rule-type limit">Limit</span></div><div class="rule-desc">doc-writer agent → never above Fast</div><div class="rule-meta">doc-writer · Permanent · <b>MEDIUM</b> · Saves ~$120/mo</div></div><div class="rule-actions"><button class="btn btn-g btn-sm" onclick="openM('m-edit-rule')">Edit</button><button class="btn btn-g btn-sm">Pause</button></div></div>
+
+      <div class="rule-card" style="border-color:var(--gold-300);background:var(--gold-50)"><div class="rule-dot timed"></div><div class="rule-body"><div class="rule-name">"Incident → all Powerful" <span class="rule-type timed">Time-bound</span> <span class="rule-type route">Route to</span> <span class="rule-timer">⏱ 23h left</span></div><div class="rule-desc">Active incident: all payment-service actions → Powerful</div><div class="rule-meta">payment-service · 23h remaining · <b>CRITICAL</b></div></div><div class="rule-actions"><button class="btn btn-g btn-sm" onclick="openM('m-edit-rule')">Edit</button><button class="btn btn-g btn-sm">End now</button></div></div>
+
+      <div class="rule-card"><div class="rule-dot active"></div><div class="rule-body"><div class="rule-name">"Image gen → DALL-E 3" <span class="rule-type redirect">Redirect</span></div><div class="rule-desc">Image generation intents → OpenAI DALL-E 3</div><div class="rule-meta">All agents · Permanent · <b>MEDIUM</b> · 12 matches</div></div><div class="rule-actions"><button class="btn btn-g btn-sm" onclick="openM('m-edit-rule')">Edit</button><button class="btn btn-g btn-sm">Pause</button></div></div>
+    </div>
+
+    <!-- ===== PROVIDERS ===== -->
+    <div class="sp" id="sp-providers">
+      <div class="prov connected"><div class="prov-icon">🟢</div><div class="prov-info"><div class="prov-name">Anthropic (Claude)</div><div class="prov-meta">Primary · Haiku, Sonnet, Opus · 120ms avg · 99.97% uptime</div></div><div class="prov-status">✓ Connected</div><button class="btn btn-g btn-sm" style="margin-left:8px" onclick="openM('m-manage-prov')">Manage</button></div>
+      <div class="prov connected"><div class="prov-icon">🔵</div><div class="prov-info"><div class="prov-name">OpenAI (GPT + DALL-E)</div><div class="prov-meta">Fallback + Images · GPT-4o, DALL-E 3 · Last tested: 2h ago</div></div><div class="prov-status">✓ Connected</div><button class="btn btn-g btn-sm" style="margin-left:8px" onclick="openM('m-manage-prov')">Manage</button></div>
+      <div class="prov" style="border-style:dashed"><div class="prov-icon">⚪</div><div class="prov-info"><div class="prov-name">Google (Gemini)</div><div class="prov-meta">Gemini 2.0 Flash, Pro available</div></div><div class="prov-status off">Not connected</div><button class="btn btn-p btn-sm" style="margin-left:8px" onclick="openM('m-add-model')">Connect</button></div>
+      <div class="card" style="margin-top:14px"><div class="card-h"><h3>Architect Mode</h3><button class="tog on" onclick="this.classList.toggle('on')"></button></div><div class="desc">Plan with Powerful → execute with Fast/Standard. Saves 40-60%.</div><div class="info info-green">Used <b>47 times</b> this month · Saved <b>$340</b></div></div>
+      <div class="card"><h3>Fallback Chain</h3><div class="desc">When the primary provider fails, requests automatically route through this chain. Visualised per model tier.</div>
+        <div style="margin-bottom:14px">
+          <div style="font-weight:600;font-size:.8125rem;margin-bottom:6px">Fast Tier</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:.8125rem;flex-wrap:wrap"><span style="padding:6px 12px;background:var(--pine-50);border:1px solid var(--pine-200);border-radius:var(--r-md);font-weight:600">Haiku <span style="font-size:.65rem;color:var(--carbon-400)">(primary)</span></span><span style="color:var(--carbon-300)">&rarr;</span><span style="padding:6px 12px;background:var(--parchment-100);border:1px solid var(--parchment-200);border-radius:var(--r-md)">GPT-4o Mini <span style="font-size:.65rem;color:var(--carbon-400)">(fallback 1)</span></span><span style="color:var(--carbon-300)">&rarr;</span><span style="padding:6px 12px;background:var(--red-50);border:1px solid #E8B4B4;border-radius:var(--r-md);color:var(--red-700)">Error response</span></div>
+        </div>
+        <div style="margin-bottom:14px">
+          <div style="font-weight:600;font-size:.8125rem;margin-bottom:6px">Standard Tier</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:.8125rem;flex-wrap:wrap"><span style="padding:6px 12px;background:var(--pine-50);border:1px solid var(--pine-200);border-radius:var(--r-md);font-weight:600">Sonnet <span style="font-size:.65rem;color:var(--carbon-400)">(primary)</span></span><span style="color:var(--carbon-300)">&rarr;</span><span style="padding:6px 12px;background:var(--parchment-100);border:1px solid var(--parchment-200);border-radius:var(--r-md)">GPT-4o <span style="font-size:.65rem;color:var(--carbon-400)">(fallback 1)</span></span><span style="color:var(--carbon-300)">&rarr;</span><span style="padding:6px 12px;background:var(--parchment-100);border:1px solid var(--parchment-200);border-radius:var(--r-md)">Haiku <span style="font-size:.65rem;color:var(--carbon-400)">(fallback 2 &mdash; downgrade)</span></span><span style="color:var(--carbon-300)">&rarr;</span><span style="padding:6px 12px;background:var(--red-50);border:1px solid #E8B4B4;border-radius:var(--r-md);color:var(--red-700)">Error</span></div>
+        </div>
+        <div style="margin-bottom:14px">
+          <div style="font-weight:600;font-size:.8125rem;margin-bottom:6px">Powerful Tier</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:.8125rem;flex-wrap:wrap"><span style="padding:6px 12px;background:var(--pine-50);border:1px solid var(--pine-200);border-radius:var(--r-md);font-weight:600">Opus <span style="font-size:.65rem;color:var(--carbon-400)">(primary)</span></span><span style="color:var(--carbon-300)">&rarr;</span><span style="padding:6px 12px;background:var(--parchment-100);border:1px solid var(--parchment-200);border-radius:var(--r-md)">Sonnet <span style="font-size:.65rem;color:var(--carbon-400)">(fallback 1 &mdash; downgrade)</span></span><span style="color:var(--carbon-300)">&rarr;</span><span style="padding:6px 12px;background:var(--red-50);border:1px solid #E8B4B4;border-radius:var(--r-md);color:var(--red-700)">Error</span></div>
+        </div>
+        <div class="info info-t">Fallback chains are editable per tier. Downgrade fallbacks (e.g., Opus&rarr;Sonnet) use a cheaper model when the primary is unavailable &mdash; better than failing.</div>
+      </div>
+
+      <div class="card"><h3>Fallback Trigger & Retry</h3>
+        <div class="field"><label>Trigger fallback when</label><select class="inp" style="max-width:400px"><option selected>Primary returns error OR latency &gt;5s</option><option>Primary returns error only</option><option>Latency &gt;3s (aggressive)</option><option>Latency &gt;10s (conservative)</option></select></div>
+        <div class="field"><label>Retry attempts before fallback</label><select class="inp" style="max-width:250px"><option>0 &mdash; fail immediately to fallback</option><option selected>1 retry with 2s delay</option><option>2 retries with exponential backoff</option><option>3 retries (aggressive &mdash; slower)</option></select><div class="help">How many times to retry the primary before switching to fallback chain.</div></div>
+        <div class="field"><label>Fallback notification</label><select class="inp" style="max-width:300px"><option>None &mdash; silent failover</option><option selected>Notify on 3+ fallbacks in 1 hour</option><option>Notify on every fallback</option></select><div class="help">Get alerted when fallback is being used frequently &mdash; may indicate a provider issue.</div></div>
+        <button class="btn btn-p" onclick="saved()">Save fallback config</button>
+      </div>
+
+      <div class="card"><h3>Provider Health</h3><div class="desc">Real-time status of connected providers.</div>
+        <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Provider</th><th style="text-align:center">Status</th><th style="text-align:center">Uptime (30d)</th><th style="text-align:center">Avg Latency</th><th style="text-align:center">Error Rate</th><th style="text-align:center">Last Check</th></tr></thead><tbody>
+          <tr><td style="font-weight:700">Anthropic</td><td style="text-align:center"><span style="color:var(--green-700);font-weight:700">&#9679; Healthy</span></td><td style="text-align:center">99.97%</td><td style="text-align:center">120ms</td><td style="text-align:center">0.03%</td><td style="text-align:center;font-size:.75rem;color:var(--carbon-400)">30s ago</td></tr>
+          <tr><td style="font-weight:700">OpenAI</td><td style="text-align:center"><span style="color:var(--green-700);font-weight:700">&#9679; Healthy</span></td><td style="text-align:center">99.82%</td><td style="text-align:center">340ms</td><td style="text-align:center">0.18%</td><td style="text-align:center;font-size:.75rem;color:var(--carbon-400)">30s ago</td></tr>
+          <tr><td style="font-weight:700;color:var(--carbon-300)">Google</td><td style="text-align:center"><span style="color:var(--carbon-300)">&#9675; Not connected</span></td><td style="text-align:center">&mdash;</td><td style="text-align:center">&mdash;</td><td style="text-align:center">&mdash;</td><td style="text-align:center">&mdash;</td></tr>
+        </tbody></table></div>
+        <div style="font-size:.75rem;color:var(--carbon-400);margin-top:8px">Fallback used <b>3 times</b> in past 30 days (all OpenAI latency &gt;5s events). Provider health is good.</div>
+      </div>
+    </div>
+
+    <!-- ===== TEST WORKBENCH ===== -->
+    <div class="sp" id="sp-test">
+      <div class="card"><h3>Compare Models Side-by-Side</h3><div class="desc">Paste a real prompt and compare quality + cost.</div>
+        <textarea class="inp" rows="4">Review this TypeScript function for security vulnerabilities:
+
+async function getUserData(userId: string) {
+  const query = `SELECT * FROM users WHERE id = '${userId}'`;
+  return await db.query(query);
+}</textarea>
+        <div class="cb-row" style="margin-top:8px"><label class="cb-item"><input type="checkbox" checked><span>Haiku</span></label><label class="cb-item"><input type="checkbox" checked><span>Sonnet</span></label><label class="cb-item"><input type="checkbox" checked><span>Opus</span></label></div>
+        <button class="btn btn-p" style="margin-top:6px" onclick="document.getElementById('test-results').style.display='block'">Run comparison</button>
+      </div>
+      <div id="test-results" style="display:none">
+        <div class="test-result"><div class="test-model-head"><div class="test-model-name">Haiku (Fast)</div><div class="test-model-stats"><span><b>180ms</b></span><span><b>$0.003</b></span><span>Value: <b>0.62</b></span></div></div><div class="test-output">"The function has a potential SQL injection vulnerability."</div><div style="font-size:.7rem;color:var(--carbon-400);margin-top:4px;font-style:italic">Basic detection only</div></div>
+        <div class="test-result" style="border-color:var(--pine-300)"><div class="test-model-head"><div class="test-model-name">Sonnet (Standard)</div><div class="test-model-stats"><span><b>520ms</b></span><span><b>$0.04</b></span><span>Value: <b style="color:var(--green-700)">0.89</b></span></div></div><div class="test-output"><b>Critical: SQL injection.</b> Fix: Use parameterised queries.<br><code style="display:block;background:var(--carbon-900);color:var(--green-400);padding:8px;border-radius:var(--r-md);margin-top:6px;font-size:.75rem">const query = 'SELECT * FROM users WHERE id = $1';<br>return await db.query(query, [userId]);</code></div></div>
+        <div class="test-result" style="border-color:var(--pine-700)"><div class="test-model-head"><div class="test-model-name">Opus (Powerful)</div><div class="test-model-stats"><span><b>1.8s</b></span><span><b>$0.21</b></span><span>Value: <b style="color:var(--green-700)">0.95</b></span></div></div><div class="test-output"><b>Critical: SQL injection.</b> Plus 3 more issues:<br>1. No input validation on userId<br>2. SELECT * exposes unnecessary columns<br>3. No audit logging of data access<br><code style="display:block;background:var(--carbon-900);color:var(--green-400);padding:8px;border-radius:var(--r-md);margin-top:6px;font-size:.75rem">async function getUserData(userId: string) {<br>  if (!userId) throw new ValidationError('Invalid ID');<br>  const query = 'SELECT id, name, email FROM users WHERE id = $1';<br>  audit.log('user_data_access', { userId });<br>  return await db.query(query, [userId]);<br>}</code></div></div>
+        <div class="test-rec"><b>Recommendation:</b> Standard is the sweet spot — 89% value at 1/5th cost of Powerful.</div>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-s btn-sm" onclick="openM('m-new-rule')">Create rule from this</button><button class="btn btn-g btn-sm">Save benchmark</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: VIEW BENCHMARKS ===== -->
+<div class="modal-bg" id="m-bench">
+  <div class="modal">
+    <div class="mhdr"><h2>Model Benchmarks</h2><button class="mx" onclick="closeM('m-bench')">×</button></div>
+    <div class="mbody">
+      <div style="display:flex;gap:12px;margin-bottom:16px"><select class="inp" style="width:200px;height:36px;font-size:.8125rem"><option selected>Claude 3.5 Sonnet</option><option>Claude 3.5 Haiku</option><option>Claude Opus 4</option><option>GPT-4o</option></select><button class="btn btn-g btn-sm">Compare models</button></div>
+
+      <div style="font-size:.8125rem;font-weight:600;margin-bottom:8px">Capability Scores</div>
+      <div class="cap-row"><span class="cap-label">Code generation</span><div class="cap-bar"><div class="cap-fill" style="width:88%"></div></div><span class="cap-val">Excellent</span></div>
+      <div class="cap-row"><span class="cap-label">Code review</span><div class="cap-bar"><div class="cap-fill" style="width:92%"></div></div><span class="cap-val">Excellent</span></div>
+      <div class="cap-row"><span class="cap-label">Reasoning</span><div class="cap-bar"><div class="cap-fill" style="width:78%"></div></div><span class="cap-val">Very good</span></div>
+      <div class="cap-row"><span class="cap-label">Security analysis</span><div class="cap-bar"><div class="cap-fill" style="width:80%"></div></div><span class="cap-val">Very good</span></div>
+      <div class="cap-row"><span class="cap-label">Documentation</span><div class="cap-bar"><div class="cap-fill" style="width:86%"></div></div><span class="cap-val">Excellent</span></div>
+      <div class="cap-row"><span class="cap-label">Image creation</span><div class="cap-bar"><div class="cap-fill" style="width:0%"></div></div><span class="cap-val" style="color:var(--carbon-300)">Not supported</span></div>
+      <div class="cap-row"><span class="cap-label">Data analysis</span><div class="cap-bar"><div class="cap-fill" style="width:82%"></div></div><span class="cap-val">Very good</span></div>
+      <div class="cap-row"><span class="cap-label">Architecture</span><div class="cap-bar"><div class="cap-fill" style="width:65%"></div></div><span class="cap-val">Good</span></div>
+      <div class="cap-row"><span class="cap-label">Translation</span><div class="cap-bar"><div class="cap-fill" style="width:85%"></div></div><span class="cap-val">Excellent</span></div>
+
+      <div style="font-size:.8125rem;font-weight:600;margin:16px 0 8px">Performance (last 30 days)</div>
+      <table class="tbl"><tbody>
+        <tr><td style="font-weight:600;width:140px">Requests</td><td>1,067</td></tr>
+        <tr><td style="font-weight:600">Tokens (in/out)</td><td>2.4M input · 890K output</td></tr>
+        <tr><td style="font-weight:600">Cost</td><td>$487</td></tr>
+        <tr><td style="font-weight:600">Latency p50/p95/p99</td><td>480ms / 1.2s / 2.1s</td></tr>
+        <tr><td style="font-weight:600">Error rate</td><td>0.02%</td></tr>
+        <tr><td style="font-weight:600">Value score avg</td><td style="color:var(--green-700);font-weight:600">0.84</td></tr>
+      </tbody></table>
+
+      <div style="font-size:.8125rem;font-weight:600;margin:16px 0 8px">Pricing</div>
+      <table class="tbl"><tbody>
+        <tr><td style="font-weight:600;width:140px">Input tokens</td><td>$3.00 / 1M tokens</td></tr>
+        <tr><td style="font-weight:600">Output tokens</td><td>$15.00 / 1M tokens</td></tr>
+        <tr><td style="font-weight:600">Cache read</td><td>$0.30 / 1M tokens (90% discount)</td></tr>
+        <tr><td style="font-weight:600">Cache write</td><td>$3.75 / 1M tokens (25% premium)</td></tr>
+      </tbody></table>
+    </div>
+    <div class="mfoot"><button class="btn btn-g" onclick="closeM('m-bench')">Close</button><button class="btn btn-s" onclick="closeM('m-bench');openM('m-test-single')">Test this model</button></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: CONFIGURE MODEL ===== -->
+<div class="modal-bg" id="m-config">
+  <div class="modal">
+    <div class="mhdr"><h2>Configure Model</h2><button class="mx" onclick="closeM('m-config')">×</button></div>
+    <div class="mbody">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:.9375rem;font-weight:600">Claude 3.5 Sonnet <span class="mc-tier standard" style="margin-left:4px">Standard</span></div>
+
+      <div class="field"><label>Tier assignment</label><select class="inp" style="max-width:300px"><option>Fast</option><option selected>Standard</option><option>Powerful</option></select><div class="help">Which routing tier this model serves. Most requests for this tier will use this model.</div></div>
+      <div class="field"><label>Temperature</label><div style="display:flex;align-items:center;gap:8px"><input class="inp" style="width:80px" value="0.7"><span style="font-size:.75rem;color:var(--carbon-400)">0.0 = deterministic · 1.0 = creative</span></div><div class="help">Lower = more consistent outputs. Higher = more varied. 0.7 recommended for code tasks.</div></div>
+      <div class="field"><label>Top P</label><input class="inp" style="width:80px" value="0.9"><div class="help">Nucleus sampling. 0.9 recommended. Lower = more focused.</div></div>
+      <div class="field"><label>Max output tokens</label><div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div><label style="font-size:.7rem">L0 Sandbox</label><input class="inp" style="width:80px;height:32px;text-align:center;font-size:.75rem" value="1024"></div>
+        <div><label style="font-size:.7rem">L1 Verified</label><input class="inp" style="width:80px;height:32px;text-align:center;font-size:.75rem" value="4096"></div>
+        <div><label style="font-size:.7rem">L2 Trusted</label><input class="inp" style="width:80px;height:32px;text-align:center;font-size:.75rem" value="8192"></div>
+        <div><label style="font-size:.7rem">L3 Autonomous</label><input class="inp" style="width:80px;height:32px;text-align:center;font-size:.75rem" value="16384"></div>
+      </div><div class="help">Max output per trust level. Higher trust = more output allowed.</div></div>
+      <div class="field"><label>Thinking budget</label><div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div><label style="font-size:.7rem">L0</label><input class="inp" style="width:70px;height:32px;text-align:center;font-size:.75rem" value="0"></div>
+        <div><label style="font-size:.7rem">L1</label><input class="inp" style="width:70px;height:32px;text-align:center;font-size:.75rem" value="2048"></div>
+        <div><label style="font-size:.7rem">L2</label><input class="inp" style="width:70px;height:32px;text-align:center;font-size:.75rem" value="16384"></div>
+        <div><label style="font-size:.7rem">L3</label><input class="inp" style="width:70px;height:32px;text-align:center;font-size:.75rem" value="∞"></div>
+      </div></div>
+      <div class="field"><label>System prompt prefix (optional)</label><textarea class="inp" rows="2" placeholder="Additional system instructions for this model only..."></textarea><div class="help">Appended to the standard system prompt. Use for model-specific instructions.</div></div>
+      <div class="field"><label>Rate limit</label><div style="display:flex;align-items:center;gap:8px"><input class="inp" style="width:80px" value="100"><span style="font-size:.75rem;color:var(--carbon-400)">requests per minute (0 = unlimited)</span></div></div>
+      <div class="field"><label>Status</label><select class="inp" style="max-width:200px"><option selected>Active</option><option>Standby (fallback only)</option><option>Disabled</option></select></div>
+    </div>
+    <div class="mfoot"><button class="btn btn-g" onclick="closeM('m-config')">Cancel</button><button class="btn btn-p" onclick="saved();closeM('m-config')">Save configuration</button></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: TEST SINGLE MODEL ===== -->
+<div class="modal-bg" id="m-test-single">
+  <div class="modal">
+    <div class="mhdr"><h2>Test Model</h2><button class="mx" onclick="closeM('m-test-single')">×</button></div>
+    <div class="mbody">
+      <div class="field"><label>Model</label><select class="inp" style="max-width:250px"><option>Claude 3.5 Haiku (Fast)</option><option selected>Claude 3.5 Sonnet (Standard)</option><option>Claude Opus 4 (Powerful)</option></select></div>
+      <div class="field"><label>Test prompt</label><textarea class="inp" rows="3" placeholder="Enter a prompt to test this model...">Explain the difference between composition and inheritance in TypeScript with a practical example.</textarea></div>
+      <button class="btn btn-p" onclick="document.getElementById('single-test-result').style.display='block'">Run test</button>
+      <div id="single-test-result" style="display:none;margin-top:14px">
+        <div style="display:flex;gap:16px;font-size:.75rem;color:var(--carbon-400);margin-bottom:8px"><span>Latency: <b style="color:var(--carbon-900)">490ms</b></span><span>Tokens: <b style="color:var(--carbon-900)">1,247</b></span><span>Cost: <b style="color:var(--carbon-900)">$0.038</b></span><span>Value: <b style="color:var(--green-700)">0.88</b></span></div>
+        <div style="padding:12px;background:var(--parchment-25);border-radius:var(--r-md);font-size:.8125rem;color:var(--carbon-500);line-height:1.6;max-height:300px;overflow-y:auto">
+          <b>Composition vs Inheritance in TypeScript:</b><br><br>
+          <b>Inheritance</b> creates an "is-a" relationship. A Dog IS an Animal. The subclass inherits all properties and methods...<br><br>
+          <b>Composition</b> creates a "has-a" relationship. A Car HAS an Engine. You build complex objects by combining simpler ones...<br><br>
+          <b>When to use what:</b><br>
+          - Inheritance: shared behaviour across a clear hierarchy<br>
+          - Composition: flexible, mix-and-match capabilities<br>
+          - Modern TypeScript: prefer composition (more flexible, less coupled)<br><br>
+          <code style="display:block;background:var(--carbon-900);color:var(--green-400);padding:8px;border-radius:var(--r-md);font-size:.7rem;line-height:1.5">// Composition example<br>interface Loggable { log(msg: string): void }<br>interface Serializable { serialize(): string }<br><br>class UserService {<br>  constructor(<br>    private logger: Loggable,<br>    private serializer: Serializable<br>  ) {}<br>}</code>
+        </div>
+      </div>
+    </div>
+    <div class="mfoot"><button class="btn btn-g" onclick="closeM('m-test-single')">Close</button></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: ADD MODEL FROM PROVIDER ===== -->
+<div class="modal-bg" id="m-add-model">
+  <div class="modal">
+    <div class="mhdr"><h2>Add Model</h2><button class="mx" onclick="closeM('m-add-model')">×</button></div>
+    <div class="mbody">
+      <div class="wiz-steps" id="add-wiz-steps">
+        <div class="wiz-step active" data-step="1">1. Provider</div>
+        <div class="wiz-step" data-step="2">2. API Key</div>
+        <div class="wiz-step" data-step="3">3. Select Models</div>
+        <div class="wiz-step" data-step="4">4. Configure</div>
+      </div>
+
+      <div class="wiz-panel active" id="add-step-1">
+        <div class="field"><label>Select provider</label></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <div style="flex:1;min-width:120px;padding:16px;border:2px solid var(--parchment-200);border-radius:var(--r-lg);text-align:center;cursor:pointer;transition:all .15s" onclick="this.style.borderColor='var(--pine-700)';this.style.background='var(--pine-50)'"><div style="font-size:1.5rem;margin-bottom:4px">🟣</div><div style="font-size:.875rem;font-weight:600">Anthropic</div><div style="font-size:.7rem;color:var(--carbon-400)">Claude models</div></div>
+          <div style="flex:1;min-width:120px;padding:16px;border:2px solid var(--parchment-200);border-radius:var(--r-lg);text-align:center;cursor:pointer;transition:all .15s" onclick="this.style.borderColor='var(--pine-700)';this.style.background='var(--pine-50)'"><div style="font-size:1.5rem;margin-bottom:4px">🟢</div><div style="font-size:.875rem;font-weight:600">OpenAI</div><div style="font-size:.7rem;color:var(--carbon-400)">GPT + DALL-E</div></div>
+          <div style="flex:1;min-width:120px;padding:16px;border:2px solid var(--pine-700);border-radius:var(--r-lg);text-align:center;cursor:pointer;background:var(--pine-50)"><div style="font-size:1.5rem;margin-bottom:4px">🔵</div><div style="font-size:.875rem;font-weight:600">Google</div><div style="font-size:.7rem;color:var(--carbon-400)">Gemini models</div></div>
+          <div style="flex:1;min-width:120px;padding:16px;border:2px solid var(--parchment-200);border-radius:var(--r-lg);text-align:center;cursor:pointer;transition:all .15s"><div style="font-size:1.5rem;margin-bottom:4px">🏠</div><div style="font-size:.875rem;font-weight:600">Ollama</div><div style="font-size:.7rem;color:var(--carbon-400)">Local models</div></div>
+          <div style="flex:1;min-width:120px;padding:16px;border:2px solid var(--parchment-200);border-radius:var(--r-lg);text-align:center;cursor:pointer;transition:all .15s"><div style="font-size:1.5rem;margin-bottom:4px">🔗</div><div style="font-size:.875rem;font-weight:600">Custom</div><div style="font-size:.7rem;color:var(--carbon-400)">OpenAI-compatible</div></div>
+        </div>
+        <div style="margin-top:14px;text-align:right"><button class="btn btn-p" onclick="wizStep('add',2)">Next →</button></div>
+      </div>
+
+      <div class="wiz-panel" id="add-step-2">
+        <div class="field"><label>API Key</label><input class="inp" type="password" placeholder="Enter your Google AI API key..." value="AIza••••••••••••••••••••••••••••"><div class="help">Your API key is encrypted and stored securely. Never shared with other users.</div></div>
+        <div class="field"><label>Base URL (optional)</label><input class="inp" placeholder="https://generativelanguage.googleapis.com (default)"><div class="help">Override for custom endpoints or proxies.</div></div>
+        <button class="btn btn-s" style="margin-bottom:14px" onclick="document.getElementById('conn-test').style.display='block'">Test connection</button>
+        <div id="conn-test" style="display:none;padding:10px;background:var(--green-100);border-radius:var(--r-md);font-size:.8125rem;color:var(--green-700)">✓ Connection successful. 2 models available: Gemini 2.0 Flash, Gemini 2.0 Pro</div>
+        <div style="margin-top:14px;display:flex;justify-content:space-between"><button class="btn btn-g" onclick="wizStep('add',1)">← Back</button><button class="btn btn-p" onclick="wizStep('add',3)">Next →</button></div>
+      </div>
+
+      <div class="wiz-panel" id="add-step-3">
+        <div style="font-size:.8125rem;font-weight:600;margin-bottom:10px">Available models from Google:</div>
+        <div style="padding:12px;border:1px solid var(--parchment-200);border-radius:var(--r-lg);margin-bottom:8px;display:flex;align-items:center;gap:12px"><label class="cb-item"><input type="checkbox" checked></label><div style="flex:1"><div style="font-size:.875rem;font-weight:600">Gemini 2.0 Flash</div><div style="font-size:.75rem;color:var(--carbon-400)">Fast tier · 1M context · $0.075/1K in · ~150ms p50</div></div><select class="inp" style="width:120px;height:30px;font-size:.7rem"><option selected>Fast tier</option><option>Standard</option></select></div>
+        <div style="padding:12px;border:1px solid var(--parchment-200);border-radius:var(--r-lg);margin-bottom:8px;display:flex;align-items:center;gap:12px"><label class="cb-item"><input type="checkbox"></label><div style="flex:1"><div style="font-size:.875rem;font-weight:600">Gemini 2.0 Pro</div><div style="font-size:.75rem;color:var(--carbon-400)">Standard tier · 2M context · $1.25/1K in · ~800ms p50</div></div><select class="inp" style="width:120px;height:30px;font-size:.7rem"><option>Fast</option><option selected>Standard</option></select></div>
+        <div style="margin-top:14px;display:flex;justify-content:space-between"><button class="btn btn-g" onclick="wizStep('add',2)">← Back</button><button class="btn btn-p" onclick="wizStep('add',4)">Next →</button></div>
+      </div>
+
+      <div class="wiz-panel" id="add-step-4">
+        <div style="font-size:.875rem;font-weight:600;margin-bottom:10px">Configure Gemini 2.0 Flash</div>
+        <div class="field"><label>Role</label><select class="inp" style="max-width:300px"><option>Primary (replace current Fast tier model)</option><option selected>Alternative (available as routing option)</option><option>Fallback only</option></select></div>
+        <div class="field"><label>Temperature</label><input class="inp" style="width:80px" value="0.7"></div>
+        <div class="field"><label>Max output tokens</label><input class="inp" style="width:100px" value="8192"></div>
+        <div class="field"><label>Rate limit</label><div style="display:flex;align-items:center;gap:6px"><input class="inp" style="width:80px" value="60"><span style="font-size:.75rem;color:var(--carbon-400)">req/min</span></div></div>
+        <div class="info info-t">After enabling, create routing rules to direct specific intents to this model. Or set as "Primary" to make it the default for its tier.</div>
+        <div style="margin-top:14px;display:flex;justify-content:space-between"><button class="btn btn-g" onclick="wizStep('add',3)">← Back</button><button class="btn btn-p" onclick="saved();closeM('m-add-model')">Enable model</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: NEW ROUTING RULE ===== -->
+<div class="modal-bg" id="m-new-rule">
+  <div class="modal">
+    <div class="mhdr"><h2>Create Routing Rule</h2><button class="mx" onclick="closeM('m-new-rule')">×</button></div>
+    <div class="mbody">
+      <div class="wiz-steps" id="rule-wiz-steps">
+        <div class="wiz-step active" data-step="1">1. Type</div>
+        <div class="wiz-step" data-step="2">2. When</div>
+        <div class="wiz-step" data-step="3">3. Action</div>
+        <div class="wiz-step" data-step="4">4. Scope</div>
+        <div class="wiz-step" data-step="5">5. Test</div>
+      </div>
+
+      <div class="wiz-panel active" id="rule-step-1">
+        <div style="font-size:.8125rem;font-weight:600;margin-bottom:10px">What do you want to do?</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+          <div style="padding:14px;border:2px solid var(--pine-700);border-radius:var(--r-lg);text-align:center;cursor:pointer;background:var(--pine-50)"><div style="font-size:1.25rem;margin-bottom:4px">→</div><div style="font-size:.8125rem;font-weight:600">Route to</div><div style="font-size:.7rem;color:var(--carbon-400)">Force specific model</div></div>
+          <div style="padding:14px;border:2px solid var(--parchment-200);border-radius:var(--r-lg);text-align:center;cursor:pointer"><div style="font-size:1.25rem;margin-bottom:4px">↑</div><div style="font-size:.8125rem;font-weight:600">Boost tier</div><div style="font-size:.7rem;color:var(--carbon-400)">Minimum tier</div></div>
+          <div style="padding:14px;border:2px solid var(--parchment-200);border-radius:var(--r-lg);text-align:center;cursor:pointer"><div style="font-size:1.25rem;margin-bottom:4px">↓</div><div style="font-size:.8125rem;font-weight:600">Limit tier</div><div style="font-size:.7rem;color:var(--carbon-400)">Maximum tier</div></div>
+          <div style="padding:14px;border:2px solid var(--parchment-200);border-radius:var(--r-lg);text-align:center;cursor:pointer"><div style="font-size:1.25rem;margin-bottom:4px">↗</div><div style="font-size:.8125rem;font-weight:600">Redirect</div><div style="font-size:.7rem;color:var(--carbon-400)">Different provider</div></div>
+          <div style="padding:14px;border:2px solid var(--parchment-200);border-radius:var(--r-lg);text-align:center;cursor:pointer"><div style="font-size:1.25rem;margin-bottom:4px">$</div><div style="font-size:.8125rem;font-weight:600">Cost cap</div><div style="font-size:.7rem;color:var(--carbon-400)">Max $/request</div></div>
+          <div style="padding:14px;border:2px solid var(--parchment-200);border-radius:var(--r-lg);text-align:center;cursor:pointer"><div style="font-size:1.25rem;margin-bottom:4px">⏱</div><div style="font-size:.8125rem;font-weight:600">Time-bound</div><div style="font-size:.7rem;color:var(--carbon-400)">Temporary rule</div></div>
+        </div>
+        <div style="margin-top:14px;text-align:right"><button class="btn btn-p" onclick="wizStep('rule',2)">Next →</button></div>
+      </div>
+
+      <div class="wiz-panel" id="rule-step-2">
+        <div style="font-size:.8125rem;font-weight:600;margin-bottom:10px">When should this rule apply?</div>
+        <div class="field"><label>Match by</label><select class="inp" style="max-width:300px" onchange="document.getElementById('match-intent').style.display=this.value==='intent'?'block':'none';document.getElementById('match-keyword').style.display=this.value==='keyword'?'block':'none';document.getElementById('match-agent').style.display=this.value==='agent'?'block':'none'"><option value="intent" selected>Intent category</option><option value="keyword">Keyword in prompt</option><option value="agent">Specific agent</option><option value="workspace">Specific workspace</option></select></div>
+        <div id="match-intent"><div class="field"><label>Intent category</label><select class="inp" style="max-width:250px"><option>CODE → Code review</option><option>CODE → Code generation</option><option selected>REASONING → Architecture design</option><option>REASONING → Multi-step planning</option><option>ANALYSIS → Security scanning</option><option>OPERATIONAL → Incident response</option></select></div></div>
+        <div id="match-keyword" style="display:none"><div class="field"><label>Keywords (comma separated)</label><input class="inp" placeholder="security, vulnerability, CVE"><div class="help">Rule triggers when any keyword appears in the prompt.</div></div></div>
+        <div id="match-agent" style="display:none"><div class="field"><label>Agent</label><select class="inp" style="max-width:250px"><option>code-reviewer</option><option>doc-writer</option><option>security-scanner</option></select></div></div>
+        <div style="margin-top:14px;display:flex;justify-content:space-between"><button class="btn btn-g" onclick="wizStep('rule',1)">← Back</button><button class="btn btn-p" onclick="wizStep('rule',3)">Next →</button></div>
+      </div>
+
+      <div class="wiz-panel" id="rule-step-3">
+        <div style="font-size:.8125rem;font-weight:600;margin-bottom:10px">What should happen?</div>
+        <div class="field"><label>Route to</label><select class="inp" style="max-width:300px"><option>Fast tier (Haiku)</option><option>Standard tier (Sonnet)</option><option selected>Powerful tier (Opus)</option><option>Specific model...</option></select></div>
+        <div class="field"><label>Rule name</label><input class="inp" placeholder="e.g. Architecture → Powerful" value="Architecture → Powerful"></div>
+        <div class="field"><label>Description (optional)</label><input class="inp" placeholder="Why this rule exists..." value="Architecture decisions need deep reasoning"></div>
+        <div style="margin-top:14px;display:flex;justify-content:space-between"><button class="btn btn-g" onclick="wizStep('rule',2)">← Back</button><button class="btn btn-p" onclick="wizStep('rule',4)">Next →</button></div>
+      </div>
+
+      <div class="wiz-panel" id="rule-step-4">
+        <div style="font-size:.8125rem;font-weight:600;margin-bottom:10px">Scope & priority</div>
+        <div class="field"><label>Apply to agents</label><select class="inp" style="max-width:300px"><option selected>All agents</option><option>Specific agent...</option></select></div>
+        <div class="field"><label>Apply to workspaces</label><select class="inp" style="max-width:300px"><option selected>All workspaces</option><option>Specific workspace...</option></select></div>
+        <div class="field"><label>Duration</label><select class="inp" style="max-width:300px"><option selected>Permanent</option><option>Until specific date</option><option>24 hours from now</option><option>7 days from now</option></select></div>
+        <div class="field"><label>Priority</label><select class="inp" style="max-width:200px"><option>LOW</option><option>MEDIUM</option><option selected>HIGH</option><option>CRITICAL</option></select><div class="help">Higher priority rules override lower when both match.</div></div>
+        <div style="margin-top:14px;display:flex;justify-content:space-between"><button class="btn btn-g" onclick="wizStep('rule',3)">← Back</button><button class="btn btn-p" onclick="wizStep('rule',5)">Test & Activate →</button></div>
+      </div>
+
+      <div class="wiz-panel" id="rule-step-5">
+        <div style="font-size:.8125rem;font-weight:600;margin-bottom:10px">Simulation result</div>
+        <div style="padding:14px;background:var(--pine-50);border-radius:var(--r-lg);margin-bottom:14px">
+          <div style="font-size:.8125rem;color:var(--carbon-500);line-height:1.6">
+            <b style="color:var(--pine-700)">This rule would have matched 47 actions this month.</b><br><br>
+            <b>Cost impact:</b> +$340/month (47 actions moved from Standard to Powerful)<br>
+            <b>Quality impact:</b> Architecture reviews would use Powerful tier — higher reasoning quality<br>
+            <b>Affected agents:</b> code-reviewer (12), architecture-rev (28), security-scanner (7)
+          </div>
+        </div>
+        <div style="padding:14px;background:var(--white);border:1px solid var(--parchment-200);border-radius:var(--r-lg);margin-bottom:14px">
+          <div style="font-size:.8125rem;font-weight:600;margin-bottom:6px">Rule summary:</div>
+          <table class="tbl" style="font-size:.75rem"><tbody>
+            <tr><td style="font-weight:600;width:100px">Name</td><td>"Architecture → Powerful"</td></tr>
+            <tr><td style="font-weight:600">Type</td><td>Route to</td></tr>
+            <tr><td style="font-weight:600">When</td><td>Intent: REASONING → Architecture design</td></tr>
+            <tr><td style="font-weight:600">Action</td><td>Use Powerful tier (Opus)</td></tr>
+            <tr><td style="font-weight:600">Scope</td><td>All agents · All workspaces · Permanent</td></tr>
+            <tr><td style="font-weight:600">Priority</td><td>HIGH</td></tr>
+          </tbody></table>
+        </div>
+        <div style="display:flex;justify-content:space-between"><button class="btn btn-g" onclick="wizStep('rule',4)">← Back</button><div style="display:flex;gap:8px"><button class="btn btn-g" onclick="saved();closeM('m-new-rule')">Save as draft</button><button class="btn btn-a" onclick="saved();closeM('m-new-rule')">Activate rule</button></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: EDIT RULE (pre-filled new rule) ===== -->
+<div class="modal-bg" id="m-edit-rule">
+  <div class="modal">
+    <div class="mhdr"><h2>Edit Rule</h2><button class="mx" onclick="closeM('m-edit-rule')">×</button></div>
+    <div class="mbody">
+      <div class="field"><label>Rule name</label><input class="inp" value="Architecture → Powerful"></div>
+      <div class="field"><label>Type</label><select class="inp" style="max-width:200px"><option selected>Route to</option><option>Boost tier</option><option>Limit tier</option><option>Redirect</option><option>Cost cap</option><option>Time-bound</option></select></div>
+      <div class="field"><label>Match by</label><select class="inp" style="max-width:250px"><option selected>Intent: REASONING → Architecture design</option><option>Keyword match</option><option>Specific agent</option></select></div>
+      <div class="field"><label>Action</label><select class="inp" style="max-width:250px"><option>Fast (Haiku)</option><option>Standard (Sonnet)</option><option selected>Powerful (Opus)</option></select></div>
+      <div class="field"><label>Scope — Agents</label><select class="inp" style="max-width:250px"><option selected>All agents</option><option>Specific...</option></select></div>
+      <div class="field"><label>Scope — Workspaces</label><select class="inp" style="max-width:250px"><option selected>All workspaces</option><option>Specific...</option></select></div>
+      <div class="field"><label>Duration</label><select class="inp" style="max-width:250px"><option selected>Permanent</option><option>Until date</option><option>24 hours</option></select></div>
+      <div class="field"><label>Priority</label><select class="inp" style="max-width:150px"><option>LOW</option><option>MEDIUM</option><option selected>HIGH</option><option>CRITICAL</option></select></div>
+      <div class="field"><label>Description</label><input class="inp" value="Architecture decisions need deep reasoning"></div>
+      <div class="info info-t" style="margin-top:8px">This rule matched <b>47 actions</b> this month · Cost impact: <b>+$340/mo</b></div>
+    </div>
+    <div class="mfoot"><button class="btn btn-g" onclick="closeM('m-edit-rule')">Cancel</button><button class="btn btn-g" style="color:var(--red-700);border-color:var(--red-700)">Delete rule</button><button class="btn btn-p" onclick="saved();closeM('m-edit-rule')">Save changes</button></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: MANAGE PROVIDER ===== -->
+<div class="modal-bg" id="m-manage-prov">
+  <div class="modal">
+    <div class="mhdr"><h2>Manage Provider — Anthropic</h2><button class="mx" onclick="closeM('m-manage-prov')">×</button></div>
+    <div class="mbody">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:12px;background:var(--green-100);border-radius:var(--r-lg)"><span style="font-size:1.25rem">🟢</span><div><div style="font-size:.875rem;font-weight:600">Connected</div><div style="font-size:.75rem;color:var(--carbon-500)">Latency: 120ms avg · Uptime: 99.97% (30 days) · Last tested: 12 min ago</div></div></div>
+
+      <div class="field"><label>API Key</label><div style="display:flex;gap:8px"><input class="inp" type="password" value="sk-ant-••••••••••••••••••••••••4f2a" style="flex:1"><button class="btn btn-g btn-sm">Reveal</button><button class="btn btn-g btn-sm">Regenerate</button></div><div class="help">Encrypted. Only admins can view or change.</div></div>
+
+      <div class="field"><label>Fallback API Key (optional)</label><div style="display:flex;gap:8px"><input class="inp" type="password" placeholder="Secondary key for redundancy..." style="flex:1"><button class="btn btn-g btn-sm">Add</button></div><div class="help">Used if primary key fails or is rate-limited. Recommended for production.</div></div>
+
+      <div class="field"><label>Base URL</label><input class="inp" value="https://api.anthropic.com" disabled><div class="help">Default endpoint. Override for proxies or custom deployments.</div></div>
+
+      <div class="field"><label>Role</label><select class="inp" style="max-width:250px"><option selected>Primary provider</option><option>Fallback provider</option><option>Secondary (for specific rules only)</option></select></div>
+
+      <div class="field"><label>Rate limits</label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div><label style="font-size:.7rem">Requests/min</label><input class="inp" style="width:80px;height:32px;text-align:center;font-size:.75rem" value="100"></div>
+          <div><label style="font-size:.7rem">Tokens/min</label><input class="inp" style="width:100px;height:32px;text-align:center;font-size:.75rem" value="100000"></div>
+        </div>
+        <div class="help">Niha throttles to stay within these limits. Set to match your Anthropic plan.</div>
+      </div>
+
+      <div style="font-size:.8125rem;font-weight:600;margin:16px 0 8px">Models from this provider</div>
+      <table class="tbl"><thead><tr><th>Model</th><th>Tier</th><th>Status</th><th>This month</th><th></th></tr></thead><tbody>
+        <tr><td style="font-weight:600">Claude 3.5 Haiku</td><td>Fast</td><td style="color:var(--green-700);font-weight:600">Active</td><td>3,538 req · $198</td><td><button class="btn btn-g btn-sm" onclick="closeM('m-manage-prov');openM('m-config')">Configure</button></td></tr>
+        <tr><td style="font-weight:600">Claude 3.5 Sonnet</td><td>Standard</td><td style="color:var(--green-700);font-weight:600">Active</td><td>1,067 req · $487</td><td><button class="btn btn-g btn-sm" onclick="closeM('m-manage-prov');openM('m-config')">Configure</button></td></tr>
+        <tr><td style="font-weight:600">Claude Opus 4</td><td>Powerful</td><td style="color:var(--green-700);font-weight:600">Active</td><td>242 req · $162</td><td><button class="btn btn-g btn-sm" onclick="closeM('m-manage-prov');openM('m-config')">Configure</button></td></tr>
+      </tbody></table>
+
+      <div style="margin-top:14px"><button class="btn btn-s btn-sm">Test connection</button><button class="btn btn-g btn-sm" style="margin-left:6px">View error log</button></div>
+
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--parchment-200)">
+        <div style="font-size:.8125rem;font-weight:600;color:var(--red-700);margin-bottom:8px">Danger zone</div>
+        <button class="btn btn-g btn-sm" style="color:var(--red-700);border-color:var(--red-700)" onclick="if(confirm('Disconnect Anthropic? All Claude models will stop working.'))closeM('m-manage-prov')">Disconnect provider</button>
+      </div>
+    </div>
+    <div class="mfoot"><button class="btn btn-g" onclick="closeM('m-manage-prov')">Cancel</button><button class="btn btn-p" onclick="saved();closeM('m-manage-prov')">Save changes</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ Saved</div>
+
+<script>
+function showTab(id){document.querySelectorAll('.sp').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById('sp-'+id).classList.add('on');event.target.classList.add('on')}
+function openM(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
+function closeM(id){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('.modal-bg').forEach(b=>{b.addEventListener('click',e=>{if(e.target===b){b.classList.remove('open');document.body.style.overflow=''}})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-bg.open').forEach(b=>{b.classList.remove('open');document.body.style.overflow=''})});
+function saved(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1500)}
+
+// Wizard navigation
+function wizStep(prefix,step){
+  const stepsEl=document.getElementById(prefix==='add'?'add-wiz-steps':'rule-wiz-steps');
+  stepsEl.querySelectorAll('.wiz-step').forEach((s,i)=>{s.classList.remove('active','done');if(i+1<step)s.classList.add('done');if(i+1===step)s.classList.add('active')});
+  const panels=document.querySelectorAll(prefix==='add'?'[id^="add-step-"]':'[id^="rule-step-"]');
+  panels.forEach(p=>p.classList.remove('active'));
+  document.getElementById(prefix+'-step-'+step).classList.add('active');
+}
+</script>
+  <button class="niha-theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="niha-theme-ic niha-theme-ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg class="niha-theme-ic niha-theme-ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
+
+  <script src="../_theme.js"></script>
+</body>
+</html>

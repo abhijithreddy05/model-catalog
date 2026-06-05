@@ -1,0 +1,85 @@
+==========================================================================================
+ OPENAI MODEL — GPT-5.2 Pro  (gpt-5.2-pro)
+ Extracted using NIHA model_template.txt
+==========================================================================================
+
+TABLE 1 — MODEL CATALOG
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+-------------------------------------------------
+ 1  | Identity   | display_name       | GPT-5.2 Pro
+ 2  | Identity   | api_model_name     | gpt-5.2-pro
+ 3  | Identity   | description        | Previous pro model for complex professional
+    |            |                    | work - research, advanced math, complex coding
+ 4  | Identity   | provider           | OpenAI
+ 5  | Identity   | release_date       | 2025-12-11
+ 6  | Access     | hosting_type       | API (Responses API only)
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | -
+ 13 | Size       | quantization       | -
+ 14 | Capability | context_window     | 400,000
+ 15 | Capability | max_output_tokens  | 128,000
+ 16 | Capability | input_modalities   | Text, Image
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | xhigh (medium/high/xhigh only)
+ 19 | Capability | supports_tools     | Yes (function calling)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-08-31
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 21.00 / 1M
+ 24 | Pricing    | output_price       | 168.00 / 1M
+ 25 | Classify   | tier               | Powerful (Pro)
+ 26 | Classify   | status             | Superseded (by GPT-5.5 pro) / Active
+ 27 | Classify   | latency_class      | Slowest (reasoning; TTFT ~30s, background mode)
+------------------------------------------------------------------------------------------
+ Note: Structured outputs, fine-tuning, predicted outputs NOT supported.
+
+TABLE 2 — BENCHMARKS
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (published)
+----+--------------------+---------+---------------------------+-------------
+ #  | benchmark          | value   | source                    | measured_at
+----+--------------------+---------+---------------------------+-------------
+ 1  | mmlu               | -       | not published             | -
+ 2  | gpqa (Diamond)     | 93.2%   | OpenAI / llm-stats        | 2025-12
+ 3  | humaneval          | -       | not published             | -
+ 4  | math (FrontierMath)| 40.3%(!)| llm-stats (T1-3, verify)  | 2025-12
+ 5  | mmmu               | -       | not published             | -
+ 6  | swe_bench_verified | 80.0%(!)| aggregator (verify)       | 2025-12
+ 7  | swe_bench_pro      | 55.6%(!)| review aggregator (verify)| 2025-12
+ 8  | arc_agi_1 (verified)| 90%+   | OpenAI / llm-stats        | 2025-12
+ 9  | arc_agi_2 (verified)| 54.2%  | OpenAI / llm-stats        | 2025-12
+------------------------------------------------------------------------------------------
+ Note: swe_bench_verified 80.0% is widely reported for GPT-5.2 Thinking and may not
+ be Pro-specific; treat as uncertain (!). Terminal-Bench / AIME / MMLU not separately
+ published for the Pro variant.
+------------------------------------------------------------------------------------------
+ CAPABILITY SCORES (estimated - derived from benchmarks, not official)
+----+-------------------+--------------+-----------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+-----------------------------------------------
+ 1  | Code generation   | 90           | Excellent
+ 2  | Code review        | 88           | Excellent
+ 3  | Reasoning          | 95           | Excellent
+ 4  | Security analysis  | 84           | Very good
+ 5  | Documentation      | 88           | Excellent
+ 6  | Image creation     | 60           | Moderate (input only; text output)
+ 7  | Data analysis      | 90           | Excellent
+ 8  | Architecture       | 89           | Excellent
+ 9  | Translation        | 86           | Very good
+ 10 | Tool use           | 90           | Excellent
+ 11 | Math               | 90           | Excellent (strong on ARC-AGI/FrontierMath)
+------------------------------------------------------------------------------------------
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - https://developers.openai.com/api/docs/models/gpt-5.2-pro
+ - https://openai.com/index/introducing-gpt-5-2/
+ - https://llm-stats.com/models/gpt-5.2-pro
+ - https://llm-stats.com/blog/research/gpt-5-2-launch
+ - https://openrouter.ai/openai/gpt-5.2-pro
+------------------------------------------------------------------------------------------

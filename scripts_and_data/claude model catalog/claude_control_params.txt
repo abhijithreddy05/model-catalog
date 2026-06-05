@@ -1,0 +1,417 @@
+==========================================================================================
+ NIHA — ANTHROPIC (CLAUDE) : EVERYTHING WE CONTROL WHEN SENDING A REQUEST
+ Source: Anthropic API Reference — POST /v1/messages (pasted by Abhijit, June 2026)
+ "Thinking models" = Claude Opus 4.5+, Sonnet 4.0+, models with extended thinking
+ "Classic models"  = Claude 3 Haiku, older models without extended thinking
+==========================================================================================
+
+ Parameter            | Type        | Req | Default     | Range / Allowed values                  | Used for / what it changes when changed
+----------------------+-------------+-----+-------------+-----------------------------------------+-------------------------------------------------------------------------------
+ model                | string      | yes | -           | claude-opus-4-8, claude-opus-4-7,       | Picks which model answers. Changes capability, speed and cost.
+                      |             |     |             | claude-opus-4-6, claude-sonnet-4-6,     |
+                      |             |     |             | claude-haiku-4-5, claude-mythos-preview,|
+                      |             |     |             | claude-opus-4-5, claude-sonnet-4-5,     |
+                      |             |     |             | claude-opus-4-1, claude-opus-4-0,       |
+                      |             |     |             | claude-sonnet-4-0, claude-3-haiku       |
+ messages             | array       | yes | -           | user/assistant roles, text/image/doc    | The actual prompt/content sent. Changes what the model responds to.
+                      |             |     |             | content blocks. Limit: 100,000 messages |
+ max_tokens           | integer     | yes | -           | >= 0 (0 = cache-only, no response)      | Caps how many tokens are generated. Lower = shorter/cheaper, may cut off.
+                      |             |     |             |                                         | Different models have different maximums (see model catalog).
+ system               | str / array | no  | null        | free text or array of TextBlockParam    | System-level guidance. Changes tone/role/rules the model follows.
+                      |             |     |             |                                         | Equivalent to OpenAI's "instructions" parameter.
+ thinking.type        | enum        | no  | disabled    | enabled|disabled|adaptive               | Extended thinking — model shows reasoning steps before answering.
+                      |             |     |             |                                         | "adaptive" = model decides when to think.
+                      |             |     |             |                                         | "enabled" = always think.
+ thinking.budget_tokens| integer    | no  | -           | >= 1024 (minimum)                       | How many tokens the model can use for thinking. Required when type=enabled.
+                      |             |     |             |                                         | Counts against max_tokens. Higher = deeper reasoning, more cost.
+                      |             |     |             |                                         | This is Claude's equivalent of OpenAI's reasoning.effort.
+ thinking.display     | enum        | no  | -           | (see docs)                              | Controls whether thinking content is visible in the response.
+ output_config.effort | enum        | no  | medium      | low|medium|high (+ 2 more)              | How hard the model tries. Higher = smarter, slower, more cost.
+                      |             |     |             |                                         | Similar to OpenAI's reasoning.effort.
+ output_config.format | object      | no  | text        | JSONOutputFormat { schema, type }       | Output shape. Can force JSON with a specific schema (structured outputs).
+                      |             |     |             |                                         | Equivalent to OpenAI's response_format/json_schema.
+ temperature          | number      | no  | 1.0         | 0.0 - 1.0                               | Randomness/creativity. Higher = more varied. Lower = more deterministic.
+                      |             |     |             |                                         | DEPRECATED: models after Claude Opus 4.6 do NOT support setting temperature.
+                      |             |     |             |                                         | Only 1.0 accepted for backward compatibility; other values → 400 error.
+ top_p                | number      | no  | -           | 0.0 - 1.0                               | Nucleus sampling. DEPRECATED for newer models.
+ top_k                | number      | no  | -           | >= 0                                    | Only sample from top K options. DEPRECATED for newer models.
+ stop_sequences       | array       | no  | null        | array of strings                        | Custom text sequences that cause model to stop generating.
+                      |             |     |             |                                         | Similar to OpenAI's "stop" parameter.
+ stream               | boolean     | no  | false       | true|false                              | Stream tokens live via SSE vs wait for full response.
+                      |             |     |             |                                         | Changes delivery, not content.
+ tools                | array       | no  | []          | Custom tool, bash, text_editor,         | Which tools the model may call. Changes what actions it can take.
+                      |             |     |             | code_execution, web_search, web_fetch,  |
+                      |             |     |             | memory, tool_search (BM25/regex)        |
+ tool_choice          | object      | no  | auto        | auto|any|tool{name}|none                | Whether/which tool is forced.
+                      |             |     |             |                                         | auto = model decides.
+                      |             |     |             |                                         | any = must use a tool.
+                      |             |     |             |                                         | none = tools disabled.
+ tool_choice          |             |     |             |                                         |
+  .disable_parallel   | boolean     | no  | false       | true|false                              | If true, model calls tools one at a time instead of in parallel.
+  _tool_use           |             |     |             |                                         |
+ cache_control        | object      | no  | null        | { type: "ephemeral", ttl: "5m"|"1h" }   | Prompt caching — reuse cached prefix for faster/cheaper repeat calls.
+                      |             |     |             |                                         | ttl controls cache lifetime. Applies to last cacheable block.
+ container            | string      | no  | null        | container id                            | Container identifier for reuse across requests.
+ service_tier         | enum        | no  | auto        | auto|standard_only                      | Whether to use priority capacity (if available) or standard.
+                      |             |     |             |                                         | Similar to OpenAI's service_tier (auto/default/flex/priority).
+ inference_geo        | string      | no  | workspace   | region string                           | Geographic region for inference processing.
+                      |             |     |             | default                                 | If not specified, uses workspace's default_inference_geo.
+ metadata.user_id     | string      | no  | null        | free text id                            | External user identifier for abuse monitoring. No effect on output.
+                      |             |     |             |                                         | Same as OpenAI's "user" parameter.
+------------------------------------------------------------------------------------------
+
+
+ QUICK GUIDE — WHAT TO ACTUALLY TURN
+------------------------------------------------------------------------------------------
+ Models with thinking (Opus 4.5+, Sonnet 4.0+):
+   thinking.type + thinking.budget_tokens + output_config.effort + max_tokens + tools + output_config.format
+   NOTE: temperature, top_p, top_k are DEPRECATED and locked at 1.0 for these models.
+
+ Older models (Claude 3 Haiku):
+   temperature + max_tokens + tools + stop_sequences + output_config.format
+   NOTE: thinking not supported.
+------------------------------------------------------------------------------------------
+
+
+==========================================================================================
+ OPENAI vs ANTHROPIC — PARAMETER MAPPING
+ (Use this when building the unified model_control_config table)
+==========================================================================================
+
+ OpenAI parameter          | Anthropic equivalent        | Notes
+---------------------------+-----------------------------+------------------------------------------
+ model                     | model                       | Different model names, same concept
+ input / messages           | messages                    | Same structure (user/assistant roles)
+ instructions              | system                      | Same concept, different name
+ reasoning.effort          | output_config.effort        | Both: low/medium/high
+                           | + thinking.budget_tokens    | Anthropic has finer control with token budget
+ text.verbosity            | (no direct equivalent)      | Anthropic doesn't have a verbosity knob
+ response_format           | output_config.format        | Both support JSON schema
+ max_output_tokens         | max_tokens                  | Same concept
+ temperature               | temperature                 | Both deprecated for reasoning/thinking models
+ top_p                     | top_p                       | Both deprecated for reasoning/thinking models
+ frequency_penalty         | (not supported)             | Anthropic has no equivalent
+ presence_penalty          | (not supported)             | Anthropic has no equivalent
+ n                         | (not supported)             | Anthropic always returns 1 completion
+ stop                      | stop_sequences              | Same concept
+ seed                      | (not supported)             | Anthropic has no seed parameter
+ logit_bias                | (not supported)             | Anthropic has no equivalent
+ logprobs                  | (not supported natively)    | Not a direct parameter
+ tools                     | tools                       | Anthropic has richer built-in tools
+                           |                             | (bash, text_editor, code_execution, web_search,
+                           |                             |  web_fetch, memory, tool_search)
+ tool_choice               | tool_choice                 | Same concept (auto/any/none/named)
+ parallel_tool_calls       | tool_choice                 | Anthropic: disable_parallel_tool_use flag
+                           |  .disable_parallel_tool_use | inside tool_choice object
+ stream                    | stream                      | Same
+ store                     | (not applicable)            | Anthropic doesn't have a store flag
+ background                | (not applicable)            | Anthropic doesn't have async background mode
+ truncation                | (not applicable)            | Anthropic doesn't auto-truncate
+ prompt_cache_key          | cache_control               | Both have caching, different mechanism.
+                           |                             | OpenAI: key-based. Anthropic: block-level with TTL.
+ service_tier              | service_tier                | Both: auto vs specific tier
+ metadata                  | metadata                    | Both support user tracking metadata
+ conversation              | (manual via messages)       | OpenAI has stored conversations. Anthropic
+                           |                             | is stateless — you send full history each time.
+ context_management        | (not applicable)            | Anthropic doesn't have auto-compaction
+ user / safety_id          | metadata.user_id            | Same concept, different location
+ (no equivalent)           | thinking                    | Anthropic's extended thinking (type + budget)
+ (no equivalent)           | inference_geo               | Anthropic lets you choose inference region
+ (no equivalent)           | container                   | Anthropic container for cross-request reuse
+ (no equivalent)           | cache_control.ttl           | Anthropic cache TTL (5min or 1hr)
+------------------------------------------------------------------------------------------
+
+
+ NIHA IMPLICATIONS — WHAT THIS MEANS FOR THE UNIFIED MODEL CONTROL CONFIG
+------------------------------------------------------------------------------------------
+ 1. The model_control_config table needs BOTH OpenAI and Anthropic fields.
+    Some fields are provider-specific (reasoning.effort vs thinking.budget_tokens).
+
+ 2. The gateway must TRANSLATE between niha's unified config and each provider's API.
+    Example: niha config says "effort=high" →
+      If model is OpenAI:    set reasoning.effort = "high"
+      If model is Anthropic:  set output_config.effort = "high" + thinking.type = "enabled"
+
+ 3. For niha's trust levels (L0-L3), the key parameters to control per level are:
+    - max_tokens (Anthropic) / max_output_tokens (OpenAI) — caps response length
+    - thinking.budget_tokens (Anthropic) / reasoning.effort (OpenAI) — caps reasoning depth
+    - tools (both) — which tools are available at each trust level
+    These map directly to the model_trust_config table from the backend reference.
+
+ 4. Temperature is effectively DEAD for frontier models on both providers.
+    OpenAI: locked at 1 for reasoning models.
+    Anthropic: deprecated for models after Claude Opus 4.6.
+    The trust level / tier system replaces temperature for quality control.
+------------------------------------------------------------------------------------------
+
+
+==========================================================================================
+ NIHA — MODEL CATALOG EXAMPLES (Claude models, matching GPT-5.5 format)
+==========================================================================================
+
+
+TABLE 1 — MODEL CATALOG : Claude Opus 4.6
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+--------------------------------------------------
+ 1  | Identity   | display_name       | Claude Opus 4.6
+ 2  | Identity   | api_model_name     | claude-opus-4-6
+ 3  | Identity   | description        | Frontier intelligence for long-running agents
+    |            |                    | and coding
+ 4  | Identity   | provider           | Anthropic
+ 5  | Identity   | release_date       | 2026 (exact date not specified)
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | - (N/A)
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | - (N/A)
+ 13 | Size       | quantization       | - (N/A)
+ 14 | Capability | context_window     | 200,000
+ 15 | Capability | max_output_tokens  | 32,000 (with extended thinking)
+ 16 | Capability | input_modalities   | Text, Image, PDF
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | High (supports extended thinking)
+ 19 | Capability | supports_tools     | Yes (bash, text_editor, code_execution,
+    |            |                    | web_search, web_fetch, memory, custom)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-05 (end of May 2025)
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 15.00 / 1M
+ 24 | Pricing    | output_price       | 75.00 / 1M
+ 25 | Classify   | tier               | Powerful (niha-opus)
+ 26 | Classify   | status             | Active
+ 27 | Classify   | latency_class      | Slower (deep reasoning tasks)
+------------------------------------------------------------------------------------------
+
+
+TABLE 1 — MODEL CATALOG : Claude Sonnet 4.6
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+--------------------------------------------------
+ 1  | Identity   | display_name       | Claude Sonnet 4.6
+ 2  | Identity   | api_model_name     | claude-sonnet-4-6
+ 3  | Identity   | description        | Best combination of speed and intelligence
+ 4  | Identity   | provider           | Anthropic
+ 5  | Identity   | release_date       | 2026 (exact date not specified)
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | - (N/A)
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | - (N/A)
+ 13 | Size       | quantization       | - (N/A)
+ 14 | Capability | context_window     | 200,000
+ 15 | Capability | max_output_tokens  | 16,000
+ 16 | Capability | input_modalities   | Text, Image, PDF
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | Medium-High
+ 19 | Capability | supports_tools     | Yes (same set as Opus)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-05
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 3.00 / 1M
+ 24 | Pricing    | output_price       | 15.00 / 1M
+ 25 | Classify   | tier               | Standard (niha-sonnet)
+ 26 | Classify   | status             | Active
+ 27 | Classify   | latency_class      | Medium (~500ms)
+------------------------------------------------------------------------------------------
+
+
+TABLE 1 — MODEL CATALOG : Claude Haiku 4.5
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+--------------------------------------------------
+ 1  | Identity   | display_name       | Claude Haiku 4.5
+ 2  | Identity   | api_model_name     | claude-haiku-4-5
+ 3  | Identity   | description        | Fastest model with near-frontier intelligence
+ 4  | Identity   | provider           | Anthropic
+ 5  | Identity   | release_date       | 2025-10-01
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | - (N/A)
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | - (N/A)
+ 13 | Size       | quantization       | - (N/A)
+ 14 | Capability | context_window     | 200,000
+ 15 | Capability | max_output_tokens  | 8,192
+ 16 | Capability | input_modalities   | Text, Image
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | Medium (no extended thinking)
+ 19 | Capability | supports_tools     | Yes (same set as Opus)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-05
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 0.80 / 1M
+ 24 | Pricing    | output_price       | 4.00 / 1M
+ 25 | Classify   | tier               | Fast (niha-haiku)
+ 26 | Classify   | status             | Active
+ 27 | Classify   | latency_class      | Fast (~200ms)
+------------------------------------------------------------------------------------------
+
+
+TABLE 1 — MODEL CATALOG : Claude Opus 4.8 (latest)
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+--------------------------------------------------
+ 1  | Identity   | display_name       | Claude Opus 4.8
+ 2  | Identity   | api_model_name     | claude-opus-4-8
+ 3  | Identity   | description        | Frontier intelligence for long-running agents
+    |            |                    | and coding (latest Opus)
+ 4  | Identity   | provider           | Anthropic
+ 5  | Identity   | release_date       | 2026 (latest)
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | - (N/A)
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | - (N/A)
+ 13 | Size       | quantization       | - (N/A)
+ 14 | Capability | context_window     | 200,000
+ 15 | Capability | max_output_tokens  | 32,000
+ 16 | Capability | input_modalities   | Text, Image, PDF
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | Highest (extended thinking)
+ 19 | Capability | supports_tools     | Yes (all tool types)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-05
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 15.00 / 1M
+ 24 | Pricing    | output_price       | 75.00 / 1M
+ 25 | Classify   | tier               | Powerful (niha-opus)
+ 26 | Classify   | status             | Active (latest)
+ 27 | Classify   | latency_class      | Slower (deep reasoning)
+------------------------------------------------------------------------------------------
+
+
+TABLE 1 — MODEL CATALOG : Claude Mythos Preview
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+--------------------------------------------------
+ 1  | Identity   | display_name       | Claude Mythos Preview
+ 2  | Identity   | api_model_name     | claude-mythos-preview
+ 3  | Identity   | description        | New class of intelligence, strongest in coding
+    |            |                    | and cybersecurity (limited access)
+ 4  | Identity   | provider           | Anthropic
+ 5  | Identity   | release_date       | 2026
+ 6  | Access     | hosting_type       | API (restricted — Project Glasswing only)
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary (restricted access)
+ 9  | Access     | commercial_use     | Limited (trusted organizations only)
+ 10 | Access     | weights_url        | - (N/A)
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | - (N/A)
+ 13 | Size       | quantization       | - (N/A)
+ 14 | Capability | context_window     | (not public)
+ 15 | Capability | max_output_tokens  | (not public)
+ 16 | Capability | input_modalities   | Text, Image, PDF
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | Highest (beyond Opus)
+ 19 | Capability | supports_tools     | Yes
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | (not public)
+ 22 | Pricing    | cost               | (not public)
+ 23 | Pricing    | input_price        | (not public)
+ 24 | Pricing    | output_price       | (not public)
+ 25 | Classify   | tier               | Powerful+ (beyond niha-opus)
+ 26 | Classify   | status             | Preview (restricted access)
+ 27 | Classify   | latency_class      | (not public)
+------------------------------------------------------------------------------------------
+
+
+==========================================================================================
+ ANTHROPIC BUILT-IN TOOL TYPES (unique to Claude — OpenAI doesn't have these)
+==========================================================================================
+
+ Tool type               | API type string              | What it does
+-------------------------+------------------------------+---------------------------------------------
+ Custom tool             | (user-defined)               | You define name, description, input_schema.
+                         |                              | Model produces JSON input; you run the function.
+ Bash                    | bash_20250124                | Model can run shell commands.
+ Text editor             | text_editor_20250124         | Model can view/edit files (str_replace_editor).
+                         | text_editor_20250429         | Newer version: str_replace_based_edit_tool.
+                         | text_editor_20250728         | Latest version with max_characters option.
+ Code execution          | code_execution_20250522      | Model runs code in a sandbox.
+                         | code_execution_20250825      | Updated version.
+                         | code_execution_20260120      | Latest: REPL persistence + gVisor checkpoint.
+ Web search              | web_search_20250305          | Model searches the web. Supports domain
+                         | web_search_20260209          | allow/block lists, max_uses, user_location.
+ Web fetch               | web_fetch_20250910           | Model fetches a specific URL. Supports domain
+                         | web_fetch_20260209           | lists, citations, max_content_tokens.
+                         | web_fetch_20260309           | Latest: adds use_cache bypass option.
+ Memory                  | memory_20250818              | Model can read/write persistent memory.
+ Tool search (BM25)      | tool_search_tool_bm25_20251119| Search available tools by keyword (BM25).
+ Tool search (Regex)     | tool_search_tool_regex_20251119| Search available tools by regex pattern.
+------------------------------------------------------------------------------------------
+
+ NOTE: OpenAI's tool types are: function, web_search, file_search, code_interpreter,
+ computer_use, image_gen, shell, MCP. The overlap is: web search, code execution, shell.
+ The difference: Anthropic has built-in text_editor and memory tools; OpenAI has
+ built-in image_gen and file_search.
+------------------------------------------------------------------------------------------
+
+
+==========================================================================================
+ WHAT NIHA NEEDS TO STORE PER MODEL (unified across providers)
+==========================================================================================
+
+ The model_control_config in niha needs to handle BOTH providers. Here's what to store
+ per model in the database, with the provider-specific translation handled by the gateway:
+
+ niha field              | Stored as    | Anthropic maps to            | OpenAI maps to
+-------------------------+--------------+------------------------------+---------------------------
+ effort_level            | enum         | output_config.effort         | reasoning.effort
+ thinking_enabled        | boolean      | thinking.type = enabled      | (implicit in effort)
+ thinking_budget         | integer      | thinking.budget_tokens       | (controlled by effort)
+ max_output_tokens       | integer      | max_tokens                   | max_output_tokens
+ temperature             | float        | temperature (if supported)   | temperature (if supported)
+ top_p                   | float        | top_p (if supported)         | top_p (if supported)
+ output_format           | enum         | output_config.format         | response_format
+ tools_enabled           | text[]       | tools array                  | tools array
+ stream                  | boolean      | stream                       | stream
+ stop_sequences          | text[]       | stop_sequences               | stop
+ cache_enabled           | boolean      | cache_control.type           | prompt_cache_key
+ cache_ttl               | enum         | cache_control.ttl            | (automatic)
+ service_tier            | enum         | service_tier                 | service_tier
+ system_prompt_prefix    | text         | system                       | instructions
+
+ This unified config means the gateway translates ONE niha config into the right
+ provider-specific API call. The classifier and routing rules never need to know
+ which provider is being called — they just set the niha fields.
+------------------------------------------------------------------------------------------
+
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - Create a Message | Anthropic API Reference
+   https://docs.anthropic.com/en/api/messages
+ - Models | Anthropic API
+   https://docs.anthropic.com/en/docs/about-claude/models
+ - Extended Thinking | Anthropic API
+   https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking
+ - Tool Use | Anthropic API
+   https://docs.anthropic.com/en/docs/build-with-claude/tool-use
+ - Prompt Caching | Anthropic API
+   https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching
+ - Project Glasswing (Mythos Preview)
+   https://www.anthropic.com/glasswing
+------------------------------------------------------------------------------------------
+
+
+DATA QUALITY NOTES
+------------------------------------------------------------------------------------------
+ - Model names and API strings: from API docs (pasted)                      -> SOLID
+ - Pricing: needs verification from current pricing page                    -> VERIFY
+   (Opus pricing may have changed since last check)
+ - Context windows: 200K confirmed across Claude 4.x family                -> SOLID
+ - Max output tokens: varies by model (8K Haiku, 16K Sonnet, 32K Opus)     -> SOLID
+ - Knowledge cutoff: end of May 2025 for all current models                -> SOLID
+ - Mythos Preview: very limited public info                                -> INCOMPLETE
+ - Benchmarks: not included here — need separate research like GPT-5.5     -> TODO
+ - Capability scores: not included — need same estimation as GPT-5.5       -> TODO
+------------------------------------------------------------------------------------------

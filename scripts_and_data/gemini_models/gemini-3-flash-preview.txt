@@ -1,0 +1,82 @@
+==========================================================================================
+ GOOGLE MODEL — Gemini 3 Flash  (gemini-3-flash-preview)
+ Extracted using NIHA model_template.txt
+==========================================================================================
+
+TABLE 1 — MODEL CATALOG
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+-------------------------------------------------
+ 1  | Identity   | display_name       | Gemini 3 Flash
+ 2  | Identity   | api_model_name     | gemini-3-flash-preview
+ 3  | Identity   | description        | High-speed thinking model - Pro-grade
+    |            |                    | reasoning at Flash latency, agentic
+    |            |                    | workflows, multi-turn chat, coding
+ 4  | Identity   | provider           | Google
+ 5  | Identity   | release_date       | 2025-12-17
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | -
+ 13 | Size       | quantization       | -
+ 14 | Capability | context_window     | 1,048,576
+ 15 | Capability | max_output_tokens  | 65,536
+ 16 | Capability | input_modalities   | Text, Image, Audio, Video, PDF
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | High (none/low/medium/high/xhigh)
+ 19 | Capability | supports_tools     | Yes
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-01-01
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 0.50 / 1M  (audio input 1.00 / 1M)
+ 24 | Pricing    | output_price       | 3.00 / 1M  (incl. thinking tokens)
+ 25 | Classify   | tier               | Fast / Balanced
+ 26 | Classify   | status             | New / Preview
+ 27 | Classify   | latency_class      | Fast (thinking; TTFT ~1.14s)
+------------------------------------------------------------------------------------------
+
+TABLE 2 — BENCHMARKS
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (published)
+----+--------------------+---------+---------------------------+-------------
+ #  | benchmark          | value   | source                    | measured_at
+----+--------------------+---------+---------------------------+-------------
+ 1  | mmlu               | 89.0%(!)| aggregator (MMLU Pro)     | 2026-06
+ 2  | gpqa               | 90.4%   | Google blog (Diamond)     | 2025-12
+ 3  | humaneval          | -       | not published             | -
+ 4  | math               | -       | not published             | -
+ 5  | mmmu               | 81.2%   | Google blog (MMMU Pro)    | 2025-12
+ 6  | swe_bench_verified | 78.0%   | Google blog               | 2025-12
+ 7  | aime_2025          | 97.0%(!)| aggregator (verify)       | 2026-06
+ 8  | livecodebench      | 90.8%(!)| aggregator (verify)       | 2026-06
+ 9  | hle (no tools)     | 33.7%   | Google blog               | 2025-12
+------------------------------------------------------------------------------------------
+ CAPABILITY SCORES (estimated - derived from benchmarks, not official)
+----+-------------------+--------------+-----------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+-----------------------------------------------
+ 1  | Code generation   | 90           | Excellent
+ 2  | Code review       | 86           | Very good
+ 3  | Reasoning         | 90           | Excellent
+ 4  | Security analysis | 78           | Good
+ 5  | Documentation     | 85           | Very good
+ 6  | Image creation    | 0            | N/A (no image output; vision input only)
+ 7  | Data analysis     | 86           | Very good
+ 8  | Architecture      | 84           | Very good
+ 9  | Translation       | 86           | Very good
+ 10 | Tool use          | 88           | Excellent
+ 11 | Math              | 90           | Excellent
+------------------------------------------------------------------------------------------
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - https://ai.google.dev/gemini-api/docs/models
+ - https://ai.google.dev/gemini-api/docs/pricing
+ - https://blog.google/products/gemini/gemini-3-flash/
+ - https://llm-stats.com/models/gemini-3-flash-preview
+ - https://openrouter.ai/google/gemini-3-flash-preview
+ - https://designforonline.com/ai-models/google-gemini-3-flash-preview/
+------------------------------------------------------------------------------------------

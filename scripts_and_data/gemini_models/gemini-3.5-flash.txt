@@ -1,0 +1,96 @@
+==========================================================================================
+ GOOGLE MODEL — Gemini 3.5 Flash  (gemini-3.5-flash)
+ Extracted using NIHA model_template.txt
+==========================================================================================
+
+TABLE 1 — MODEL CATALOG
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+-------------------------------------------------
+ 1  | Identity   | display_name       | Gemini 3.5 Flash
+ 2  | Identity   | api_model_name     | gemini-3.5-flash
+ 3  | Identity   | description        | Strongest agentic and coding Flash model -
+    |            |                    | frontier intelligence at 4x faster speed
+ 4  | Identity   | provider           | Google
+ 5  | Identity   | release_date       | 2026-05-19
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | -
+ 13 | Size       | quantization       | -
+ 14 | Capability | context_window     | 1,048,576
+ 15 | Capability | max_output_tokens  | 65,536
+ 16 | Capability | input_modalities   | Text, Image, Audio, Video, Document
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | High (minimal/low/medium/high; default medium)
+ 19 | Capability | supports_tools     | Yes
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-01-01
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 1.50 / 1M  (cached 0.15 / 1M)
+ 24 | Pricing    | output_price       | 9.00 / 1M  (incl. thinking tokens)
+ 25 | Classify   | tier               | Fast
+ 26 | Classify   | status             | New / Active (GA)
+ 27 | Classify   | latency_class      | Faster (~4x output tok/s vs frontier peers)
+------------------------------------------------------------------------------------------
+ PRICING TIERS (per 1M tokens)
+----+--------------------+-----------+-----------+----------------------------------------
+    | tier               | input     | output    | cached input
+----+--------------------+-----------+-----------+----------------------------------------
+    | Standard           | 1.50      | 9.00      | 0.15
+    | Batch              | 0.75      | 4.50      | 0.075
+    | Flex               | 0.75      | 4.50      | 0.08
+    | Priority           | 2.70      | 16.20     | 0.27
+    | (storage)          | context caching storage 1.00 / 1M tokens per hour
+------------------------------------------------------------------------------------------
+
+TABLE 2 — BENCHMARKS
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (published)
+----+--------------------+---------+---------------------------+-------------
+ #  | benchmark          | value   | source                    | measured_at
+----+--------------------+---------+---------------------------+-------------
+ 1  | mmlu               | -       | not published             | -
+ 2  | gpqa               | -       | not published             | -
+ 3  | humaneval          | -       | not published             | -
+ 4  | math               | -       | not published             | -
+ 5  | mmmu               | 83.6%   | DeepMind (MMMU-Pro)       | 2026-05
+ 6  | swe_bench_pro      | 55.1%   | Google DeepMind           | 2026-05
+ 7  | terminal_bench_2.1 | 76.2%   | Google DeepMind           | 2026-05
+ 8  | mcp_atlas          | 83.6%   | Google DeepMind           | 2026-05
+ 9  | charxiv_reasoning  | 84.2%   | Google DeepMind           | 2026-05
+ 10 | toolathlon         | 56.5%   | Google DeepMind           | 2026-05
+ 11 | humanitys_last_exam| 40.2%   | Google DeepMind           | 2026-05
+ 12 | arc_agi_2          | 72.1%   | Google DeepMind           | 2026-05
+ 13 | mrcr_v2_8needle    | 77.3%   | Google DeepMind           | 2026-05
+ 14 | mrcr_v2_1m         | 26.6%   | Google DeepMind           | 2026-05
+ 15 | gdpval_aa          | 1656 Elo| Google DeepMind           | 2026-05
+------------------------------------------------------------------------------------------
+ CAPABILITY SCORES (estimated - derived from benchmarks, not official)
+----+-------------------+--------------+-----------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+-----------------------------------------------
+ 1  | Code generation   | 88           | Excellent
+ 2  | Code review       | 86           | Very good
+ 3  | Reasoning         | 87           | Very good
+ 4  | Security analysis | 80           | Very good
+ 5  | Documentation     | 86           | Very good
+ 6  | Image creation    | 60           | Moderate (output text only)
+ 7  | Data analysis     | 87           | Very good
+ 8  | Architecture      | 85           | Very good
+ 9  | Translation       | 87           | Very good
+ 10 | Tool use          | 92           | Excellent (agentic-optimized)
+ 11 | Math              | 80           | Very good
+------------------------------------------------------------------------------------------
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - https://ai.google.dev/gemini-api/docs/interactions/whats-new-gemini-3.5
+ - https://ai.google.dev/gemini-api/docs/pricing
+ - https://ai.google.dev/gemini-api/docs/models
+ - https://deepmind.google/models/gemini/flash/
+ - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/
+------------------------------------------------------------------------------------------

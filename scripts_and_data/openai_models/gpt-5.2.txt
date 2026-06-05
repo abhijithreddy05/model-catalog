@@ -1,0 +1,81 @@
+==========================================================================================
+ OPENAI MODEL — GPT-5.2  (gpt-5.2)
+ Extracted using NIHA model_template.txt
+==========================================================================================
+
+TABLE 1 — MODEL CATALOG
+------------------------------------------------------------------------------------------
+ #  | Group      | Parameter          | Value
+----+------------+--------------------+-------------------------------------------------
+ 1  | Identity   | display_name       | GPT-5.2
+ 2  | Identity   | api_model_name     | gpt-5.2
+ 3  | Identity   | description        | Previous frontier model for professional work,
+    |            |                    | reasoning, agentic coding (configurable effort)
+ 4  | Identity   | provider           | OpenAI
+ 5  | Identity   | release_date       | 2025-12-11
+ 6  | Access     | hosting_type       | API
+ 7  | Access     | open_weights       | No
+ 8  | Access     | license            | Proprietary
+ 9  | Access     | commercial_use     | Yes (via API terms)
+ 10 | Access     | weights_url        | -
+ 11 | Size       | parameter_count_b  | - (not disclosed)
+ 12 | Size       | base_model         | -
+ 13 | Size       | quantization       | -
+ 14 | Capability | context_window     | 400,000
+ 15 | Capability | max_output_tokens  | 128,000
+ 16 | Capability | input_modalities   | Text, Image
+ 17 | Capability | output_modalities  | Text
+ 18 | Capability | reasoning_level    | High (none/low/medium/high/xhigh)
+ 19 | Capability | supports_tools     | Yes (function calling, structured outputs)
+ 20 | Capability | supports_streaming | Yes
+ 21 | Capability | knowledge_cutoff   | 2025-08-31
+ 22 | Pricing    | cost               | Per-token
+ 23 | Pricing    | input_price        | 1.75 / 1M  (cached 0.175 / 1M, 90% off)
+ 24 | Pricing    | output_price       | 14.00 / 1M
+ 25 | Classify   | tier               | Powerful
+ 26 | Classify   | status             | Active (superseded by GPT-5.5)
+ 27 | Classify   | latency_class      | Slower (reasoning model)
+------------------------------------------------------------------------------------------
+
+TABLE 2 — BENCHMARKS
+------------------------------------------------------------------------------------------
+ STANDARD BENCHMARKS (published)
+----+--------------------+---------+---------------------------+-------------
+ #  | benchmark          | value   | source                    | measured_at
+----+--------------------+---------+---------------------------+-------------
+ 1  | mmlu               | -       | not published             | -
+ 2  | gpqa               | 92.4%(!)| OpenAI / aggregator       | 2025-12
+ 3  | humaneval          | -       | not published             | -
+ 4  | math               | -       | not published             | -
+ 5  | mmmu               | -       | not published             | -
+ 6  | aime_2025          | 100%    | OpenAI                    | 2025-12
+ 7  | swe_bench_verified | 80.0%(!)| Vellum (verify)           | 2025-12
+ 8  | swe_bench_pro      | 55.6%   | OpenAI / Vellum           | 2025-12
+ 9  | gdpval (win/tie)   | 70.9%   | OpenAI                    | 2025-12
+ 10 | terminal_bench     | -       | not published             | -
+------------------------------------------------------------------------------------------
+ CAPABILITY SCORES (estimated - derived from benchmarks, not official)
+----+-------------------+--------------+-----------------------------------------------
+ #  | capability        | score (est.) | label
+----+-------------------+--------------+-----------------------------------------------
+ 1  | Code generation   | 92           | Excellent
+ 2  | Code review       | 90           | Excellent
+ 3  | Reasoning         | 93           | Excellent
+ 4  | Security analysis | 83           | Very good
+ 5  | Documentation     | 88           | Excellent
+ 6  | Image creation    | 65           | Good (via tool; native output text)
+ 7  | Data analysis     | 89           | Excellent
+ 8  | Architecture      | 88           | Excellent
+ 9  | Translation       | 86           | Excellent
+ 10 | Tool use          | 92           | Excellent
+ 11 | Math              | 95           | Excellent (AIME 2025 100%)
+------------------------------------------------------------------------------------------
+
+SOURCES
+------------------------------------------------------------------------------------------
+ - https://developers.openai.com/api/docs/models/gpt-5.2
+ - https://openai.com/index/introducing-gpt-5-2/
+ - https://llm-stats.com/models/gpt-5.2
+ - https://openrouter.ai/openai/gpt-5.2
+ - https://www.vellum.ai/blog/gpt-5-2-benchmarks
+------------------------------------------------------------------------------------------

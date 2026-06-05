@@ -1,0 +1,4200 @@
+[
+  {
+    "id": "claude_haiku_4.5",
+    "identity": {
+      "display_name": "Claude Haiku 4.5",
+      "api_model_name": "claude-haiku-4-5 (also: claude-haiku-4-5-20251001)",
+      "description": "Fastest model with near-frontier intelligence",
+      "provider": "Anthropic",
+      "release_date": "2025-10-15"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-  (N/A)"
+    },
+    "size": {
+      "parameter_count_b": "-  (not disclosed)",
+      "base_model": "-  (N/A)",
+      "quantization": "-  (N/A)"
+    },
+    "capability": {
+      "context_window": "200,000",
+      "max_output_tokens": "64,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "Medium (extended thinking, NO adaptive thinking)",
+      "supports_tools": "Yes (same tool set as Opus/Sonnet)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-02 (reliable), 2025-07 (training data)"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "1.00 / 1M tokens",
+      "output_price": "5.00 / 1M tokens"
+    },
+    "classify": {
+      "tier": "Fast (niha-haiku)",
+      "status": "Active",
+      "latency_class": "Fastest (~97 tokens/sec)"
+    },
+    "benchmarks": [],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 75,
+        "label": "Good  (handles formatting, simple generation)"
+      },
+      {
+        "capability": "Code review",
+        "score": 70,
+        "label": "Good  (surface-level review)"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 65,
+        "label": "Fair  (not designed for deep reasoning)"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 55,
+        "label": "Fair  (basic pattern matching only)"
+      },
+      {
+        "capability": "Documentation",
+        "score": 80,
+        "label": "Very good (strong for text generation tasks)"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "Not supported"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 70,
+        "label": "Good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 55,
+        "label": "Fair  (not designed for architecture tasks)"
+      },
+      {
+        "capability": "Translation",
+        "score": 78,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 80,
+        "label": "Very good (same API, just faster/shallower)"
+      },
+      {
+        "capability": "Math",
+        "score": 60,
+        "label": "Fair"
+      },
+      {
+        "capability": "Computer use",
+        "score": 65,
+        "label": "Fair"
+      }
+    ]
+  },
+  {
+    "id": "claude_opus_4.6",
+    "identity": {
+      "display_name": "Claude Opus 4.6",
+      "api_model_name": "claude-opus-4-6",
+      "description": "Frontier intelligence for long-running agents and coding",
+      "provider": "Anthropic",
+      "release_date": "2026-02-05"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-  (N/A)"
+    },
+    "size": {
+      "parameter_count_b": "-  (not disclosed)",
+      "base_model": "-  (N/A)",
+      "quantization": "-  (N/A)"
+    },
+    "capability": {
+      "context_window": "200,000 (original); 1M available on some platforms",
+      "max_output_tokens": "64,000 (128K with Batch API beta header)",
+      "input_modalities": "Text, Image, PDF",
+      "output_modalities": "Text",
+      "reasoning_level": "High (extended thinking + adaptive thinking)",
+      "supports_tools": "Yes (bash, text_editor, code_execution, web_search, web_fetch, memory, custom)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-05 (end of May 2025)"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "15.00 / 1M tokens",
+      "output_price": "75.00 / 1M tokens"
+    },
+    "classify": {
+      "tier": "Powerful (niha-opus)",
+      "status": "Active (previous gen — superseded by 4.7, 4.8)",
+      "latency_class": "Slower (deep reasoning tasks)"
+    },
+    "benchmarks": [],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 93,
+        "label": "Excellent  (SWE-bench 80.8%)"
+      },
+      {
+        "capability": "Code review",
+        "score": 91,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 93,
+        "label": "Excellent  (GPQA 91.3%)"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Documentation",
+        "score": 87,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "Not supported"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 89,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 87,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Tool use",
+        "score": 90,
+        "label": "Excellent  (OSWorld 72.7%)"
+      },
+      {
+        "capability": "Math",
+        "score": 85,
+        "label": "Very good"
+      },
+      {
+        "capability": "Computer use",
+        "score": 90,
+        "label": "Excellent  (OSWorld 72.7%)"
+      }
+    ]
+  },
+  {
+    "id": "claude_opus_4.7",
+    "identity": {
+      "display_name": "Claude Opus 4.7",
+      "api_model_name": "claude-opus-4-7",
+      "description": "Frontier intelligence for long-running agents and coding (previous flagship, superseded by 4.8)",
+      "provider": "Anthropic",
+      "release_date": "2026-04-16"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-  (N/A)"
+    },
+    "size": {
+      "parameter_count_b": "-  (not disclosed)",
+      "base_model": "-  (N/A)",
+      "quantization": "-  (N/A)"
+    },
+    "capability": {
+      "context_window": "1,000,000  (1M tokens)",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image, PDF",
+      "output_modalities": "Text",
+      "reasoning_level": "Highest (extended + adaptive thinking)",
+      "supports_tools": "Yes (all tool types)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-05 (estimated)"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "5.00 / 1M tokens",
+      "output_price": "25.00 / 1M tokens"
+    },
+    "classify": {
+      "tier": "Powerful (niha-opus)",
+      "status": "Active (superseded by 4.8)",
+      "latency_class": "Moderate"
+    },
+    "benchmarks": [],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 96,
+        "label": "Excellent  (SWE-bench 87.6%)"
+      },
+      {
+        "capability": "Code review",
+        "score": 94,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 95,
+        "label": "Excellent  (GPQA 94.2% — highest in family)"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 89,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Documentation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "Not supported"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 91,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 94,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Tool use",
+        "score": 93,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Math",
+        "score": 85,
+        "label": "Very good (USAMO 69.3% — pre-4.8 math jump)"
+      },
+      {
+        "capability": "Computer use",
+        "score": 92,
+        "label": "Excellent  (OSWorld ~77%)"
+      }
+    ]
+  },
+  {
+    "id": "claude_opus_4.8",
+    "identity": {
+      "display_name": "Claude Opus 4.8",
+      "api_model_name": "claude-opus-4-8",
+      "description": "Anthropic's most capable model for complex reasoning, agentic coding, and high-autonomy work",
+      "provider": "Anthropic",
+      "release_date": "2026-05-28"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-  (N/A)"
+    },
+    "size": {
+      "parameter_count_b": "-  (not disclosed)",
+      "base_model": "-  (N/A)",
+      "quantization": "-  (N/A)"
+    },
+    "capability": {
+      "context_window": "1,000,000  (1M tokens)",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image, PDF",
+      "output_modalities": "Text",
+      "reasoning_level": "Highest (adaptive thinking; no extended thinking)",
+      "supports_tools": "Yes (bash, text_editor, code_execution, web_search, web_fetch, memory, custom, MCP)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2026-01 (reliable), 2026-01 (training data)"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "5.00 / 1M tokens",
+      "output_price": "25.00 / 1M tokens"
+    },
+    "classify": {
+      "tier": "Powerful (niha-opus)",
+      "status": "Active (latest flagship)",
+      "latency_class": "Moderate (adaptive thinking; 2.5x fast mode avail)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "AutomationBench",
+        "value": "9.9",
+        "source": "Anthropic system card",
+        "measured_at": "2026-05"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 97,
+        "label": "Excellent  (SWE-bench 88.6%, SWE-Pro 69.2%)"
+      },
+      {
+        "capability": "Code review",
+        "score": 95,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 96,
+        "label": "Excellent  (GPQA 93.6%, USAMO 96.7%)"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Documentation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "Not supported (text output only)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 95,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 89,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Tool use",
+        "score": 96,
+        "label": "Excellent  (OSWorld 83.4%, dynamic workflows)"
+      },
+      {
+        "capability": "Math",
+        "score": 97,
+        "label": "Excellent  (USAMO 96.7%)"
+      },
+      {
+        "capability": "Computer use",
+        "score": 95,
+        "label": "Excellent  (OSWorld 83.4%)"
+      }
+    ]
+  },
+  {
+    "id": "claude_sonnet_4.6",
+    "identity": {
+      "display_name": "Claude Sonnet 4.6",
+      "api_model_name": "claude-sonnet-4-6",
+      "description": "Best combination of speed and intelligence",
+      "provider": "Anthropic",
+      "release_date": "2026-02-17"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-  (N/A)"
+    },
+    "size": {
+      "parameter_count_b": "-  (not disclosed)",
+      "base_model": "-  (N/A)",
+      "quantization": "-  (N/A)"
+    },
+    "capability": {
+      "context_window": "1,000,000  (1M tokens)",
+      "max_output_tokens": "64,000 (128K with Batch API beta header)",
+      "input_modalities": "Text, Image, PDF",
+      "output_modalities": "Text",
+      "reasoning_level": "Medium-High (extended thinking + adaptive)",
+      "supports_tools": "Yes (bash, text_editor, code_execution, web_search, web_fetch, memory, custom, MCP)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-08 (reliable), 2026-01 (training data)"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "3.00 / 1M tokens",
+      "output_price": "15.00 / 1M tokens"
+    },
+    "classify": {
+      "tier": "Standard (niha-sonnet)",
+      "status": "Active",
+      "latency_class": "Fast"
+    },
+    "benchmarks": [],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 92,
+        "label": "Excellent  (SWE-bench 79.6%)"
+      },
+      {
+        "capability": "Code review",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 85,
+        "label": "Very good  (GPQA 74.1% — gap vs Opus)"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 84,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "Not supported"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 86,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 86,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Tool use",
+        "score": 92,
+        "label": "Excellent  (MCP-Atlas 61.3%, OSWorld 72.5%)"
+      },
+      {
+        "capability": "Math",
+        "score": 89,
+        "label": "Excellent  (89% on math benchmarks)"
+      },
+      {
+        "capability": "Computer use",
+        "score": 91,
+        "label": "Excellent  (OSWorld 72.5%)"
+      }
+    ]
+  },
+  {
+    "id": "gemini-2.5-flash-lite",
+    "identity": {
+      "display_name": "Gemini 2.5 Flash-Lite",
+      "api_model_name": "gemini-2.5-flash-lite",
+      "description": "Most cost-efficient, fastest multimodal model in 2.5 family; high-volume classification, data extraction, low-latency tasks",
+      "provider": "Google",
+      "release_date": "2025-07-22 (GA; preview 2025-06-17)"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,048,576",
+      "max_output_tokens": "65,536",
+      "input_modalities": "Text, Image, Audio, Video, PDF",
+      "output_modalities": "Text",
+      "reasoning_level": "Low (thinking off by default; toggleable)",
+      "supports_tools": "Yes (function calling, code exec, grounding)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-01-01"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "0.10 / 1M (text/image/video); 0.30 / 1M (audio)",
+      "output_price": "0.40 / 1M (incl. thinking tokens)"
+    },
+    "classify": {
+      "tier": "Fast",
+      "status": "Stable / Active",
+      "latency_class": "Fastest (TTFT ~440ms; lowest latency in 2.5)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "63.0%(!)",
+        "source": "aggregator (MMLU-Pro)",
+        "measured_at": "2025-07"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "32.0%(!)",
+        "source": "aggregator (GPQA Diamond)",
+        "measured_at": "2025-07"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "70.0%(!)",
+        "source": "aggregator (HumanEval+)",
+        "measured_at": "2025-07"
+      },
+      {
+        "benchmark": "math",
+        "value": "62.0%(!)",
+        "source": "aggregator",
+        "measured_at": "2025-07"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "72.9%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-07"
+      },
+      {
+        "benchmark": "gsm8k",
+        "value": "83.0%(!)",
+        "source": "aggregator",
+        "measured_at": "2025-07"
+      },
+      {
+        "benchmark": "livecodebench",
+        "value": "28.0%(!)",
+        "source": "aggregator",
+        "measured_at": "2025-07"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 65,
+        "label": "Good"
+      },
+      {
+        "capability": "Code review",
+        "score": 62,
+        "label": "Good"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 60,
+        "label": "Good"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 55,
+        "label": "Moderate"
+      },
+      {
+        "capability": "Documentation",
+        "score": 70,
+        "label": "Good"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "Not supported (text output only)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 68,
+        "label": "Good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 58,
+        "label": "Moderate"
+      },
+      {
+        "capability": "Translation",
+        "score": 78,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 72,
+        "label": "Good"
+      },
+      {
+        "capability": "Math",
+        "score": 62,
+        "label": "Good"
+      }
+    ]
+  },
+  {
+    "id": "gemini-2.5-flash",
+    "identity": {
+      "display_name": "Gemini 2.5 Flash",
+      "api_model_name": "gemini-2.5-flash",
+      "description": "Best price-performance hybrid thinking model for low-latency, high-volume tasks",
+      "provider": "Google",
+      "release_date": "2025-06-17 (GA; preview 2025-05-20)"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,048,576",
+      "max_output_tokens": "65,536",
+      "input_modalities": "Text, Image, Audio, Video",
+      "output_modalities": "Text",
+      "reasoning_level": "Medium (hybrid; thinking toggleable, budget)",
+      "supports_tools": "Yes (function calling, code execution, grounding)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-01-01"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "0.30 / 1M (text/image/video); 1.00 / 1M (audio)",
+      "output_price": "2.50 / 1M (includes thinking tokens)"
+    },
+    "classify": {
+      "tier": "Fast",
+      "status": "Active",
+      "latency_class": "Fast (low-latency, high-throughput)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "78.4%(!)",
+        "source": "aggregator (MMLU-Pro)",
+        "measured_at": "2025-05"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "68.3%(!)",
+        "source": "aggregator (GPQA Diamond)",
+        "measured_at": "2025-05"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "88.5%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-05"
+      },
+      {
+        "benchmark": "math",
+        "value": "85.3%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-05"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "72.5%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-05"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 85,
+        "label": "Very good"
+      },
+      {
+        "capability": "Code review",
+        "score": 82,
+        "label": "Very good"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 84,
+        "label": "Very good"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 75,
+        "label": "Good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 85,
+        "label": "Very good"
+      },
+      {
+        "capability": "Image creation",
+        "score": 60,
+        "label": "Moderate (input only; output text)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 84,
+        "label": "Very good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Translation",
+        "score": 85,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 88,
+        "label": "Very good"
+      },
+      {
+        "capability": "Math",
+        "score": 85,
+        "label": "Very good"
+      }
+    ]
+  },
+  {
+    "id": "gemini-2.5-pro",
+    "identity": {
+      "display_name": "Gemini 2.5 Pro",
+      "api_model_name": "gemini-2.5-pro",
+      "description": "Most advanced model for complex tasks, featuring deep reasoning and coding",
+      "provider": "Google",
+      "release_date": "2025-03-25"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,048,576",
+      "max_output_tokens": "65,536",
+      "input_modalities": "Text, Image, Audio, Video, PDF",
+      "output_modalities": "Text",
+      "reasoning_level": "High (none/low/medium/high/xhigh)",
+      "supports_tools": "Yes",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-01-01"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "1.25 / 1M  (2.50 above 200K tokens)",
+      "output_price": "10.00 / 1M (15.00 above 200K tokens; incl. thinking)"
+    },
+    "classify": {
+      "tier": "Powerful",
+      "status": "Active",
+      "latency_class": "Slower (thinking model)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "86.0%(!)",
+        "source": "MMLU-Pro (aggregator)",
+        "measured_at": "2025-03"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "83.0%",
+        "source": "Google (GPQA Diamond)",
+        "measured_at": "2025-03"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "81.7%",
+        "source": "Google",
+        "measured_at": "2025-03"
+      },
+      {
+        "benchmark": "aime_2025",
+        "value": "86.7%",
+        "source": "Google",
+        "measured_at": "2025-03"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "63.8%",
+        "source": "Google (custom agent)",
+        "measured_at": "2025-03"
+      },
+      {
+        "benchmark": "humanitys_last_exam",
+        "value": "18.8%",
+        "source": "Google (no tool use)",
+        "measured_at": "2025-03"
+      },
+      {
+        "benchmark": "lmarena",
+        "value": "#1",
+        "source": "Google (LMArena Elo)",
+        "measured_at": "2025-03"
+      },
+      {
+        "benchmark": "livecodebench_v5",
+        "value": "70.4%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-03"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 86,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "Not supported (text output only)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 89,
+        "label": "Excellent (Global MMLU 89.8%)"
+      },
+      {
+        "capability": "Tool use",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Math",
+        "score": 90,
+        "label": "Excellent (AIME 2025 86.7%)"
+      }
+    ]
+  },
+  {
+    "id": "gemini-3-flash-preview",
+    "identity": {
+      "display_name": "Gemini 3 Flash",
+      "api_model_name": "gemini-3-flash-preview",
+      "description": "High-speed thinking model - Pro-grade reasoning at Flash latency, agentic workflows, multi-turn chat, coding",
+      "provider": "Google",
+      "release_date": "2025-12-17"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,048,576",
+      "max_output_tokens": "65,536",
+      "input_modalities": "Text, Image, Audio, Video, PDF",
+      "output_modalities": "Text",
+      "reasoning_level": "High (none/low/medium/high/xhigh)",
+      "supports_tools": "Yes",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-01-01"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "0.50 / 1M  (audio input 1.00 / 1M)",
+      "output_price": "3.00 / 1M  (incl. thinking tokens)"
+    },
+    "classify": {
+      "tier": "Fast / Balanced",
+      "status": "New / Preview",
+      "latency_class": "Fast (thinking; TTFT ~1.14s)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "89.0%(!)",
+        "source": "aggregator (MMLU Pro)",
+        "measured_at": "2026-06"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "90.4%",
+        "source": "Google blog (Diamond)",
+        "measured_at": "2025-12"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "81.2%",
+        "source": "Google blog (MMMU Pro)",
+        "measured_at": "2025-12"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "78.0%",
+        "source": "Google blog",
+        "measured_at": "2025-12"
+      },
+      {
+        "benchmark": "aime_2025",
+        "value": "97.0%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2026-06"
+      },
+      {
+        "benchmark": "livecodebench",
+        "value": "90.8%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2026-06"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 86,
+        "label": "Very good"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 78,
+        "label": "Good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 85,
+        "label": "Very good"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "N/A (no image output; vision input only)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 86,
+        "label": "Very good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 84,
+        "label": "Very good"
+      },
+      {
+        "capability": "Translation",
+        "score": 86,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Math",
+        "score": 90,
+        "label": "Excellent"
+      }
+    ]
+  },
+  {
+    "id": "gemini-3.1-flash-lite",
+    "identity": {
+      "display_name": "Gemini 3.1 Flash-Lite",
+      "api_model_name": "gemini-3.1-flash-lite",
+      "description": "Most cost-effective high-efficiency model - low-latency, high-volume agentic workloads",
+      "provider": "Google",
+      "release_date": "2026-03-03"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,048,576",
+      "max_output_tokens": "65,536",
+      "input_modalities": "Text, Image, Video, Audio, PDF",
+      "output_modalities": "Text",
+      "reasoning_level": "Low (minimal/low/medium/high thinking levels)",
+      "supports_tools": "Yes",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-01-01"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "0.25 / 1M (text/image/video); 0.50 / 1M (audio)",
+      "output_price": "1.50 / 1M (incl. thinking tokens)"
+    },
+    "classify": {
+      "tier": "Fast",
+      "status": "New / Active",
+      "latency_class": "Faster (2.5x faster TTFT vs Gemini 2.5 Flash)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "86.9%",
+        "source": "Google blog (GPQA Diamond)",
+        "measured_at": "2026-03"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "76.8%",
+        "source": "Google blog (MMMU Pro)",
+        "measured_at": "2026-03"
+      },
+      {
+        "benchmark": "lmarena_elo",
+        "value": "1432",
+        "source": "Google blog / LMArena",
+        "measured_at": "2026-03"
+      },
+      {
+        "benchmark": "aa_intel_index_v4",
+        "value": "34",
+        "source": "Artificial Analysis",
+        "measured_at": "2026-03"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 72,
+        "label": "Good (code completion focus)"
+      },
+      {
+        "capability": "Code review",
+        "score": 68,
+        "label": "Good"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 75,
+        "label": "Good (GPQA Diamond 86.9%)"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 60,
+        "label": "Moderate"
+      },
+      {
+        "capability": "Documentation",
+        "score": 74,
+        "label": "Good"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "Not supported (text output only)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 73,
+        "label": "Good (data extraction strength)"
+      },
+      {
+        "capability": "Architecture",
+        "score": 65,
+        "label": "Good"
+      },
+      {
+        "capability": "Translation",
+        "score": 78,
+        "label": "Very good (improved ASR/translation)"
+      },
+      {
+        "capability": "Tool use",
+        "score": 72,
+        "label": "Good (lightweight agentic)"
+      },
+      {
+        "capability": "Math",
+        "score": 68,
+        "label": "Good"
+      }
+    ]
+  },
+  {
+    "id": "gemini-3.1-pro-preview",
+    "identity": {
+      "display_name": "Gemini 3.1 Pro",
+      "api_model_name": "gemini-3.1-pro-preview",
+      "description": "Smarter, more capable baseline for complex problem-solving; advanced reasoning, agentic and vibe coding",
+      "provider": "Google",
+      "release_date": "2026-02-19"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "-",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,048,576",
+      "max_output_tokens": "65,536",
+      "input_modalities": "Text, Image, Audio, Video, PDF",
+      "output_modalities": "Text",
+      "reasoning_level": "High (none/low/medium/high)",
+      "supports_tools": "Yes",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-01"
+    },
+    "pricing": {
+      "cost": "Per-token (tiered by prompt size)",
+      "input_price": "2.00 / 1M (<=200K); 4.00 / 1M (>200K)",
+      "output_price": "12.00 / 1M (<=200K); 18.00 / 1M (>200K)"
+    },
+    "classify": {
+      "tier": "Powerful",
+      "status": "New / Active (Preview)",
+      "latency_class": "Slower (reasoning model)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "92.6%",
+        "source": "DeepMind model card",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "94.3%",
+        "source": "DeepMind model card",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "95% (!)",
+        "source": "aggregator (AIME 2025;",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "80.5%",
+        "source": "DeepMind model card",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "arc_agi_2",
+        "value": "77.1%",
+        "source": "Google blog / model card",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "80.6%",
+        "source": "DeepMind model card",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "swe_bench_pro",
+        "value": "54.2%",
+        "source": "DeepMind model card",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "aime_2025",
+        "value": "95% (no",
+        "source": "aggregator (verify); 100%",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "humanitys_last_exam",
+        "value": "44.4% (no",
+        "source": "DeepMind model card",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "livecodebench_pro",
+        "value": "2887 Elo",
+        "source": "DeepMind model card",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "video_mmmu",
+        "value": "87.6% (!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "browsecomp",
+        "value": "85.9%",
+        "source": "DeepMind model card",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "mrcr_v2_128k",
+        "value": "84.9%",
+        "source": "DeepMind model card",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "matharena_apex",
+        "value": "23.4% (!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "lmarena",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 95,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 82,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 89,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 60,
+        "label": "Moderate (no native image output)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 91,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 90,
+        "label": "Excellent (strong multilingual)"
+      },
+      {
+        "capability": "Tool use",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Math",
+        "score": 94,
+        "label": "Excellent"
+      }
+    ]
+  },
+  {
+    "id": "gemini-3.5-flash",
+    "identity": {
+      "display_name": "Gemini 3.5 Flash",
+      "api_model_name": "gemini-3.5-flash",
+      "description": "Strongest agentic and coding Flash model - frontier intelligence at 4x faster speed",
+      "provider": "Google",
+      "release_date": "2026-05-19"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,048,576",
+      "max_output_tokens": "65,536",
+      "input_modalities": "Text, Image, Audio, Video, Document",
+      "output_modalities": "Text",
+      "reasoning_level": "High (minimal/low/medium/high; default medium)",
+      "supports_tools": "Yes",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-01-01"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "1.50 / 1M  (cached 0.15 / 1M)",
+      "output_price": "9.00 / 1M  (incl. thinking tokens)"
+    },
+    "classify": {
+      "tier": "Fast",
+      "status": "New / Active (GA)",
+      "latency_class": "Faster (~4x output tok/s vs frontier peers) output    | cached input"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "83.6%",
+        "source": "DeepMind (MMMU-Pro)",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "swe_bench_pro",
+        "value": "55.1%",
+        "source": "Google DeepMind",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "mcp_atlas",
+        "value": "83.6%",
+        "source": "Google DeepMind",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "charxiv_reasoning",
+        "value": "84.2%",
+        "source": "Google DeepMind",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "toolathlon",
+        "value": "56.5%",
+        "source": "Google DeepMind",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "humanitys_last_exam",
+        "value": "40.2%",
+        "source": "Google DeepMind",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "arc_agi_2",
+        "value": "72.1%",
+        "source": "Google DeepMind",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "mrcr_v2_8needle",
+        "value": "77.3%",
+        "source": "Google DeepMind",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "mrcr_v2_1m",
+        "value": "26.6%",
+        "source": "Google DeepMind",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "gdpval_aa",
+        "value": "1656 Elo",
+        "source": "Google DeepMind",
+        "measured_at": "2026-05"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 86,
+        "label": "Very good"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 87,
+        "label": "Very good"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 86,
+        "label": "Very good"
+      },
+      {
+        "capability": "Image creation",
+        "score": 60,
+        "label": "Moderate (output text only)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 87,
+        "label": "Very good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 85,
+        "label": "Very good"
+      },
+      {
+        "capability": "Translation",
+        "score": 87,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 92,
+        "label": "Excellent (agentic-optimized)"
+      },
+      {
+        "capability": "Math",
+        "score": 80,
+        "label": "Very good"
+      }
+    ]
+  },
+  {
+    "id": "gpt-4.1-mini",
+    "identity": {
+      "display_name": "GPT-4.1 mini",
+      "api_model_name": "gpt-4.1-mini",
+      "description": "Smaller, faster version of GPT-4.1; excels at instruction following and tool calling; low latency, no reasoning step",
+      "provider": "OpenAI",
+      "release_date": "2025-04-14"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,047,576",
+      "max_output_tokens": "32,768",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "None (non-reasoning model)",
+      "supports_tools": "Yes",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2024-06-01"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "0.40 / 1M  (cached input 0.10 / 1M)",
+      "output_price": "1.60 / 1M"
+    },
+    "classify": {
+      "tier": "Fast",
+      "status": "Active",
+      "latency_class": "Faster (non-reasoning; ~40% faster than GPT-4o)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "87.5%",
+        "source": "OpenAI / aggregator",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "65.0%",
+        "source": "aggregator (Diamond)",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "72.7%",
+        "source": "aggregator",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "23.6%",
+        "source": "OpenAI / aggregator",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "aime_2024",
+        "value": "49.6%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "ifeval",
+        "value": "84.1%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "global_mmlu",
+        "value": "78.5%(!)",
+        "source": "aggregator (multilingual)",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "mathvista",
+        "value": "73.1%(!)",
+        "source": "aggregator (img reasoning)",
+        "measured_at": "2025-04"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 70,
+        "label": "Good"
+      },
+      {
+        "capability": "Code review",
+        "score": 68,
+        "label": "Good"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 72,
+        "label": "Good"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 60,
+        "label": "Moderate"
+      },
+      {
+        "capability": "Documentation",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "N/A (no image output)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 74,
+        "label": "Good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 68,
+        "label": "Good"
+      },
+      {
+        "capability": "Translation",
+        "score": 78,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 85,
+        "label": "Very good"
+      },
+      {
+        "capability": "Math",
+        "score": 60,
+        "label": "Moderate"
+      }
+    ]
+  },
+  {
+    "id": "gpt-4.1",
+    "identity": {
+      "display_name": "GPT-4.1",
+      "api_model_name": "gpt-4.1",
+      "description": "Flagship GPT model for complex tasks - excels at coding, instruction following, long context",
+      "provider": "OpenAI",
+      "release_date": "2025-04-14"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,047,576",
+      "max_output_tokens": "32,768",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "None (non-reasoning model)",
+      "supports_tools": "Yes (function calling, structured outputs)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2024-06-01"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "2.00 / 1M  (cached 0.50 / 1M)",
+      "output_price": "8.00 / 1M"
+    },
+    "classify": {
+      "tier": "Powerful",
+      "status": "Active",
+      "latency_class": "Fast (non-reasoning; supports temperature/top_p)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "90.2%",
+        "source": "OpenAI / aggregators",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "66.3%",
+        "source": "aggregator (Diamond)",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "74.8%",
+        "source": "aggregator (verify)   (!)",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "54.6%",
+        "source": "OpenAI",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "aime_2024",
+        "value": "48.1%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "ifeval",
+        "value": "87.4%",
+        "source": "OpenAI",
+        "measured_at": "2025-04"
+      },
+      {
+        "benchmark": "multichallenge",
+        "value": "38.3%",
+        "source": "OpenAI (instr. following)",
+        "measured_at": "2025-04"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Code review",
+        "score": 78,
+        "label": "Very good"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 72,
+        "label": "Good (non-reasoning model)"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 70,
+        "label": "Good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 82,
+        "label": "Very good"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "N/A (text output only)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 78,
+        "label": "Very good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 75,
+        "label": "Good"
+      },
+      {
+        "capability": "Translation",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 85,
+        "label": "Excellent (strong instr. following)"
+      },
+      {
+        "capability": "Math",
+        "score": 55,
+        "label": "Moderate"
+      }
+    ]
+  },
+  {
+    "id": "gpt-4o-mini",
+    "identity": {
+      "display_name": "GPT-4o mini",
+      "api_model_name": "gpt-4o-mini",
+      "description": "Fast, affordable small model for focused tasks (text + vision in, text out)",
+      "provider": "OpenAI",
+      "release_date": "2024-07-18"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "128,000",
+      "max_output_tokens": "16,384",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "None (non-reasoning model)",
+      "supports_tools": "Yes",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2023-10-01"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "0.15 / 1M  (cached input 0.075 / 1M)",
+      "output_price": "0.60 / 1M"
+    },
+    "classify": {
+      "tier": "Fast",
+      "status": "Active",
+      "latency_class": "Fast (non-reasoning; TTFT ~1.43s)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "82.0%",
+        "source": "OpenAI (official)",
+        "measured_at": "2024-07"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "87.2%",
+        "source": "OpenAI (official)",
+        "measured_at": "2024-07"
+      },
+      {
+        "benchmark": "math",
+        "value": "70.2%(!)",
+        "source": "OpenAI (verify)",
+        "measured_at": "2024-07"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "59.4%",
+        "source": "OpenAI (official)",
+        "measured_at": "2024-07"
+      },
+      {
+        "benchmark": "mgsm",
+        "value": "87.0%",
+        "source": "OpenAI (official)",
+        "measured_at": "2024-07"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 78,
+        "label": "Very good"
+      },
+      {
+        "capability": "Code review",
+        "score": 72,
+        "label": "Good"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 70,
+        "label": "Good"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 60,
+        "label": "Moderate"
+      },
+      {
+        "capability": "Documentation",
+        "score": 78,
+        "label": "Very good"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "N/A (no image output; vision input only)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 70,
+        "label": "Good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 62,
+        "label": "Moderate"
+      },
+      {
+        "capability": "Translation",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 78,
+        "label": "Very good"
+      },
+      {
+        "capability": "Math",
+        "score": 70,
+        "label": "Good"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5-mini",
+    "identity": {
+      "display_name": "GPT-5 mini",
+      "api_model_name": "gpt-5-mini",
+      "description": "Near-frontier intelligence for cost-sensitive, low-latency, high-volume workloads; faster, cheaper alternative to GPT-5 (successor to o4-mini)",
+      "provider": "OpenAI",
+      "release_date": "2025-08-07"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "400,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "Configurable (minimal/low/medium/high)",
+      "supports_tools": "Yes (function calling, structured outputs)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2024-05-31"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "0.25 / 1M  (cached 0.025 / 1M)",
+      "output_price": "2.00 / 1M"
+    },
+    "classify": {
+      "tier": "Standard / Fast",
+      "status": "Active",
+      "latency_class": "Faster than GPT-5 (reasoning model; TTFT varies with effort)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "82.3%",
+        "source": "llm-stats (OpenAI data)",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "~38%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "aime_2025",
+        "value": "91.1%",
+        "source": "llm-stats (OpenAI data)",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "hmmt_2025",
+        "value": "87.8%",
+        "source": "llm-stats (OpenAI data)",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "frontiermath",
+        "value": "22.1%",
+        "source": "llm-stats",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "humanitys_last_exam",
+        "value": "16.7%",
+        "source": "llm-stats",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "aa_intelligence_idx",
+        "value": "41",
+        "source": "Artificial Analysis (high)",
+        "measured_at": "2025-08"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 78,
+        "label": "Very good"
+      },
+      {
+        "capability": "Code review",
+        "score": 75,
+        "label": "Very good"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 84,
+        "label": "Very good"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 70,
+        "label": "Good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Image creation",
+        "score": 60,
+        "label": "Moderate (no native image output; text only)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 78,
+        "label": "Very good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 74,
+        "label": "Very good"
+      },
+      {
+        "capability": "Translation",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 82,
+        "label": "Very good"
+      },
+      {
+        "capability": "Math",
+        "score": 88,
+        "label": "Excellent (strong AIME/HMMT)"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5-nano",
+    "identity": {
+      "display_name": "GPT-5 nano",
+      "api_model_name": "gpt-5-nano",
+      "description": "Fastest, most cost-efficient version of GPT-5 - summarization, classification, lightweight tasks",
+      "provider": "OpenAI",
+      "release_date": "2025-08-07"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "400,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "Variable (minimal/low/medium/high)",
+      "supports_tools": "Yes (function calling, structured outputs)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2024-05-31"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "0.05 / 1M  (cached 0.005 / 1M)",
+      "output_price": "0.40 / 1M"
+    },
+    "classify": {
+      "tier": "Fast",
+      "status": "Active",
+      "latency_class": "Fastest (reasoning; lowest-latency GPT-5 variant)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmlu_pro",
+        "value": "78.0%(!)",
+        "source": "third-party review",
+        "measured_at": "2026"
+      },
+      {
+        "benchmark": "gpqa_diamond",
+        "value": "67.6%(!)",
+        "source": "third-party review",
+        "measured_at": "2026"
+      },
+      {
+        "benchmark": "aime_2025",
+        "value": "83.7%(!)",
+        "source": "third-party review",
+        "measured_at": "2026"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "livecodebench",
+        "value": "78.9%(!)",
+        "source": "third-party review",
+        "measured_at": "2026"
+      },
+      {
+        "benchmark": "aa_intelligence_idx",
+        "value": "27",
+        "source": "Artificial Analysis (high)",
+        "measured_at": "2026"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 70,
+        "label": "Good"
+      },
+      {
+        "capability": "Code review",
+        "score": 62,
+        "label": "Good"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 65,
+        "label": "Good"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 50,
+        "label": "Moderate"
+      },
+      {
+        "capability": "Documentation",
+        "score": 68,
+        "label": "Good"
+      },
+      {
+        "capability": "Image creation",
+        "score": 30,
+        "label": "Limited (input only; text output)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 62,
+        "label": "Good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 55,
+        "label": "Moderate"
+      },
+      {
+        "capability": "Translation",
+        "score": 70,
+        "label": "Good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 72,
+        "label": "Good"
+      },
+      {
+        "capability": "Math",
+        "score": 75,
+        "label": "Good (AIME-strong for size)"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5-pro",
+    "identity": {
+      "display_name": "GPT-5 Pro",
+      "api_model_name": "gpt-5-pro",
+      "description": "Version of GPT-5 that uses more compute to think harder for smarter, more precise, consistently better answers",
+      "provider": "OpenAI",
+      "release_date": "2025-10-06"
+    },
+    "access": {
+      "hosting_type": "API (Responses API only)",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "GPT-5",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "400,000",
+      "max_output_tokens": "272,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "High (only supports high)",
+      "supports_tools": "Yes (function calling, structured outputs; no code interpreter)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2024-09-30"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "15.00 / 1M",
+      "output_price": "120.00 / 1M"
+    },
+    "classify": {
+      "tier": "Powerful",
+      "status": "Active",
+      "latency_class": "Slower (extended parallel test-time compute)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "88.4%",
+        "source": "OpenAI (GPT-5 Pro, SOTA)",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "84.2%(!)",
+        "source": "OpenAI (GPT-5 family)",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "aime_2025",
+        "value": "94.6%(!)",
+        "source": "OpenAI (GPT-5 family)",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "74.9%(!)",
+        "source": "OpenAI (GPT-5 family)",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "aider_polyglot",
+        "value": "88.0%(!)",
+        "source": "OpenAI (GPT-5 family)",
+        "measured_at": "2025-08"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 91,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 96,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 86,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 89,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 60,
+        "label": "Moderate (text output only; no image gen)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 87,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Tool use",
+        "score": 88,
+        "label": "Very good (no code interpreter)"
+      },
+      {
+        "capability": "Math",
+        "score": 93,
+        "label": "Excellent"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5.1",
+    "identity": {
+      "display_name": "GPT-5.1",
+      "api_model_name": "gpt-5.1",
+      "description": "Best model for coding and agentic tasks with configurable reasoning effort; adaptive reasoning",
+      "provider": "OpenAI",
+      "release_date": "2025-11-13"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "400,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "Adaptive (none/low/medium/high)",
+      "supports_tools": "Yes (function calling, structured outputs, apply_patch, shell)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2024-09-30"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "1.25 / 1M  (cached input 0.125 / 1M)",
+      "output_price": "10.00 / 1M"
+    },
+    "classify": {
+      "tier": "Powerful",
+      "status": "Active in API (removed from ChatGPT 2026-03-11)",
+      "latency_class": "Adaptive (reasoning model; less overthinking)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "88.1%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-11"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "76.3%",
+        "source": "OpenAI",
+        "measured_at": "2025-11"
+      },
+      {
+        "benchmark": "aime_2025",
+        "value": "94.0%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-11"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 89,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 86,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 65,
+        "label": "Good (via tool; native output text)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 86,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 85,
+        "label": "Very good"
+      },
+      {
+        "capability": "Translation",
+        "score": 84,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 91,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Math",
+        "score": 90,
+        "label": "Excellent"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5.2-pro",
+    "identity": {
+      "display_name": "GPT-5.2 Pro",
+      "api_model_name": "gpt-5.2-pro",
+      "description": "Previous pro model for complex professional work - research, advanced math, complex coding",
+      "provider": "OpenAI",
+      "release_date": "2025-12-11"
+    },
+    "access": {
+      "hosting_type": "API (Responses API only)",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "400,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "xhigh (medium/high/xhigh only)",
+      "supports_tools": "Yes (function calling)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-08-31"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "21.00 / 1M",
+      "output_price": "168.00 / 1M"
+    },
+    "classify": {
+      "tier": "Powerful (Pro)",
+      "status": "Superseded (by GPT-5.5 pro) / Active",
+      "latency_class": "Slowest (reasoning; TTFT ~30s, background mode)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "80.0%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-12"
+      },
+      {
+        "benchmark": "swe_bench_pro",
+        "value": "55.6%(!)",
+        "source": "review aggregator (verify)",
+        "measured_at": "2025-12"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 95,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 84,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 60,
+        "label": "Moderate (input only; text output)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 89,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 86,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Math",
+        "score": 90,
+        "label": "Excellent (strong on ARC-AGI/FrontierMath)"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5.2",
+    "identity": {
+      "display_name": "GPT-5.2",
+      "api_model_name": "gpt-5.2",
+      "description": "Previous frontier model for professional work, reasoning, agentic coding (configurable effort)",
+      "provider": "OpenAI",
+      "release_date": "2025-12-11"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "400,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "High (none/low/medium/high/xhigh)",
+      "supports_tools": "Yes (function calling, structured outputs)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-08-31"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "1.75 / 1M  (cached 0.175 / 1M, 90% off)",
+      "output_price": "14.00 / 1M"
+    },
+    "classify": {
+      "tier": "Powerful",
+      "status": "Active (superseded by GPT-5.5)",
+      "latency_class": "Slower (reasoning model)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "92.4%(!)",
+        "source": "OpenAI / aggregator",
+        "measured_at": "2025-12"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "aime_2025",
+        "value": "100%",
+        "source": "OpenAI",
+        "measured_at": "2025-12"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "80.0%(!)",
+        "source": "Vellum (verify)",
+        "measured_at": "2025-12"
+      },
+      {
+        "benchmark": "swe_bench_pro",
+        "value": "55.6%",
+        "source": "OpenAI / Vellum",
+        "measured_at": "2025-12"
+      },
+      {
+        "benchmark": "terminal_bench",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 93,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 83,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 65,
+        "label": "Good (via tool; native output text)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 89,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 86,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Tool use",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Math",
+        "score": 95,
+        "label": "Excellent (AIME 2025 100%)"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5.3-codex",
+    "identity": {
+      "display_name": "GPT-5.3-Codex",
+      "api_model_name": "gpt-5.3-codex",
+      "description": "Most capable agentic coding model - long-running tool-using coding workflows, terminal & computer use, with GPT-5.2-level reasoning; ~25% faster",
+      "provider": "OpenAI",
+      "release_date": "2026-02-24"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "GPT-5.3 (Codex-optimized)",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "400,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "High (low/medium/high/xhigh)",
+      "supports_tools": "Yes (function calling, structured outputs)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-08-31"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "1.75 / 1M  (cached input 0.175 / 1M)",
+      "output_price": "14.00 / 1M"
+    },
+    "classify": {
+      "tier": "Powerful (coding-specialized)",
+      "status": "New / Active",
+      "latency_class": "Faster than 5.2-Codex (~25%); TTFT ~1.17s"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "85.0%(!)",
+        "source": "aggregator (78-85% range)",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "swe_bench_pro",
+        "value": "56.8%(!)",
+        "source": "OpenAI / reviews (verify)",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "osworld_verified",
+        "value": "64.7%(!)",
+        "source": "reviews (verify)",
+        "measured_at": "2026-02"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 96,
+        "label": "Excellent (agentic-coding specialized)"
+      },
+      {
+        "capability": "Code review",
+        "score": 94,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 92,
+        "label": "Excellent (GPT-5.2-level)"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 88,
+        "label": "Very good (improved cyber awareness)"
+      },
+      {
+        "capability": "Documentation",
+        "score": 89,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 65,
+        "label": "Good (image input only; text output)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 88,
+        "label": "Very good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 91,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 84,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 96,
+        "label": "Excellent (long-running agentic workflows)"
+      },
+      {
+        "capability": "Math",
+        "score": 83,
+        "label": "Very good"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5.4-mini",
+    "identity": {
+      "display_name": "GPT-5.4 mini",
+      "api_model_name": "gpt-5.4-mini",
+      "description": "Strongest mini model for coding, computer use, and subagents; high-volume workloads",
+      "provider": "OpenAI",
+      "release_date": "2026-03-17"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "400,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "Higher (none/low/medium/high/xhigh)",
+      "supports_tools": "Yes",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-08-31"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "0.75 / 1M  (cached 0.075 / 1M)",
+      "output_price": "4.50 / 1M"
+    },
+    "classify": {
+      "tier": "Fast",
+      "status": "New / Active",
+      "latency_class": "Fast (reasoning mini; TTFT ~0.93s)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmlu_pro",
+        "value": "55.29%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2026-03"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "42.42%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2026-03"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math_500",
+        "value": "86.6%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2026-03"
+      },
+      {
+        "benchmark": "aime_2025",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "swe_bench_pro",
+        "value": "54.38%(!)",
+        "source": "NxCode review (verify)",
+        "measured_at": "2026-03"
+      },
+      {
+        "benchmark": "big_bench_hard",
+        "value": "58.02%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2026-03"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 84,
+        "label": "Very good"
+      },
+      {
+        "capability": "Code review",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 72,
+        "label": "Good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Image creation",
+        "score": 65,
+        "label": "Good (via tool; native output text)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 78,
+        "label": "Good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 76,
+        "label": "Good"
+      },
+      {
+        "capability": "Translation",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Math",
+        "score": 78,
+        "label": "Good"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5.4-nano",
+    "identity": {
+      "display_name": "GPT-5.4 Nano",
+      "api_model_name": "gpt-5.4-nano",
+      "description": "Cheapest GPT-5.4-class model for simple high-volume tasks - classification, data extraction, ranking, sub-agents",
+      "provider": "OpenAI",
+      "release_date": "2026-03-17"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "400,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "High (none/low/medium/high)",
+      "supports_tools": "Yes (web/file search, code interpreter, image gen, shell, apply patch, MCP; no computer use / tool search)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-08-31"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "0.20 / 1M  (cached 0.02 / 1M)",
+      "output_price": "1.25 / 1M"
+    },
+    "classify": {
+      "tier": "Fast",
+      "status": "New / Active",
+      "latency_class": "Fastest (low-latency; TTFT ~851ms)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "swe_bench_pro",
+        "value": "52.4%",
+        "source": "OpenAI / DataCamp",
+        "measured_at": "2026-03"
+      },
+      {
+        "benchmark": "osworld_verified",
+        "value": "39.0%",
+        "source": "OpenAI / DataCamp",
+        "measured_at": "2026-03"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 70,
+        "label": "Good"
+      },
+      {
+        "capability": "Code review",
+        "score": 65,
+        "label": "Good"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 68,
+        "label": "Good"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 55,
+        "label": "Moderate"
+      },
+      {
+        "capability": "Documentation",
+        "score": 70,
+        "label": "Good"
+      },
+      {
+        "capability": "Image creation",
+        "score": 50,
+        "label": "Moderate (via tool; native output text)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 68,
+        "label": "Good"
+      },
+      {
+        "capability": "Architecture",
+        "score": 58,
+        "label": "Moderate"
+      },
+      {
+        "capability": "Translation",
+        "score": 70,
+        "label": "Good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 72,
+        "label": "Good"
+      },
+      {
+        "capability": "Math",
+        "score": 55,
+        "label": "Moderate"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5.4-pro",
+    "identity": {
+      "display_name": "GPT-5.4 Pro",
+      "api_model_name": "gpt-5.4-pro",
+      "description": "Pro-tier variant of GPT-5.4 - uses more compute to think harder for complex, high-stakes reasoning and professional tasks",
+      "provider": "OpenAI",
+      "release_date": "2026-03-05"
+    },
+    "access": {
+      "hosting_type": "API (Responses API only)",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "gpt-5.4",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,050,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "High (effort: medium/high/xhigh only)",
+      "supports_tools": "Yes (web/file search, image gen, apply patch, computer use, MCP; no code interp/shell)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-08-31"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "30.00 / 1M",
+      "output_price": "180.00 / 1M"
+    },
+    "classify": {
+      "tier": "Powerful (Pro)",
+      "status": "Active",
+      "latency_class": "Slowest (heavy reasoning; minutes/request, background mode recommended)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published (saturated)",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "94.6%(!)",
+        "source": "LM Council (Diamond, #1)",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "78.2%(!)",
+        "source": "base gpt-5.4 xhigh (verify)",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "humanitys_last_exam",
+        "value": "44.32%",
+        "source": "CodeSOTA (#4)",
+        "measured_at": "2026-05"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 94,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 93,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 96,
+        "label": "Excellent (GPQA #1; deep reasoning focus)"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 86,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 70,
+        "label": "Good (via tool; native output text)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 91,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Tool use",
+        "score": 93,
+        "label": "Excellent (no code interp/hosted shell)"
+      },
+      {
+        "capability": "Math",
+        "score": 90,
+        "label": "Excellent"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5.4",
+    "identity": {
+      "display_name": "GPT-5.4",
+      "api_model_name": "gpt-5.4",
+      "description": "More affordable frontier model for coding and professional work, document analysis, computer use, multimodal reasoning",
+      "provider": "OpenAI",
+      "release_date": "2026-03-05"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,050,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "High (none/low/medium/high/xhigh)",
+      "supports_tools": "Yes",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-08-31"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "2.50 / 1M  (2x above 272K tokens; cached 0.25)",
+      "output_price": "15.00 / 1M"
+    },
+    "classify": {
+      "tier": "Powerful",
+      "status": "Active (superseded by GPT-5.5)",
+      "latency_class": "Slower (reasoning; TTFT ~0.68s, ~59 tok/s)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "74.8(!)",
+        "source": "pricepertoken (verify)",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "~80%(!)",
+        "source": "NxCode review (verify)",
+        "measured_at": "2026-03"
+      },
+      {
+        "benchmark": "swe_bench_pro",
+        "value": "57.7%",
+        "source": "NxCode / Scale leaderboard",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "osworld",
+        "value": "75%",
+        "source": "NxCode review",
+        "measured_at": "2026-03"
+      },
+      {
+        "benchmark": "gdpval",
+        "value": "83%",
+        "source": "OpenAI / NxCode",
+        "measured_at": "2026-03"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 83,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 70,
+        "label": "Good (via tool; native output text)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 89,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 86,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 93,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Math",
+        "score": 80,
+        "label": "Very good"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5.5-pro",
+    "identity": {
+      "display_name": "GPT-5.5 Pro",
+      "api_model_name": "gpt-5.5-pro",
+      "description": "Default version of GPT-5.5 that produces smarter, more precise responses via extended test-time compute for complex problems",
+      "provider": "OpenAI",
+      "release_date": "2026-04-23"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "gpt-5.5 (same underlying model, more compute)",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,050,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "High (medium/high/xhigh only - no none/low)",
+      "supports_tools": "Yes",
+      "supports_streaming": "No (Responses API / Batch only)",
+      "knowledge_cutoff": "2025-12-01"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "30.00 / 1M  (2x above 272K tokens)",
+      "output_price": "180.00 / 1M (1.5x above 272K tokens)"
+    },
+    "classify": {
+      "tier": "Powerful",
+      "status": "New / Active",
+      "latency_class": "Slowest (extended reasoning; minutes per req)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published (pro)",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "-",
+        "source": "not published (pro)",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "39.6%(!)",
+        "source": "FrontierMath Tier 4",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "88.7%(!)",
+        "source": "base gpt-5.5 (cross-attr)",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "browsecomp",
+        "value": "90.1%",
+        "source": "buildfastwithai review",
+        "measured_at": "2026-04"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 96,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 94,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 96,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 87,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 91,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 70,
+        "label": "Good (via tool; native output text)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 93,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Tool use",
+        "score": 96,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Math",
+        "score": 85,
+        "label": "Very good"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5.5",
+    "identity": {
+      "display_name": "GPT-5.5",
+      "api_model_name": "gpt-5.5",
+      "description": "Smartest frontier model - agentic coding, computer use, knowledge work, research",
+      "provider": "OpenAI",
+      "release_date": "2026-04-23"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "1,050,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "High (none/low/medium/high/xhigh)",
+      "supports_tools": "Yes",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2025-12-01"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "5.00 / 1M  (2x above 272K tokens)",
+      "output_price": "30.00 / 1M (1.5x above 272K tokens)"
+    },
+    "classify": {
+      "tier": "Powerful",
+      "status": "New / Active",
+      "latency_class": "Slower (reasoning; TTFT ~17.8s)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "92.4%",
+        "source": "TokenMix review",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "88.4%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "88.7%",
+        "source": "OpenAI / TokenMix",
+        "measured_at": "2026-04"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 95,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 93,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 94,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 85,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 70,
+        "label": "Good (via tool; native output text)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 91,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Tool use",
+        "score": 95,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Math",
+        "score": 82,
+        "label": "Very good"
+      }
+    ]
+  },
+  {
+    "id": "gpt-5",
+    "identity": {
+      "display_name": "GPT-5",
+      "api_model_name": "gpt-5",
+      "description": "Flagship model for coding, reasoning, and agentic tasks across domains",
+      "provider": "OpenAI",
+      "release_date": "2025-08-07"
+    },
+    "access": {
+      "hosting_type": "API",
+      "open_weights": "No",
+      "license": "Proprietary",
+      "commercial_use": "Yes (via API terms)",
+      "weights_url": "-"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "-",
+      "quantization": "-"
+    },
+    "capability": {
+      "context_window": "400,000",
+      "max_output_tokens": "128,000",
+      "input_modalities": "Text, Image",
+      "output_modalities": "Text",
+      "reasoning_level": "High (minimal/low/medium/high)",
+      "supports_tools": "Yes",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "2024-09-30"
+    },
+    "pricing": {
+      "cost": "Per-token",
+      "input_price": "1.25 / 1M  (cached 0.125 / 1M)",
+      "output_price": "10.00 / 1M"
+    },
+    "classify": {
+      "tier": "Powerful",
+      "status": "Active (superseded by GPT-5.5)",
+      "latency_class": "Slower (reasoning model)"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "mmlu",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "gpqa",
+        "value": "88.4%",
+        "source": "OpenAI (GPQA Diamond)",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "humaneval",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "math",
+        "value": "-",
+        "source": "not published",
+        "measured_at": "-"
+      },
+      {
+        "benchmark": "mmmu",
+        "value": "84.2%",
+        "source": "OpenAI",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "swe_bench_verified",
+        "value": "74.9%",
+        "source": "OpenAI",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "aime_2025",
+        "value": "94.6%",
+        "source": "OpenAI (no tools)",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "aider_polyglot",
+        "value": "88.0%",
+        "source": "OpenAI",
+        "measured_at": "2025-08"
+      },
+      {
+        "benchmark": "frontiermath",
+        "value": "32.1%(!)",
+        "source": "aggregator (verify)",
+        "measured_at": "2025-08"
+      }
+    ],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 90,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Code review",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 92,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 80,
+        "label": "Very good"
+      },
+      {
+        "capability": "Documentation",
+        "score": 87,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 65,
+        "label": "Good (via tool; native output text)"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 88,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Architecture",
+        "score": 87,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Translation",
+        "score": 85,
+        "label": "Very good"
+      },
+      {
+        "capability": "Tool use",
+        "score": 91,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Math",
+        "score": 90,
+        "label": "Excellent"
+      }
+    ]
+  }
+]
