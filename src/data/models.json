@@ -40,7 +40,14 @@
       "status": "Active",
       "latency_class": "Fastest (~97 tokens/sec)"
     },
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "benchmark": "Speed (tokens/sec)",
+        "value": "~97 t/s",
+        "source": "RemoteOpenClaw",
+        "measured_at": "2025-10"
+      }
+    ],
     "capability_scores": [
       {
         "capability": "Code generation",
@@ -392,7 +399,38 @@
       "status": "Active (previous gen — superseded by 4.7, 4.8)",
       "latency_class": "Slower (deep reasoning tasks)"
     },
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "benchmark": "SWE-bench Verified",
+        "value": "80.8%",
+        "source": "Morph / Anthropic",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "SWE-bench Pro",
+        "value": "65.4%",
+        "source": "Morph comparison",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "GPQA Diamond",
+        "value": "91.3%",
+        "source": "Morph / NxCode",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "OSWorld-Verified",
+        "value": "72.7%",
+        "source": "NxCode / RemoteOpenClaw",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "MCP-Atlas (tool use)",
+        "value": "~59%",
+        "source": "Morph",
+        "measured_at": "2026-02"
+      }
+    ],
     "capability_scores": [
       {
         "capability": "Code generation",
@@ -747,7 +785,56 @@
       "status": "Active (superseded by 4.8)",
       "latency_class": "Moderate"
     },
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "benchmark": "SWE-bench Verified",
+        "value": "87.6%",
+        "source": "Opus 4.8 system card comparison",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "SWE-bench Pro",
+        "value": "64.3%",
+        "source": "Opus 4.8 system card comparison",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "SWE-bench Multilingual",
+        "value": "80.5%",
+        "source": "Opus 4.8 system card comparison",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "Terminal-Bench 2.1",
+        "value": "66.1%",
+        "source": "Opus 4.8 system card comparison",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "GPQA Diamond",
+        "value": "94.2%",
+        "source": "Opus 4.8 system card comparison",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "GDPval-AA",
+        "value": "1753 Elo",
+        "source": "Opus 4.8 system card comparison",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "OSWorld computer use",
+        "value": "~77%",
+        "source": "Opus 4.8 system card (approx)",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "USAMO 2026",
+        "value": "69.3%",
+        "source": "Opus 4.8 system card comparison",
+        "measured_at": "2026-04"
+      }
+    ],
     "capability_scores": [
       {
         "capability": "Code generation",
@@ -1108,6 +1195,66 @@
         "value": "9.9",
         "source": "Anthropic system card",
         "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "SWE-bench Verified",
+        "value": "88.6%",
+        "source": "Anthropic system card",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "SWE-bench Pro",
+        "value": "69.2%",
+        "source": "Anthropic system card",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "SWE-bench Multilingual",
+        "value": "84.4%",
+        "source": "Anthropic system card",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "Terminal-Bench 2.1",
+        "value": "74.6%",
+        "source": "Anthropic (Terminus-2 harness)",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "GPQA Diamond",
+        "value": "93.6%",
+        "source": "Anthropic system card",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "GDPval-AA",
+        "value": "1890 Elo",
+        "source": "Anthropic system card",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "OSWorld computer use",
+        "value": "83.4%",
+        "source": "Anthropic system card",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "USAMO 2026",
+        "value": "96.7%",
+        "source": "Anthropic system card",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "GraphWalks BFS 1M (long-ctx)",
+        "value": "40.3",
+        "source": "Anthropic system card",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "Finance Agent v2",
+        "value": "51.5",
+        "source": "Anthropic system card",
+        "measured_at": "2026-05"
       }
     ],
     "capability_scores": [
@@ -1424,6 +1571,361 @@
     ]
   },
   {
+    "id": "claude_mythos_preview",
+    "identity": {
+      "display_name": "Claude Mythos Preview",
+      "api_model_name": "claude-mythos-preview",
+      "description": "New class of intelligence — strongest in coding and cybersecurity. Restricted access via Project Glasswing.",
+      "provider": "Anthropic",
+      "release_date": "2026"
+    },
+    "access": {
+      "hosting_type": "API (restricted — Project Glasswing only)",
+      "open_weights": "No",
+      "license": "Proprietary (restricted access)",
+      "commercial_use": "Limited (trusted organizations only)",
+      "weights_url": "- (N/A)"
+    },
+    "size": {
+      "parameter_count_b": "- (not disclosed)",
+      "base_model": "- (N/A)",
+      "quantization": "- (N/A)"
+    },
+    "capability": {
+      "context_window": "- (not public)",
+      "max_output_tokens": "- (not public)",
+      "input_modalities": "Text, Image, PDF",
+      "output_modalities": "Text",
+      "reasoning_level": "Highest+ (beyond Opus — extended thinking)",
+      "supports_tools": "Yes (bash, text_editor, code_execution, web_search, web_fetch, memory, custom)",
+      "supports_streaming": "Yes",
+      "knowledge_cutoff": "- (not public)"
+    },
+    "pricing": {
+      "cost": "- (not public)",
+      "input_price": "- (not public)",
+      "output_price": "- (not public)"
+    },
+    "classify": {
+      "tier": "Powerful+ (beyond niha-opus)",
+      "status": "Preview (restricted access)",
+      "latency_class": "- (not public)"
+    },
+    "benchmarks": [],
+    "capability_scores": [
+      {
+        "capability": "Code generation",
+        "score": 98,
+        "label": "Best-in-class (Project Glasswing)"
+      },
+      {
+        "capability": "Code review",
+        "score": 97,
+        "label": "Best-in-class"
+      },
+      {
+        "capability": "Reasoning",
+        "score": 97,
+        "label": "Best-in-class"
+      },
+      {
+        "capability": "Security analysis",
+        "score": 99,
+        "label": "Best-in-class (cybersecurity specialist)"
+      },
+      {
+        "capability": "Documentation",
+        "score": 95,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Image creation",
+        "score": 0,
+        "label": "Not supported"
+      },
+      {
+        "capability": "Data analysis",
+        "score": 96,
+        "label": "Best-in-class"
+      },
+      {
+        "capability": "Architecture",
+        "score": 97,
+        "label": "Best-in-class"
+      },
+      {
+        "capability": "Translation",
+        "score": 94,
+        "label": "Excellent"
+      },
+      {
+        "capability": "Tool use",
+        "score": 98,
+        "label": "Best-in-class"
+      },
+      {
+        "capability": "Math",
+        "score": 97,
+        "label": "Best-in-class"
+      },
+      {
+        "capability": "Computer use",
+        "score": 96,
+        "label": "Best-in-class"
+      }
+    ],
+    "control_params": [
+      {
+        "name": "model",
+        "api_name": "model",
+        "type": "string",
+        "required": true,
+        "default": "-",
+        "range": "claude-opus-4-8",
+        "description": "Picks which model answers. Changes capability, speed and cost.",
+        "danger_level": "safe",
+        "group": "Identity"
+      },
+      {
+        "name": "messages",
+        "api_name": "messages",
+        "type": "array",
+        "required": true,
+        "default": "-",
+        "range": "user/assistant roles, text/image/doc content blocks. Limit: 100,000 messages",
+        "description": "The actual prompt/content sent. Changes what the model responds to.",
+        "danger_level": "safe",
+        "group": "Identity"
+      },
+      {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": true,
+        "default": "-",
+        "range": ">= 0 (0 = cache-only, no response)",
+        "description": "Caps how many tokens are generated. Lower = shorter/cheaper, may cut off. Different models have different maximums.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
+        "name": "system",
+        "api_name": "system",
+        "type": "string / array",
+        "required": false,
+        "default": "null",
+        "range": "free text or array of TextBlockParam",
+        "description": "System-level guidance. Changes tone/role/rules the model follows. Equivalent to OpenAI's \"instructions\" parameter.",
+        "danger_level": "safe",
+        "group": "Identity"
+      },
+      {
+        "name": "thinking.type",
+        "api_name": "thinking.type",
+        "type": "enum",
+        "required": false,
+        "default": "disabled",
+        "range": "enabled | disabled | adaptive",
+        "description": "Extended thinking — model shows reasoning steps before answering. \"adaptive\" = model decides when to think. \"enabled\" = always think.",
+        "danger_level": "caution",
+        "group": "Reasoning / Thinking"
+      },
+      {
+        "name": "thinking.budget_tokens",
+        "api_name": "thinking.budget_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "-",
+        "range": ">= 1024 (minimum)",
+        "description": "How many tokens the model can use for thinking. Required when type=enabled. Counts against max_tokens. Higher = deeper reasoning, more cost. This is Claude's equivalent of OpenAI's reasoning.effort.",
+        "danger_level": "caution",
+        "group": "Reasoning / Thinking"
+      },
+      {
+        "name": "thinking.display",
+        "api_name": "thinking.display",
+        "type": "enum",
+        "required": false,
+        "default": "-",
+        "range": "(see docs)",
+        "description": "Controls whether thinking content is visible in the response.",
+        "danger_level": "safe",
+        "group": "Reasoning / Thinking"
+      },
+      {
+        "name": "output_config.effort",
+        "api_name": "output_config.effort",
+        "type": "enum",
+        "required": false,
+        "default": "medium",
+        "range": "low | medium | high (+ 2 more)",
+        "description": "How hard the model tries. Higher = smarter, slower, more cost. Similar to OpenAI's reasoning.effort.",
+        "danger_level": "caution",
+        "group": "Reasoning / Thinking"
+      },
+      {
+        "name": "output_config.format",
+        "api_name": "output_config.format",
+        "type": "object",
+        "required": false,
+        "default": "text",
+        "range": "JSONOutputFormat { schema, type }",
+        "description": "Output shape. Can force JSON with a specific schema (structured outputs). Equivalent to OpenAI's response_format/json_schema.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "temperature",
+        "api_name": "temperature",
+        "type": "number",
+        "required": false,
+        "default": "1.0",
+        "range": "0.0 - 1.0",
+        "description": "Randomness/creativity. Higher = more varied. Lower = more deterministic.",
+        "deprecated": true,
+        "deprecated_note": "DEPRECATED: models after Claude Opus 4.6 do NOT support setting temperature. Only 1.0 accepted; other values → 400 error.",
+        "danger_level": "safe",
+        "group": "Sampling"
+      },
+      {
+        "name": "top_p",
+        "api_name": "top_p",
+        "type": "number",
+        "required": false,
+        "default": "-",
+        "range": "0.0 - 1.0",
+        "description": "Nucleus sampling. Limits token pool to cumulative probability p.",
+        "deprecated": true,
+        "deprecated_note": "DEPRECATED for newer models.",
+        "danger_level": "caution",
+        "group": "Sampling"
+      },
+      {
+        "name": "top_k",
+        "api_name": "top_k",
+        "type": "number",
+        "required": false,
+        "default": "-",
+        "range": ">= 0",
+        "description": "Only sample from top K options.",
+        "deprecated": true,
+        "deprecated_note": "DEPRECATED for newer models.",
+        "danger_level": "caution",
+        "group": "Sampling"
+      },
+      {
+        "name": "stop_sequences",
+        "api_name": "stop_sequences",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "array of strings",
+        "description": "Custom text sequences that cause the model to stop generating. Similar to OpenAI's \"stop\" parameter.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
+        "name": "stream",
+        "api_name": "stream",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Stream tokens live via SSE vs wait for full response. Changes delivery, not content.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
+        "name": "tools",
+        "api_name": "tools",
+        "type": "array",
+        "required": false,
+        "default": "[]",
+        "range": "Custom tool, bash, text_editor, code_execution, web_search, web_fetch, memory, tool_search",
+        "description": "Which tools the model may call. Changes what actions it can take.",
+        "danger_level": "caution",
+        "group": "Tools"
+      },
+      {
+        "name": "tool_choice",
+        "api_name": "tool_choice",
+        "type": "object",
+        "required": false,
+        "default": "auto",
+        "range": "auto | any | tool{name} | none",
+        "description": "Whether/which tool is forced. auto = model decides. any = must use a tool. none = tools disabled.",
+        "danger_level": "caution",
+        "group": "Tools"
+      },
+      {
+        "name": "tool_choice.disable_parallel_tool_use",
+        "api_name": "tool_choice.disable_parallel_tool_use",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "If true, model calls tools one at a time instead of in parallel.",
+        "danger_level": "caution",
+        "group": "Tools"
+      },
+      {
+        "name": "cache_control",
+        "api_name": "cache_control",
+        "type": "object",
+        "required": false,
+        "default": "null",
+        "range": "{ type: \"ephemeral\", ttl: \"5m\" | \"1h\" }",
+        "description": "Prompt caching — reuse cached prefix for faster/cheaper repeat calls. ttl controls cache lifetime. Applies to last cacheable block.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "container",
+        "api_name": "container",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "container id",
+        "description": "Container identifier for reuse across requests. Recommended not to change unless you know what you're doing.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "service_tier",
+        "api_name": "service_tier",
+        "type": "enum",
+        "required": false,
+        "default": "auto",
+        "range": "auto | standard_only",
+        "description": "Whether to use priority capacity (if available) or standard.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "inference_geo",
+        "api_name": "inference_geo",
+        "type": "string",
+        "required": false,
+        "default": "workspace default",
+        "range": "region string",
+        "description": "Geographic region for inference processing. If not specified, uses workspace's default_inference_geo.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "metadata.user_id",
+        "api_name": "metadata.user_id",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "free text id",
+        "description": "External user identifier for abuse monitoring. No effect on output. Same as OpenAI's \"user\" parameter.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      }
+    ]
+  },
+  {
     "id": "claude_sonnet_4.6",
     "identity": {
       "display_name": "Claude Sonnet 4.6",
@@ -1464,7 +1966,56 @@
       "status": "Active",
       "latency_class": "Fast"
     },
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "benchmark": "SWE-bench Verified",
+        "value": "79.6%",
+        "source": "DigitalApplied / NxCode / Morph",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "OSWorld-Verified",
+        "value": "72.5%",
+        "source": "DigitalApplied / NxCode",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "GPQA Diamond",
+        "value": "74.1%",
+        "source": "NxCode",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "ARC-AGI-2",
+        "value": "58.3-60.4%",
+        "source": "DigitalApplied / NxCode",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "Math (AIME-style)",
+        "value": "89%",
+        "source": "NxCode",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "GDPval-AA",
+        "value": "1633 Elo",
+        "source": "DigitalApplied",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "Finance Agent v2",
+        "value": "63.3%",
+        "source": "DigitalApplied",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "MCP-Atlas (tool use)",
+        "value": "61.3%",
+        "source": "DigitalApplied / Morph",
+        "measured_at": "2026-02"
+      }
+    ],
     "capability_scores": [
       {
         "capability": "Code generation",
@@ -2098,6 +2649,28 @@
         "group": "Output"
       },
       {
+        "name": "responseModalities",
+        "api_name": "responseModalities",
+        "type": "array",
+        "required": false,
+        "default": "[TEXT]",
+        "range": "TEXT | IMAGE | AUDIO",
+        "description": "Which output modalities to return. IMAGE/AUDIO only on models that support multimodal output.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "logprobs",
+        "api_name": "logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 0",
+        "description": "How many top token log-probabilities to return per position. Requires responseLogprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "thinkingBudget",
         "api_name": "generationConfig.thinkingConfig.thinkingBudget",
         "type": "integer",
@@ -2486,6 +3059,28 @@
         "default": "model default",
         "range": "LOW | MEDIUM | HIGH",
         "description": "Resolution for image/video input tokens. Higher = more detail, more tokens.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
+        "name": "responseModalities",
+        "api_name": "responseModalities",
+        "type": "array",
+        "required": false,
+        "default": "[TEXT]",
+        "range": "TEXT | IMAGE | AUDIO",
+        "description": "Which output modalities to return. IMAGE/AUDIO only on models that support multimodal output.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "logprobs",
+        "api_name": "logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 0",
+        "description": "How many top token log-probabilities to return per position. Requires responseLogprobs=true.",
         "danger_level": "safe",
         "group": "Output"
       },
@@ -2906,6 +3501,28 @@
         "group": "Output"
       },
       {
+        "name": "responseModalities",
+        "api_name": "responseModalities",
+        "type": "array",
+        "required": false,
+        "default": "[TEXT]",
+        "range": "TEXT | IMAGE | AUDIO",
+        "description": "Which output modalities to return. IMAGE/AUDIO only on models that support multimodal output.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "logprobs",
+        "api_name": "logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 0",
+        "description": "How many top token log-probabilities to return per position. Requires responseLogprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "thinkingBudget",
         "api_name": "generationConfig.thinkingConfig.thinkingBudget",
         "type": "integer",
@@ -3073,6 +3690,12 @@
         "value": "90.8%(!)",
         "source": "aggregator (verify)",
         "measured_at": "2026-06"
+      },
+      {
+        "benchmark": "hle (no tools)",
+        "value": "33.7%",
+        "source": "Google blog",
+        "measured_at": "2025-12"
       }
     ],
     "capability_scores": [
@@ -3306,6 +3929,28 @@
         "default": "model default",
         "range": "LOW | MEDIUM | HIGH",
         "description": "Resolution for image/video input tokens. Higher = more detail, more tokens.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
+        "name": "responseModalities",
+        "api_name": "responseModalities",
+        "type": "array",
+        "required": false,
+        "default": "[TEXT]",
+        "range": "TEXT | IMAGE | AUDIO",
+        "description": "Which output modalities to return. IMAGE/AUDIO only on models that support multimodal output.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "logprobs",
+        "api_name": "logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 0",
+        "description": "How many top token log-probabilities to return per position. Requires responseLogprobs=true.",
         "danger_level": "safe",
         "group": "Output"
       },
@@ -3704,6 +4349,28 @@
         "default": "model default",
         "range": "LOW | MEDIUM | HIGH",
         "description": "Resolution for image/video input tokens. Higher = more detail, more tokens.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
+        "name": "responseModalities",
+        "api_name": "responseModalities",
+        "type": "array",
+        "required": false,
+        "default": "[TEXT]",
+        "range": "TEXT | IMAGE | AUDIO",
+        "description": "Which output modalities to return. IMAGE/AUDIO only on models that support multimodal output.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "logprobs",
+        "api_name": "logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 0",
+        "description": "How many top token log-probabilities to return per position. Requires responseLogprobs=true.",
         "danger_level": "safe",
         "group": "Output"
       },
@@ -4160,6 +4827,28 @@
         "group": "Output"
       },
       {
+        "name": "responseModalities",
+        "api_name": "responseModalities",
+        "type": "array",
+        "required": false,
+        "default": "[TEXT]",
+        "range": "TEXT | IMAGE | AUDIO",
+        "description": "Which output modalities to return. IMAGE/AUDIO only on models that support multimodal output.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "logprobs",
+        "api_name": "logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 0",
+        "description": "How many top token log-probabilities to return per position. Requires responseLogprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "thinkingBudget",
         "api_name": "generationConfig.thinkingConfig.thinkingBudget",
         "type": "integer",
@@ -4361,6 +5050,12 @@
       {
         "benchmark": "gdpval_aa",
         "value": "1656 Elo",
+        "source": "Google DeepMind",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "terminal_bench_2.1",
+        "value": "76.2%",
         "source": "Google DeepMind",
         "measured_at": "2026-05"
       }
@@ -4596,6 +5291,28 @@
         "default": "model default",
         "range": "LOW | MEDIUM | HIGH",
         "description": "Resolution for image/video input tokens. Higher = more detail, more tokens.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
+        "name": "responseModalities",
+        "api_name": "responseModalities",
+        "type": "array",
+        "required": false,
+        "default": "[TEXT]",
+        "range": "TEXT | IMAGE | AUDIO",
+        "description": "Which output modalities to return. IMAGE/AUDIO only on models that support multimodal output.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "logprobs",
+        "api_name": "logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 0",
+        "description": "How many top token log-probabilities to return per position. Requires responseLogprobs=true.",
         "danger_level": "safe",
         "group": "Output"
       },
@@ -5043,6 +5760,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -5105,6 +5846,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -5469,6 +6254,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -5531,6 +6340,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -5883,6 +6736,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -5945,6 +6822,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -6348,6 +7269,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -6410,6 +7355,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -6807,6 +7796,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -6869,6 +7882,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -7254,6 +8311,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -7316,6 +8397,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -7695,6 +8820,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -7757,6 +8906,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -7832,6 +9025,30 @@
         "benchmark": "swe_bench_pro",
         "value": "55.6%(!)",
         "source": "review aggregator (verify)",
+        "measured_at": "2025-12"
+      },
+      {
+        "benchmark": "gpqa (Diamond)",
+        "value": "93.2%",
+        "source": "OpenAI / llm-stats",
+        "measured_at": "2025-12"
+      },
+      {
+        "benchmark": "math (FrontierMath)",
+        "value": "40.3%(!)",
+        "source": "llm-stats (T1-3, verify)",
+        "measured_at": "2025-12"
+      },
+      {
+        "benchmark": "arc_agi_1 (verified)",
+        "value": "90%+",
+        "source": "OpenAI / llm-stats",
+        "measured_at": "2025-12"
+      },
+      {
+        "benchmark": "arc_agi_2 (verified)",
+        "value": "54.2%",
+        "source": "OpenAI / llm-stats",
         "measured_at": "2025-12"
       }
     ],
@@ -8124,6 +9341,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -8186,6 +9427,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -8286,6 +9571,12 @@
         "value": "-",
         "source": "not published",
         "measured_at": "-"
+      },
+      {
+        "benchmark": "gdpval (win/tie)",
+        "value": "70.9%",
+        "source": "OpenAI",
+        "measured_at": "2025-12"
       }
     ],
     "capability_scores": [
@@ -8577,6 +9868,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -8639,6 +9954,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -8732,6 +10091,12 @@
         "benchmark": "osworld_verified",
         "value": "64.7%(!)",
         "source": "reviews (verify)",
+        "measured_at": "2026-02"
+      },
+      {
+        "benchmark": "terminal_bench_2.0",
+        "value": "77.3%(!)",
+        "source": "aggregator (75-77% range)",
         "measured_at": "2026-02"
       }
     ],
@@ -9024,6 +10389,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -9086,6 +10475,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -9483,6 +10916,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -9545,6 +11002,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -9631,6 +11132,12 @@
       {
         "benchmark": "osworld_verified",
         "value": "39.0%",
+        "source": "OpenAI / DataCamp",
+        "measured_at": "2026-03"
+      },
+      {
+        "benchmark": "terminal_bench_2.0",
+        "value": "46.3%",
         "source": "OpenAI / DataCamp",
         "measured_at": "2026-03"
       }
@@ -9924,6 +11431,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -9986,6 +11517,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -10073,6 +11648,12 @@
         "benchmark": "humanitys_last_exam",
         "value": "44.32%",
         "source": "CodeSOTA (#4)",
+        "measured_at": "2026-05"
+      },
+      {
+        "benchmark": "terminal_bench_2.0",
+        "value": "75.1%(!)",
+        "source": "base gpt-5.4 (verify)",
         "measured_at": "2026-05"
       }
     ],
@@ -10365,6 +11946,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -10427,6 +12032,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -10818,6 +12467,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -10880,6 +12553,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -10966,6 +12683,18 @@
       {
         "benchmark": "browsecomp",
         "value": "90.1%",
+        "source": "buildfastwithai review",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "terminal_bench_2.0",
+        "value": "82.7%(!)",
+        "source": "base gpt-5.5 (cross-attr)",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "hle (with tools)",
+        "value": "57.2%",
         "source": "buildfastwithai review",
         "measured_at": "2026-04"
       }
@@ -11259,6 +12988,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -11321,6 +13074,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -11402,6 +13199,12 @@
         "benchmark": "swe_bench_verified",
         "value": "88.7%",
         "source": "OpenAI / TokenMix",
+        "measured_at": "2026-04"
+      },
+      {
+        "benchmark": "terminal_bench_2.0",
+        "value": "82.7%",
+        "source": "OpenAI",
         "measured_at": "2026-04"
       }
     ],
@@ -11694,6 +13497,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -11756,6 +13583,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
@@ -12147,6 +14018,30 @@
         "group": "Output"
       },
       {
+        "name": "max_tokens",
+        "api_name": "max_tokens",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": ">= 1",
+        "description": "DEPRECATED — use max_output_tokens / max_completion_tokens instead.",
+        "deprecated": true,
+        "deprecated_note": "Use max_output_tokens instead.",
+        "danger_level": "caution",
+        "group": "Output"
+      },
+      {
+        "name": "top_logprobs",
+        "api_name": "top_logprobs",
+        "type": "integer",
+        "required": false,
+        "default": "null",
+        "range": "0 - 20",
+        "description": "Returns top-N alternative token log-probabilities alongside each token. Requires logprobs=true.",
+        "danger_level": "safe",
+        "group": "Output"
+      },
+      {
         "name": "store",
         "api_name": "store",
         "type": "boolean",
@@ -12209,6 +14104,50 @@
         "default": "null",
         "range": "free text id",
         "description": "End-user identifier for abuse monitoring. No effect on output.",
+        "danger_level": "safe",
+        "group": "Advanced"
+      },
+      {
+        "name": "background",
+        "api_name": "background",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "range": "true | false",
+        "description": "Run the request asynchronously for long-running jobs. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "conversation",
+        "api_name": "conversation",
+        "type": "string",
+        "required": false,
+        "default": "null",
+        "range": "conversation id or {id}",
+        "description": "Links request to a stored conversation for multi-turn sessions. Responses API only.",
+        "danger_level": "caution",
+        "group": "Advanced"
+      },
+      {
+        "name": "context_management",
+        "api_name": "context_management",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "[{type:\"compaction\",threshold>=1000}]",
+        "description": "Auto-compacts long context to stay within limits. Responses API only.",
+        "danger_level": "danger",
+        "group": "Advanced"
+      },
+      {
+        "name": "include",
+        "api_name": "include",
+        "type": "array",
+        "required": false,
+        "default": "null",
+        "range": "logprobs, search_results, etc.",
+        "description": "Request extra fields in the response (e.g. logprobs, search results). Responses API only.",
         "danger_level": "safe",
         "group": "Advanced"
       }
