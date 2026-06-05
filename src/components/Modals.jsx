@@ -1,3 +1,56 @@
+import { useState } from 'react';
+
+function ParamRow({ param }) {
+  const level = param.danger_level || 'safe';
+  return (
+    <div className={`param-row ${level}`}>
+      <div className={`param-indicator ${level}`}></div>
+      <div className="param-info">
+        <div className="param-name">
+          <code>{param.api_name || param.name}</code>
+          {param.required && <span className="required-badge">Required</span>}
+          {param.deprecated && <span className="deprecated-badge">⚠ Deprecated</span>}
+        </div>
+        <div className="param-meta">
+          <span>Type: <b>{param.type}</b></span>
+          {param.default && param.default !== '-' && <span>Default: <b>{param.default}</b></span>}
+          {param.range && param.range !== '-' && <span>Range: <b>{param.range}</b></span>}
+        </div>
+        <div className="param-desc">{param.description}</div>
+        {param.deprecated && param.deprecated_note && (
+          <div className="deprecated-note">⚠ {param.deprecated_note}</div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ParamGroup({ groupName, params, isDanger, defaultOpen }) {
+  const [open, setOpen] = useState(defaultOpen || false);
+
+  return (
+    <div className={`param-group ${open ? 'open' : ''}`}>
+      <div
+        className={`param-group-head ${isDanger ? 'danger-head' : ''}`}
+        onClick={() => setOpen(!open)}
+      >
+        <span className="pg-icon">▶</span>
+        {isDanger && '⚠ '}
+        {groupName}
+        <span className="pg-count">{params.length} params</span>
+      </div>
+      {isDanger && open && (
+        <div className="danger-zone-banner">
+          <strong>⚠ Danger Zone</strong> — Changing these parameters can break requests or cause unexpected behavior. Only modify if you understand the implications.
+        </div>
+      )}
+      <div className="param-group-body">
+        {params.map((p, i) => <ParamRow key={i} param={p} />)}
+      </div>
+    </div>
+  );
+}
+
 export default function Modals({ activeModal, closeModal, selectedModel }) {
     if (!activeModal) return null;
 
@@ -42,77 +95,81 @@ export default function Modals({ activeModal, closeModal, selectedModel }) {
                         tier.toLowerCase().includes('standard') ? 'standard' :
                         tier.toLowerCase().includes('powerful') ? 'powerful' : 'fallback';
       
-      const provider = selectedModel?.identity?.provider?.toLowerCase() || '';
-      const reasoningLevel = selectedModel?.capability?.reasoning_level?.toLowerCase() || '';
-      const isReasoning = reasoningLevel.includes('thinking') || reasoningLevel.includes('high') || reasoningLevel.includes('hybrid') || (reasoningLevel.includes('reasoning') && !reasoningLevel.includes('non-reasoning'));
-      
-      const isAnthropic = provider.includes('anthropic');
-      const isOpenAI = provider.includes('openai');
-      const isGoogle = provider.includes('google');
+      const provider = selectedModel?.identity?.provider || 'Unknown';
+      const controlParams = selectedModel?.control_params || [];
 
-      // OpenAI/Anthropic lock sampling on reasoning models. Gemini doesn't.
-      const showSampling = isGoogle || !isReasoning || (!isAnthropic && !isOpenAI && !isGoogle);
-      const showThinkingBudget = isReasoning && (isAnthropic || isGoogle);
+      // Group params by their group field
+      const groupOrder = ['Identity', 'Sampling', 'Reasoning / Thinking', 'Output', 'Tools', 'Advanced'];
+      const grouped = {};
+      for (const p of controlParams) {
+        const g = p.group || 'Other';
+        if (!grouped[g]) grouped[g] = [];
+        grouped[g].push(p);
+      }
+
+      // Build ordered list of groups
+      const orderedGroups = [];
+      for (const g of groupOrder) {
+        if (grouped[g]) orderedGroups.push({ name: g, params: grouped[g] });
+      }
+      // Any remaining groups not in the order
+      for (const g of Object.keys(grouped)) {
+        if (!groupOrder.includes(g)) orderedGroups.push({ name: g, params: grouped[g] });
+      }
 
       return (
         <div className="modal-bg open">
-          <div className="modal">
-            <div className="mhdr"><h2>Configure Model</h2><button className="mx" onClick={closeModal}>×</button></div>
+          <div className="modal cfg-modal">
+            <div className="mhdr">
+              <h2>Configure Model</h2>
+              <button className="mx" onClick={closeModal}>×</button>
+            </div>
             <div className="mbody">
-              <div style={{display:'flex', alignItems:'center', gap:'8px', marginBottom:'16px', fontSize:'.9375rem', fontWeight:600}}>
-                {selectedModel?.identity?.display_name} <span className={`mc-tier ${tierClass}`} style={{marginLeft:'4px'}}>{tier}</span>
+              {/* Model header */}
+              <div style={{display:'flex', alignItems:'center', gap:'8px', marginBottom:'12px', fontSize:'.9375rem', fontWeight:600}}>
+                {selectedModel?.identity?.display_name}
+                <span className={`mc-tier ${tierClass}`} style={{marginLeft:'4px'}}>{tier}</span>
+                <span style={{fontSize:'.75rem', fontWeight:400, color:'var(--carbon-400)', marginLeft:'auto'}}>{provider}</span>
               </div>
 
-              <div className="field"><label>Tier assignment</label><select className="inp" style={{maxWidth:'300px'}} defaultValue={tier}><option>Fast</option><option>Standard</option><option>Powerful</option></select><div className="help">Which routing tier this model serves. Most requests for this tier will use this model.</div></div>
-              
-              {showSampling && (
-                <div style={{display:'flex', gap:'12px', flexWrap:'wrap', marginBottom:'14px'}}>
-                  <div style={{flex: 1}}><label style={{display:'block', fontSize:'.8125rem', fontWeight:600, marginBottom:'5px'}}>Temperature</label><input className="inp" style={{width:'100%'}} defaultValue="0.7" /><div className="help" style={{fontSize:'.75rem', color:'var(--carbon-400)', marginTop:'3px'}}>0.0 to {isGoogle ? '2.0' : '1.0'}</div></div>
-                  <div style={{flex: 1}}><label style={{display:'block', fontSize:'.8125rem', fontWeight:600, marginBottom:'5px'}}>Top P</label><input className="inp" style={{width:'100%'}} defaultValue="0.95" /></div>
-                  {isGoogle && <div style={{flex: 1}}><label style={{display:'block', fontSize:'.8125rem', fontWeight:600, marginBottom:'5px'}}>Top K</label><input className="inp" style={{width:'100%'}} defaultValue="40" /></div>}
-                </div>
-              )}
+              {/* Trust level legend */}
+              <div className="trust-legend">
+                <b>Trust Levels:</b>
+                <span>L0 = Sandbox (untrusted)</span> ·
+                <span>L1 = Verified (basic trust)</span> ·
+                <span>L2 = Trusted (elevated access)</span> ·
+                <span>L3 = Autonomous (full access)</span>
+              </div>
 
-              {isAnthropic && isReasoning && (
-                <div className="field"><label>Output Config Effort</label><select className="inp" style={{maxWidth:'200px'}} defaultValue="medium"><option>low</option><option>medium</option><option>high</option></select></div>
-              )}
+              {/* Color legend */}
+              <div className="cfg-legend">
+                <div className="cfg-legend-item"><div className="cfg-legend-dot safe"></div>Safe to change</div>
+                <div className="cfg-legend-item"><div className="cfg-legend-dot caution"></div>Understand before changing</div>
+                <div className="cfg-legend-item"><div className="cfg-legend-dot danger"></div>Danger — can break things</div>
+                <div className="cfg-legend-item"><span className="deprecated-badge" style={{fontSize:'.55rem'}}>Deprecated</span></div>
+              </div>
 
-              {isOpenAI && isReasoning && (
-                <div style={{display:'flex', gap:'12px', flexWrap:'wrap', marginBottom:'14px'}}>
-                  <div style={{flex: 1}}><label style={{display:'block', fontSize:'.8125rem', fontWeight:600, marginBottom:'5px'}}>Reasoning Effort</label><select className="inp" style={{width:'100%'}} defaultValue="medium"><option>none</option><option>low</option><option>medium</option><option>high</option><option>xhigh</option></select></div>
-                  <div style={{flex: 1}}><label style={{display:'block', fontSize:'.8125rem', fontWeight:600, marginBottom:'5px'}}>Text Verbosity</label><select className="inp" style={{width:'100%'}} defaultValue="medium"><option>low</option><option>medium</option><option>high</option></select></div>
-                </div>
-              )}
+              {/* Summary stats */}
+              <div style={{fontSize:'.75rem', color:'var(--carbon-400)', marginBottom:'16px'}}>
+                {controlParams.length} control parameters · {controlParams.filter(p => p.required).length} required · {controlParams.filter(p => p.deprecated).length} deprecated · {controlParams.filter(p => p.danger_level === 'danger').length} in danger zone
+              </div>
 
-              {isAnthropic && !isReasoning && (
-                <div className="field"><label>Stop Sequences</label><input className="inp" placeholder="e.g. END, STOP" /></div>
-              )}
+              {/* Param groups */}
+              {orderedGroups.map((group, i) => (
+                <ParamGroup
+                  key={group.name}
+                  groupName={group.name}
+                  params={group.params}
+                  isDanger={group.name === 'Advanced'}
+                  defaultOpen={i < 2}
+                />
+              ))}
 
-              {isGoogle && (
-                <div className="field"><label>Response Mime Type</label><select className="inp" style={{maxWidth:'200px'}} defaultValue="text/plain"><option>text/plain</option><option>application/json</option><option>text/x.enum</option></select></div>
-              )}
-
-              <div className="field"><label>{isOpenAI ? 'Max output tokens' : (isGoogle ? 'Max Output Tokens (generationConfig)' : 'Max tokens')}</label><div style={{display:'flex', gap:'8px', flexWrap:'wrap'}}>
-                <div><label style={{fontSize:'.7rem'}}>L0 Sandbox</label><input className="inp" style={{width:'80px', height:'32px', textAlign:'center', fontSize:'.75rem'}} defaultValue="1024" /></div>
-                <div><label style={{fontSize:'.7rem'}}>L1 Verified</label><input className="inp" style={{width:'80px', height:'32px', textAlign:'center', fontSize:'.75rem'}} defaultValue="4096" /></div>
-                <div><label style={{fontSize:'.7rem'}}>L2 Trusted</label><input className="inp" style={{width:'80px', height:'32px', textAlign:'center', fontSize:'.75rem'}} defaultValue="8192" /></div>
-                <div><label style={{fontSize:'.7rem'}}>L3 Autonomous</label><input className="inp" style={{width:'80px', height:'32px', textAlign:'center', fontSize:'.75rem'}} defaultValue={selectedModel?.capability?.max_output_tokens || '16384'} /></div>
-              </div><div className="help">Max output per trust level. L3 pulls from {selectedModel?.identity?.display_name}'s known max limit.</div></div>
-              
-              {showThinkingBudget && (
-                <div className="field"><label>{isGoogle ? 'Thinking Budget (thinkingConfig)' : 'Thinking budget (tokens)'}</label><div style={{display:'flex', gap:'8px', flexWrap:'wrap'}}>
-                  <div><label style={{fontSize:'.7rem'}}>L0</label><input className="inp" style={{width:'70px', height:'32px', textAlign:'center', fontSize:'.75rem'}} defaultValue="0" /></div>
-                  <div><label style={{fontSize:'.7rem'}}>L1</label><input className="inp" style={{width:'70px', height:'32px', textAlign:'center', fontSize:'.75rem'}} defaultValue="2048" /></div>
-                  <div><label style={{fontSize:'.7rem'}}>L2</label><input className="inp" style={{width:'70px', height:'32px', textAlign:'center', fontSize:'.75rem'}} defaultValue="16384" /></div>
-                  <div><label style={{fontSize:'.7rem'}}>L3</label><input className="inp" style={{width:'70px', height:'32px', textAlign:'center', fontSize:'.75rem'}} defaultValue={isGoogle ? "-1" : "∞"} /></div>
-                </div>{isGoogle && <div className="help">-1 enables dynamic budget sizing for Gemini models.</div>}</div>
-              )}
-
-              <div className="field"><label>System prompt prefix (optional)</label><textarea className="inp" rows={2} placeholder="Additional system instructions for this model only..."></textarea></div>
-              <div className="field"><label>Rate limit</label><div style={{display:'flex', alignItems:'center', gap:'8px'}}><input className="inp" style={{width:'80px'}} defaultValue="100" /><span style={{fontSize:'.75rem', color:'var(--carbon-400)'}}>requests per minute (0 = unlimited)</span></div></div>
-              <div className="field"><label>Status</label><select className="inp" style={{maxWidth:'200px'}} defaultValue={selectedModel?.classify?.status || 'Active'}><option>Active</option><option>Standby (fallback only)</option><option>Disabled</option></select></div>
             </div>
-            <div className="mfoot"><button className="btn btn-g" onClick={closeModal}>Cancel</button><button className="btn btn-p" onClick={closeModal}>Save configuration</button></div>
+            <div className="mfoot">
+              <button className="btn btn-g" onClick={closeModal}>Cancel</button>
+              <button className="btn btn-p" onClick={closeModal}>Save configuration</button>
+            </div>
           </div>
         </div>
       );
