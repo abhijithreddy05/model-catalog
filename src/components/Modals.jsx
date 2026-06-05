@@ -19,19 +19,25 @@ function parseNumericRange(range) {
 }
 
 /* Build default values object keyed by api_name */
-function initDefaults(params) {
+function initDefaults(params, apiModelName) {
   const defaults = {};
   for (const p of params) {
     const key = p.api_name || p.name;
     const def = p.default || '';
-    defaults[key] = def === '-' || def === 'null' ? '' : def;
+    // Pre-fill the "model" param with the actual api_model_name
+    if (key === 'model' && apiModelName) {
+      defaults[key] = apiModelName;
+    } else {
+      defaults[key] = def === '-' || def === 'null' ? '' : def;
+    }
   }
   return defaults;
 }
 
 /* Render the right input control based on param type */
 function ParamInput({ param, value, onChange }) {
-  const isDisabled = !!param.deprecated;
+  const isModelParam = (param.api_name || param.name) === 'model';
+  const isDisabled = !!param.deprecated || isModelParam;
   const type = (param.type || '').toLowerCase();
   const range = param.range || '';
 
@@ -202,7 +208,7 @@ export default function Modals({ activeModal, closeModal, selectedModel }) {
   // Re-initialize when the model changes (or modal opens)
   useEffect(() => {
     if (selectedModel?.control_params) {
-      const defs = initDefaults(selectedModel.control_params);
+      const defs = initDefaults(selectedModel.control_params, selectedModel.identity?.api_model_name);
       setConfigValues(defs);
       setDefaultValues(defs);
       setSavedState(false);
@@ -215,7 +221,7 @@ export default function Modals({ activeModal, closeModal, selectedModel }) {
   };
 
   const handleReset = (controlParams) => {
-    const defs = initDefaults(controlParams);
+    const defs = initDefaults(controlParams, selectedModel?.identity?.api_model_name);
     setConfigValues(defs);
     setSavedState(false);
   };
